@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="跨境尽调 Agent：课程概念原型 · 系统介绍与一周开发计划（中文 / 한국어）">
+<title>跨境尽调 Agent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&family=Noto+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a case-file cover, then the manual-vs-agent ledger, then the work plan as a dated docket. One-click zh/ko switch. */
+:root{
+  --paper:#f3f5f8; --surface:#ffffff; --ink:#15243a; --muted:#5d6b7e; --faint:#8a96a6; --line:#dfe4ec;
+  --gold:#a97a2c; --gold-soft:#f6ecd8;
+  --manual:#a8691c; --manual-bg:#fcf2e2;
+  --agent:#2c5c9a; --agent-bg:#e9f0f9;
+  --human:#24745a; --human-bg:#e4f2eb;
+  --risk:#ad433c; --risk-bg:#fbeceb;
+  --display:"Noto Serif SC","Songti SC","STSong",serif;
+  --body:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+:root[data-lang="ko"]{
+  --display:"Noto Serif KR","AppleMyungjo","Batang",serif;
+  --body:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0e1622; --surface:#152032; --ink:#e7edf5; --muted:#a3b0c2; --faint:#7d8a9c; --line:#26354b;
+  --gold:#dcb874; --gold-soft:#2f2717;
+  --manual:#e3a75a; --manual-bg:#2c2215;
+  --agent:#88b1e6; --agent-bg:#172a43;
+  --human:#73c9a2; --human-bg:#14302a;
+  --risk:#ec958e; --risk-bg:#3a1f1e; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0e1622; --surface:#152032; --ink:#e7edf5; --muted:#a3b0c2; --faint:#7d8a9c; --line:#26354b;
+  --gold:#dcb874; --gold-soft:#2f2717;
+  --manual:#e3a75a; --manual-bg:#2c2215;
+  --agent:#88b1e6; --agent-bg:#172a43;
+  --human:#73c9a2; --human-bg:#14302a;
+  --risk:#ec958e; --risk-bg:#3a1f1e; color-scheme:dark}
+:root[data-lang="ko"] .zh{display:none!important}
+:root:not([data-lang="ko"]) .ko{display:none!important}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.7 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:1120px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.3}
+p{margin:0}
+a{color:var(--agent)}
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+section{padding-block:56px;border-top:1px solid var(--line)}
+section:first-of-type{border-top:0}
+.sec-head{display:grid;gap:10px;margin-bottom:28px;max-width:720px}
+.sec-head h2{font-size:28px}
+.sec-head p{color:var(--muted)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* ---------- language switch */
+.lang-switch{position:fixed;z-index:20;top:calc(12px + env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));display:flex;gap:2px;padding:3px;background:var(--surface);border:1px solid var(--line);border-radius:99px;box-shadow:0 8px 22px -12px rgba(21,36,58,.45)}
+.lang-switch button{border:0;background:transparent;color:var(--muted);font:500 13px/1 var(--body);padding:8px 14px;border-radius:99px;cursor:pointer}
+.lang-switch button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+.lang-switch button:focus-visible{outline:2px solid var(--agent);outline-offset:2px}
+
+/* ---------- cover */
+.cover{padding-block:64px 44px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:40px;align-items:center}
+.cover h1{font-size:clamp(34px,5vw,52px);letter-spacing:-.01em;margin:14px 0 16px}
+.cover .lede{font-size:17px;color:var(--muted);max-width:34em}
+.cover .notice{margin-top:18px;font-size:13px;color:var(--faint)}
+.demo-link{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:11px 18px;border-radius:10px;background:var(--ink);color:var(--surface);font-weight:500;text-decoration:none}
+.demo-link:hover{opacity:.9}
+.demo-link:focus-visible{outline:2px solid var(--agent);outline-offset:3px}
+.demo-note{display:block;margin-top:8px;font-size:12px;color:var(--faint)}
+.folder{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:4px 14px 14px 14px;padding:22px 22px 18px;box-shadow:0 18px 40px -24px rgba(21,36,58,.35)}
+.folder::before{content:"案卷";position:absolute;top:-27px;left:-1px;padding:3px 16px 4px;font:500 12px/20px var(--body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0}
+:root[data-lang="ko"] .folder::before{content:"사건 파일"}
+.folder-id{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px dashed var(--line);padding-bottom:12px;margin-bottom:12px}
+.folder-id b{font:500 18px var(--mono)}
+.folder-id span{font-size:12px;color:var(--faint)}
+.folder dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0;font-size:14px}
+.folder dt{color:var(--muted)}
+.folder dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.stamp{display:inline-block;border:1.5px solid currentColor;border-radius:4px;padding:0 7px;font-size:12px;font-weight:700;letter-spacing:.04em}
+.stamp.risk{color:var(--risk)} .stamp.warn{color:var(--manual)} .stamp.ok{color:var(--human)}
+.folder .foot{margin-top:14px;font-size:12px;color:var(--faint)}
+
+/* ---------- flow ledger */
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;font-size:14px;color:var(--muted);margin-bottom:16px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+.legend .tip{color:var(--faint)}
+.flow{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.flow-head,.flow-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr) minmax(0,1fr);gap:16px;padding:14px 18px}
+.flow-head{font-weight:700;font-size:14px;color:var(--muted);border-bottom:1px solid var(--line)}
+.flow-head .h-agent{color:var(--agent)}
+.flow-row{width:100%;border:0;border-top:1px solid var(--line);background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;align-items:stretch}
+.flow-row:first-of-type{border-top:0}
+.flow-row:hover{background:color-mix(in srgb,var(--agent-bg) 45%,transparent)}
+.flow-row:focus-visible{outline:2px solid var(--agent);outline-offset:-2px}
+.flow-row[aria-pressed="true"]{background:color-mix(in srgb,var(--agent-bg) 60%,transparent)}
+.cell{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-left-width:4px;border-radius:10px;padding:14px 16px;background:var(--surface);min-width:0}
+.cell.manual{border-left-color:var(--manual)} .cell.agent{border-left-color:var(--agent)}
+.num{flex:0 0 36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--paper);font:500 13px var(--mono);color:var(--muted)}
+.cell b{display:block;font-size:16px}
+.cell small{display:block;font-size:13px;color:var(--muted)}
+.pain{display:grid;place-content:center;text-align:center;background:var(--manual-bg);border-radius:10px;padding:12px;color:var(--manual)}
+.pain span{font:500 12px var(--mono);letter-spacing:.06em}
+.pain b{font-size:15px;color:color-mix(in srgb,var(--manual) 70%,var(--ink))}
+.detail{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px 24px}
+.detail h3{font-size:20px;margin:6px 0 10px}
+.detail .why{color:var(--muted)}
+.detail-side{display:grid;gap:12px;align-content:start}
+.box{border-radius:10px;padding:12px 14px;font-size:14px}
+.box label{display:block;font-size:12px;font-weight:700;margin-bottom:3px}
+.box.human{background:var(--human-bg)} .box.human label{color:var(--human)}
+.box.state{background:var(--paper)} .box.state label{color:var(--muted)}
+.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:1px 9px;margin-left:6px;vertical-align:3px}
+.chip.done{background:var(--human-bg);color:var(--human)}
+.chip.part{background:var(--gold-soft);color:var(--gold)}
+
+/* ---------- six steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:s}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:10px;align-content:start}
+.step h3{font-size:18px;display:flex;gap:10px;align-items:baseline}
+.step h3::before{counter-increment:s;content:"0" counter(s);font:500 13px var(--mono);color:var(--gold)}
+.step p{font-size:14px;color:var(--muted)}
+.step .who{font-size:13px;border-top:1px dashed var(--line);padding-top:9px;color:var(--human)}
+.step .who b{font-weight:700}
+
+/* ---------- principles + modes */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.principles{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+.principles li{display:grid;gap:2px;padding-left:16px;border-left:2px solid var(--gold)}
+.principles b{font-size:16px}
+.principles span{font-size:14px;color:var(--muted)}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:460px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--muted);font-weight:700;background:var(--paper)}
+tr:last-child td{border-bottom:0}
+
+/* ---------- progress */
+.done-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.done-item{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:grid;gap:6px;align-content:start}
+.done-item b{font-size:16px}
+.done-item p{font-size:14px;color:var(--muted)}
+.done-item .proof{font-size:13px;color:var(--human)}
+.tests{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:baseline;font-size:14px;color:var(--muted)}
+.tests b{font:500 22px var(--mono);color:var(--ink);margin-right:4px}
+
+/* ---------- plan docket */
+.docket{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.day{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.when{display:grid;align-content:start;gap:2px}
+.when .d{font:500 22px var(--mono)}
+.when .w{font-size:13px;color:var(--faint)}
+.day h3{font-size:18px;margin-bottom:8px}
+.day ul{margin:0;padding-left:18px;font-size:14px;color:var(--muted)}
+.day li{margin:2px 0}
+.accept{margin-top:10px;font-size:14px;background:var(--agent-bg);border-radius:8px;padding:9px 12px}
+.accept label{font-weight:700;color:var(--agent);margin-right:6px}
+.plan-note{margin-top:14px;font-size:14px;color:var(--muted)}
+
+/* ---------- target */
+.target{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.checks li{display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:15px}
+.checks li::before{content:"";width:16px;height:16px;margin-top:5px;border:2px solid var(--human);border-radius:4px}
+.out{background:var(--surface);border:1px dashed var(--line);border-radius:12px;padding:18px}
+.out h3{font-size:17px;margin-bottom:8px}
+.out ul{margin:0;padding-left:18px;font-size:14px;color:var(--muted)}
+footer{padding-block:28px 48px;border-top:1px solid var(--line);font-size:13px;color:var(--faint)}
+
+@media (max-width:860px){
+  .cover,.two,.target,.detail{grid-template-columns:1fr}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .flow-head{display:none}
+  .flow-row{grid-template-columns:1fr;gap:8px}
+  .pain{place-content:start;text-align:left}
+}
+@media (max-width:560px){
+  .steps,.done-grid{grid-template-columns:1fr}
+  .day{grid-template-columns:1fr;gap:8px}
+  .when{grid-auto-flow:column;justify-content:start;gap:10px;align-items:baseline}
+  section{padding-block:40px}
+  .cover{padding-block:72px 36px}
+}
+@media (prefers-reduced-motion:no-preference){.flow-row,.cell,.lang-switch button{transition:background .15s,border-color .15s,color .15s}}
+</style>
+</head>
+<body>
+
+<div class="lang-switch" role="group" aria-label="语言 / 언어">
+  <button type="button" id="lang-zh" data-lang="zh" aria-pressed="true">中文</button>
+  <button type="button" id="lang-ko" data-lang="ko" aria-pressed="false">한국어</button>
+</div>
+
+<div class="wrap">
+
+<section class="cover" aria-labelledby="t">
+  <div>
+    <div class="eyebrow">Cross-border due diligence · <span class="zh">课程概念原型</span><span class="ko">수업용 콘셉트 프로토타입</span></div>
+    <h1 id="t"><span class="zh">跨境尽调 Agent</span><span class="ko">크로스보더 실사 Agent</span></h1>
+    <p class="lede"><span class="zh">一个帮咨询团队接案的工作台：客户资料集中上传后，系统完成解析、翻译、缺件和风险提示、关系图与时间线、专家推荐；负责人核实依据、两级审批，经脱敏复核后把案件经验沉淀下来。</span><span class="ko">컨설팅 팀의 사건 수임을 돕는 업무 화면입니다. 고객 자료를 한곳에 올리면 시스템이 파싱·번역, 누락 자료와 위험 안내, 관계도와 타임라인, 전문가 추천을 처리합니다. 책임자는 근거를 확인해 2단계 승인을 하고, 비식별화 검토를 거쳐 사건 경험을 축적합니다.</span></p>
+    <p class="notice"><span class="zh">演示中的公司与人员均为虚构。本原型是课程概念方案，不代表任何机构的实际部署。</span><span class="ko">시연 속 회사와 인물은 모두 가상입니다. 이 프로토타입은 수업용 콘셉트이며 어떤 기관의 실제 도입을 의미하지 않습니다.</span></p>
+    <a class="demo-link" href="https://doc-agent-demo.onrender.com/" target="_blank" rel="noopener"><span class="zh">打开在线演示</span><span class="ko">온라인 데모 열기</span> →</a>
+    <span class="demo-note"><span class="zh">演示规则模式，不调用模型、不发邮件；首次打开可能需等待约 50 秒。</span><span class="ko">시연 규칙 모드로 모델 호출과 메일 발송이 없습니다. 처음 열 때 약 50초 걸릴 수 있습니다.</span></span>
+  </div>
+  <aside class="folder">
+    <div class="folder-id"><b>CKDEMO01</b><span><span class="zh">演示案卷 · 2026-12-02 状态</span><span class="ko">시연 사건 · 2026-12-02 기준</span></span></div>
+    <dl>
+      <dt><span class="zh">委托方</span><span class="ko">위임인</span></dt><dd><span class="zh">韩国投资机构（虚构）</span><span class="ko">한국 투자기관(가상)</span></dd>
+      <dt><span class="zh">目标公司</span><span class="ko">대상 회사</span></dt><dd><span class="zh">中国智能制造企业（虚构）</span><span class="ko">중국 스마트제조 기업(가상)</span></dd>
+      <dt><span class="zh">核对日期</span><span class="ko">기준일</span></dt><dd class="mono">2026-12-01</dd>
+      <dt><span class="zh">案件文件</span><span class="ko">사건 파일</span></dt><dd class="mono">15 <span class="zh">份</span><span class="ko">건</span></dd>
+      <dt><span class="zh">资料待办</span><span class="ko">자료 할 일</span></dt><dd><span class="stamp warn"><span class="zh">过期 1</span><span class="ko">만료 1</span></span> <span class="stamp warn"><span class="zh">无法读取 1</span><span class="ko">판독 불가 1</span></span></dd>
+      <dt><span class="zh">未处理风险</span><span class="ko">미처리 위험</span></dt><dd><span class="stamp risk"><span class="zh">高 4</span><span class="ko">높음 4</span></span> <span class="stamp warn"><span class="zh">中 6</span><span class="ko">중간 6</span></span></dd>
+      <dt><span class="zh">两级审批</span><span class="ko">2단계 승인</span></dt><dd><span class="stamp risk"><span class="zh">需重新审批</span><span class="ko">재승인 필요</span></span></dd>
+    </dl>
+    <p class="foot"><span class="zh">风险一律标为“需核验”，系统不作违法认定。</span><span class="ko">위험은 모두 ‘확인 필요’로 표시하며, 시스템은 위법 여부를 판단하지 않습니다.</span></p>
+  </aside>
+</section>
+
+<section aria-labelledby="flow-t">
+  <div class="sec-head">
+    <div class="eyebrow"><span class="zh">流程对比</span><span class="ko">프로세스 비교</span></div>
+    <h2 id="flow-t"><span class="zh">同一个案件，有无 Agent 怎么做</span><span class="ko">같은 사건, Agent 유무에 따른 처리 방식</span></h2>
+    <p><span class="zh">左边是现在的人工做法，中间是对应痛点，右边是系统接手的部分。专业判断始终留给负责人。</span><span class="ko">왼쪽은 현재의 수작업 방식, 가운데는 해당 문제점, 오른쪽은 시스템이 맡는 부분입니다. 전문적 판단은 언제나 책임자가 합니다.</span></p>
+  </div>
+  <div class="legend">
+    <span><i style="background:var(--manual)"></i><span class="zh">无 Agent：人工步骤</span><span class="ko">Agent 없음: 수작업 단계</span></span>
+    <span><i style="background:var(--agent)"></i><span class="zh">有 Agent：系统辅助</span><span class="ko">Agent 있음: 시스템 지원</span></span>
+    <span><i style="background:var(--human)"></i><span class="zh">人工确认保留</span><span class="ko">사람의 확인 유지</span></span>
+    <span class="tip"><span class="zh">点击任一行，查看该环节的痛点说明</span><span class="ko">행을 클릭하면 해당 단계의 문제점 설명을 볼 수 있습니다</span></span>
+  </div>
+  <div class="flow" role="group" id="flow">
+    <div class="flow-head" aria-hidden="true">
+      <span><span class="zh">没有 Agent｜人工处理</span><span class="ko">Agent 없음｜수작업</span></span>
+      <span><span class="zh">对应痛点</span><span class="ko">해당 문제점</span></span>
+      <span class="h-agent"><span class="zh">有 Agent｜系统辅助</span><span class="ko">Agent 있음｜시스템 지원</span></span>
+    </div>
+    <div id="rows"></div>
+  </div>
+  <div class="detail" id="detail" aria-live="polite"></div>
+</section>
+
+<section aria-labelledby="steps-t">
+  <div class="sec-head">
+    <div class="eyebrow"><span class="zh">工作台六步</span><span class="ko">업무 화면 6단계</span></div>
+    <h2 id="steps-t"><span class="zh">系统做什么，人决定什么</span><span class="ko">시스템이 하는 일, 사람이 정하는 일</span></h2>
+    <p><span class="zh">每一步都写明由谁负责。页面顶部会提示当前状态、还差什么、下一步去哪里处理。</span><span class="ko">단계마다 담당자를 명시합니다. 화면 상단에 현재 상태, 남은 일, 다음에 처리할 곳을 안내합니다.</span></p>
+  </div>
+  <div class="steps">
+    <article class="step"><h3><span class="zh">客户上传资料</span><span class="ko">고객 자료 업로드</span></h3>
+      <p><span class="zh">建立案件，填写委托方类型、行业、法域和委托范围；上传 PDF、DOCX、TXT 或图片，区分首批和补件批次。</span><span class="ko">사건을 만들고 위임인 유형, 업종, 관할, 위임 범위를 입력합니다. PDF, DOCX, TXT, 이미지를 올리고 최초 제출과 보완 회차를 구분합니다.</span></p>
+      <p class="who"><span class="zh"><b>人：</b>确认案件范围与核对日期</span><span class="ko"><b>사람:</b> 사건 범위와 기준일 확인</span></p></article>
+    <article class="step"><h3><span class="zh">Agent 自动处理</span><span class="ko">Agent 자동 처리</span></h3>
+      <p><span class="zh">解析与 OCR、分类、翻译、抽取主体/日期/金额，并核对每条摘录在原文中的位置。</span><span class="ko">파싱과 OCR, 분류, 번역, 주체·날짜·금액 추출을 하고 발췌문마다 원문 위치를 대조합니다.</span></p>
+      <p class="who"><span class="zh"><b>人：</b>抽检关键事实，确认或纠错</span><span class="ko"><b>사람:</b> 핵심 사실 표본 확인·수정</span></p></article>
+    <article class="step"><h3><span class="zh">补件与分析</span><span class="ko">보완 및 분석</span></h3>
+      <p><span class="zh">统一的资料待办（缺失、过期、待确认、无法读取），风险线索、主体关系图、事件时间线，补件函与邮件草稿。</span><span class="ko">통합 자료 할 일(누락·만료·적용 확인·판독 불가), 위험 단서, 주체 관계도, 사건 타임라인, 보완 요청서와 이메일 초안을 제공합니다.</span></p>
+      <p class="who"><span class="zh"><b>人：</b>处理待办，确认或驳回风险</span><span class="ko"><b>사람:</b> 할 일 처리, 위험 확인 또는 기각</span></p></article>
+    <article class="step"><h3><span class="zh">专家匹配</span><span class="ko">전문가 매칭</span></h3>
+      <p><span class="zh">按团队目录读取专家档案和案例记录，结合语言、负载和利益冲突记录推荐候选人，可以跨组组队。</span><span class="ko">팀 디렉터리의 전문가 프로필과 사례 기록을 읽고 언어·업무량·이해상충 기록을 반영해 후보를 추천합니다. 팀을 넘나들어 구성할 수 있습니다.</span></p>
+      <p class="who"><span class="zh"><b>人：</b>选定拟组队成员并说明理由</span><span class="ko"><b>사람:</b> 투입 인원 확정과 사유 기록</span></p></article>
+    <article class="step"><h3><span class="zh">两级审批</span><span class="ko">2단계 승인</span></h3>
+      <p><span class="zh">项目负责人判断能不能做，合伙人判断要不要做。审批绑定资料、团队、冲突结果和报价，任何一项变化都要求重新确认。</span><span class="ko">프로젝트 책임자는 수행 가능성을, 파트너는 수임 여부를 판단합니다. 승인은 자료·팀·이해상충 결과·견적에 묶여 있어 하나라도 바뀌면 재확인이 필요합니다.</span></p>
+      <p class="who"><span class="zh"><b>人：</b>审批并留下意见</span><span class="ko"><b>사람:</b> 승인과 의견 기록</span></p></article>
+    <article class="step"><h3><span class="zh">立项与沉淀</span><span class="ko">프로젝트 등록과 축적</span></h3>
+      <p><span class="zh">按已审批团队立项并估算报价；生成脱敏草稿，自动检查残留名称和编号，复核授权后写入案例库。</span><span class="ko">승인된 팀으로 프로젝트를 등록하고 견적을 산정합니다. 비식별화 초안을 만들어 남은 이름과 번호를 자동 점검하고, 검토·승인 후 사례 DB에 기록합니다.</span></p>
+      <p class="who"><span class="zh"><b>人：</b>逐句复核脱敏文本并授权</span><span class="ko"><b>사람:</b> 비식별 문장 검토와 승인</span></p></article>
+  </div>
+</section>
+
+<section aria-labelledby="trust-t">
+  <div class="sec-head">
+    <div class="eyebrow"><span class="zh">可信与数据去向</span><span class="ko">신뢰성과 데이터 경로</span></div>
+    <h2 id="trust-t"><span class="zh">结果能追溯，数据去哪里说清楚</span><span class="ko">결과는 추적 가능하게, 데이터 경로는 분명하게</span></h2>
+  </div>
+  <div class="two">
+    <ul class="principles">
+      <li><b><span class="zh">结果回到原文</span><span class="ko">결과는 원문으로</span></b><span><span class="zh">摘要、事实和风险都附出处（页码或段落），点开即可核对原件。</span><span class="ko">요약, 사실, 위험에 모두 출처(페이지 또는 단락)가 붙어 바로 원본을 확인할 수 있습니다.</span></span></li>
+      <li><b><span class="zh">规则来自机构</span><span class="ko">규칙은 기관에서</span></b><span><span class="zh">资料是否齐全按委托方类型、行业、法域和委托范围选择核对项；条件项由负责人确认适用性。</span><span class="ko">자료 완비 여부는 위임인 유형, 업종, 관할, 위임 범위에 따라 점검 항목을 고릅니다. 조건부 항목의 적용 여부는 책임자가 확인합니다.</span></span></li>
+      <li><b><span class="zh">审批绑定依据</span><span class="ko">승인은 근거에 연결</span></b><span><span class="zh">审批记录拟选团队、冲突结果、报价和资料状态。之后有变化，页面会写明是哪一项变了。</span><span class="ko">승인 시 투입 예정 팀, 이해상충 결과, 견적, 자료 상태를 기록합니다. 이후 바뀌면 무엇이 바뀌었는지 화면에 표시합니다.</span></span></li>
+      <li><b><span class="zh">专业决定由人负责</span><span class="ko">전문적 결정은 사람이</span></b><span><span class="zh">系统只提示与推荐；“演示库无冲突记录”不等于已通过利益冲突审查。</span><span class="ko">시스템은 안내와 추천만 합니다. ‘시연 DB에 이해상충 기록 없음’은 이해상충 심사 통과를 뜻하지 않습니다.</span></span></li>
+    </ul>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th><span class="zh">运行模式</span><span class="ko">실행 모드</span></th><th><span class="zh">用途</span><span class="ko">용도</span></th><th><span class="zh">数据发送到</span><span class="ko">데이터 전송 위치</span></th></tr></thead>
+        <tbody>
+          <tr><td><span class="zh">演示规则</span><span class="ko">시연 규칙</span></td><td><span class="zh">本地规则与预置译文，讲解流程</span><span class="ko">로컬 규칙과 사전 번역, 흐름 설명용</span></td><td><span class="zh">不发送给任何模型</span><span class="ko">어떤 모델에도 보내지 않음</span></td></tr>
+          <tr><td><span class="zh">本机 Qwen（Ollama）</span><span class="ko">로컬 Qwen(Ollama)</span></td><td><span class="zh">分类、翻译、抽取、OCR、向量检索</span><span class="ko">분류·번역·추출·OCR·벡터 검색</span></td><td><span class="zh">本机</span><span class="ko">이 컴퓨터</span> <span class="mono">localhost:11434</span></td></tr>
+          <tr><td>Claude API</td><td><span class="zh">可选云端模型</span><span class="ko">선택형 클라우드 모델</span></td><td><span class="zh">解析后的文本块、文件名与术语表；原始文件不发送</span><span class="ko">파싱된 텍스트 블록, 파일명, 용어집. 원본 파일은 보내지 않음</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="done-t">
+  <div class="sec-head">
+    <div class="eyebrow"><span class="zh">当前进度</span><span class="ko">진행 현황</span> · 2026-12-02</div>
+    <h2 id="done-t"><span class="zh">今天已完成：数据和流程口径统一</span><span class="ko">오늘 완료: 데이터와 프로세스 기준 통일</span></h2>
+    <p><span class="zh">先修会让人做错判断的问题，再改界面。以下每项都用演示案卷和自动化测试验证过。</span><span class="ko">잘못된 판단을 부를 수 있는 문제부터 고치고, 그다음 화면을 다듬습니다. 아래 항목은 모두 시연 사건과 자동화 테스트로 검증했습니다.</span></p>
+  </div>
+  <div class="done-grid">
+    <div class="done-item"><b><span class="zh">统一资料待办</span><span class="ko">통합 자료 할 일</span></b>
+      <p><span class="zh">顶部、第 3 步、审批摘要、补件函、补件邮件和报告使用同一份清单；有效新版本会自动替代过期旧证照。</span><span class="ko">상단, 3단계, 승인 요약, 보완 요청서, 보완 이메일, 보고서가 같은 목록을 사용합니다. 유효한 새 버전이 들어오면 만료된 이전 증서를 자동으로 대체합니다.</span></p>
+      <p class="proof"><span class="zh">过期的高新技术企业证书在五处一致出现；损坏文件单列“无法读取”。</span><span class="ko">만료된 첨단기술기업 인증서가 다섯 곳에 똑같이 나타나고, 손상 파일은 ‘판독 불가’로 따로 표시됩니다.</span></p></div>
+    <div class="done-item"><b><span class="zh">风险按全部领域汇总</span><span class="ko">모든 분야를 합산한 위험 집계</span></b>
+      <p><span class="zh">已驳回的风险不计入未处理数，仍保留在列表和记录中。</span><span class="ko">기각된 위험은 미처리 수에서 빠지지만 목록과 기록에는 남습니다.</span></p>
+      <p class="proof"><span class="zh">审批页由“高 1 · 中 2”更正为“高 4 · 中 6 · 共 10”。</span><span class="ko">승인 화면이 ‘높음 1 · 중간 2’에서 ‘높음 4 · 중간 6 · 총 10’으로 바로잡혔습니다.</span></p></div>
+    <div class="done-item"><b><span class="zh">审批绑定团队与依据</span><span class="ko">승인을 팀과 근거에 연결</span></b>
+      <p><span class="zh">拟组队成员单独存储；换人、冲突结果变化或资料处理都会使审批失效并说明原因。</span><span class="ko">투입 예정 인원을 따로 저장합니다. 인원 변경, 이해상충 결과 변화, 자료 처리 시 승인이 무효가 되고 사유가 표시됩니다.</span></p>
+      <p class="proof"><span class="zh">只改推荐排序或说明文字，审批保持有效。</span><span class="ko">추천 정렬이나 설명 문구만 바꾸면 승인은 유지됩니다.</span></p></div>
+    <div class="done-item"><b><span class="zh">归档前置校验</span><span class="ko">보관 전 조건 검증</span></b>
+      <p><span class="zh">两级审批有效、立项记录与当前审批和团队一致，才能写入案例库；写入失败会撤回。</span><span class="ko">2단계 승인이 유효하고 프로젝트 기록이 현재 승인 및 팀과 일치해야 사례 DB에 기록됩니다. 기록이 실패하면 되돌립니다.</span></p>
+      <p class="proof"><span class="zh">审批失效时归档被拒；连点两次只写入一条。</span><span class="ko">승인이 무효일 때 보관이 거부되고, 두 번 연속 눌러도 한 건만 기록됩니다.</span></p></div>
+    <div class="done-item"><b><span class="zh">脱敏独立复核</span><span class="ko">독립적인 비식별 검토</span></b>
+      <p><span class="zh">另设残留检查，覆盖主体全部写法、字号、人名、文件名、编号、电话邮箱和疑似公司名；文本可编辑后再归档。</span><span class="ko">주체의 모든 표기, 상호 핵심어, 인명, 파일명, 번호, 전화·이메일, 회사명으로 보이는 표현을 따로 점검합니다. 문장을 수정한 뒤 보관할 수 있습니다.</span></p>
+      <p class="proof"><span class="zh">手动加入的 Hengyuan、Nordic、人名和电话均被拦下。</span><span class="ko">직접 넣은 Hengyuan, Nordic, 인명, 전화번호가 모두 차단되었습니다.</span></p></div>
+    <div class="done-item"><b><span class="zh">步骤显示真实状态</span><span class="ko">단계별 실제 상태 표시</span></b>
+      <p><span class="zh">侧栏与步骤标签显示已完成、待处理、需重新审批、受阻；页首提示下一步。</span><span class="ko">사이드바와 단계 탭에 완료, 처리 필요, 재승인 필요, 막힘을 표시하고 상단에 다음 할 일을 안내합니다.</span></p>
+      <p class="proof"><span class="zh">审批失效时不再显示绿色完成。</span><span class="ko">승인이 무효일 때 더 이상 초록색 완료로 보이지 않습니다.</span></p></div>
+  </div>
+  <div class="tests">
+    <span><span class="zh"><b>179</b>项自动化测试</span><span class="ko">자동화 테스트 <b>179</b>건</span></span>
+    <span><span class="zh"><b>176</b>通过</span><span class="ko"><b>176</b>건 통과</span></span>
+    <span><span class="zh"><b>3</b>项旧断言待更新（第 1 天处理）</span><span class="ko"><b>3</b>건 이전 기준 수정 예정(1일차)</span></span>
+  </div>
+</section>
+
+<section aria-labelledby="plan-t">
+  <div class="sec-head">
+    <div class="eyebrow"><span class="zh">一周开发计划</span><span class="ko">1주 개발 계획</span> · 12/03 – 12/09</div>
+    <h2 id="plan-t"><span class="zh">每天一个闭环，每项都有验收标准</span><span class="ko">하루에 하나씩 완결, 항목마다 검수 기준</span></h2>
+    <p><span class="zh">顺序按“先修错误、再顺手、最后好看”排列。每天收工前跑全部测试，并在隔离副本上用浏览器走一遍当天的功能。</span><span class="ko">‘오류 수정 → 사용 편의 → 화면 정리’ 순서로 진행합니다. 매일 마감 전에 전체 테스트를 돌리고, 격리된 사본에서 그날 기능을 브라우저로 확인합니다.</span></p>
+  </div>
+  <ol class="docket">
+    <li class="day"><div class="when"><span class="d">12/03</span><span class="w"><span class="zh">第 1 天 · 周四</span><span class="ko">1일차 · 목</span></span></div><div>
+      <h3><span class="zh">翻译与语言设置</span><span class="ko">번역과 언어 설정</span></h3>
+      <ul>
+        <li><span class="zh">按段落判断语种，中文文档里的英文、韩文段落也会翻译</span><span class="ko">단락별로 언어를 판단해 중국어 문서 속 영어·한국어 단락도 번역</span></li>
+        <li><span class="zh">已有案件可修改材料译文语言，页面标出需要重译的数量和操作按钮</span><span class="ko">기존 사건에서도 자료 번역 언어를 바꿀 수 있고, 다시 번역할 수량과 실행 버튼을 표시</span></li>
+        <li><span class="zh">分别显示解析、OCR、翻译的覆盖率和失败数</span><span class="ko">파싱, OCR, 번역의 처리율과 실패 수를 따로 표시</span></li>
+        <li><span class="zh">更新 3 项过时的测试断言</span><span class="ko">오래된 테스트 기준 3건 수정</span></li>
+      </ul>
+      <p class="accept"><label><span class="zh">验收</span><span class="ko">검수</span></label><span class="zh">中英韩混合文档进入所选目标语言；改语言后不再读取旧译文；演示模式缺译时如实提示。</span><span class="ko">중·영·한 혼합 문서가 선택한 언어로 번역되고, 언어를 바꾸면 이전 번역을 읽지 않으며, 시연 모드에서 번역이 없으면 그대로 안내합니다.</span></p></div></li>
+    <li class="day"><div class="when"><span class="d">12/04</span><span class="w"><span class="zh">第 2 天 · 周五</span><span class="ko">2일차 · 금</span></span></div><div>
+      <h3><span class="zh">原件阅读器</span><span class="ko">원본 리더</span></h3>
+      <ul>
+        <li><span class="zh">原件、提取文本、译文可切换和对照；PDF 翻页、页码、缩放</span><span class="ko">원본, 추출 텍스트, 번역문을 전환·대조하고 PDF 페이지 이동, 페이지 번호, 확대·축소 지원</span></li>
+        <li><span class="zh">点击出处直接打开对应页和文本块；DOCX 定位到段落或表格</span><span class="ko">출처를 누르면 해당 페이지와 텍스트 블록으로 바로 이동하고, DOCX는 단락이나 표 위치로 이동</span></li>
+        <li><span class="zh">损坏文件显示原因、下载原件和重新提交入口，不留空白</span><span class="ko">손상 파일은 원인, 원본 다운로드, 재제출 안내를 보여 주고 빈 화면을 남기지 않음</span></li>
+      </ul>
+      <p class="accept"><label><span class="zh">验收</span><span class="ko">검수</span></label><span class="zh">第 2 页的引用打开第 2 页；DOCX 第 N 段跳转正确；损坏的 D009 能下载并看到处理建议。</span><span class="ko">2페이지 인용은 2페이지를 열고, DOCX N번째 단락으로 정확히 이동하며, 손상된 D009는 내려받을 수 있고 처리 방법이 표시됩니다.</span></p></div></li>
+    <li class="day"><div class="when"><span class="d">12/05</span><span class="w"><span class="zh">第 3 天 · 周六</span><span class="ko">3일차 · 토</span></span></div><div>
+      <h3><span class="zh">页面状态不丢失</span><span class="ko">화면 상태 유지</span></h3>
+      <ul>
+        <li><span class="zh">后台进度只更新局部区域，不清空正在填写的表单</span><span class="ko">백그라운드 진행 상황은 일부 영역만 갱신해 작성 중인 입력을 지우지 않음</span></li>
+        <li><span class="zh">网址同步案件、模式和步骤，支持浏览器前进后退和刷新恢复</span><span class="ko">주소에 사건·모드·단계를 반영해 뒤로/앞으로 가기와 새로고침 후 복원 지원</span></li>
+        <li><span class="zh">运行中刷新后继续显示进度；快速切换文档不串内容</span><span class="ko">실행 중 새로고침해도 진행 상황이 이어지고, 문서를 빠르게 바꿔도 내용이 섞이지 않음</span></li>
+        <li><span class="zh">错误信息留在页面上，不再只靠 3 秒提示</span><span class="ko">오류 메시지를 3초 알림이 아니라 화면에 남김</span></li>
+      </ul>
+      <p class="accept"><label><span class="zh">验收</span><span class="ko">검수</span></label><span class="zh">审批输入时后台更新不清空草稿；匹配条件切换步骤后保留；非法步骤参数回到合法页面。</span><span class="ko">승인 입력 중 백그라운드 갱신이 초안을 지우지 않고, 매칭 조건이 단계 이동 후에도 유지되며, 잘못된 단계 값은 정상 화면으로 돌아갑니다.</span></p></div></li>
+    <li class="day"><div class="when"><span class="d">12/06</span><span class="w"><span class="zh">第 4 天 · 周日</span><span class="ko">4일차 · 일</span></span></div><div>
+      <h3><span class="zh">上传、补件与邮件</span><span class="ko">업로드, 보완, 이메일</span></h3>
+      <ul>
+        <li><span class="zh">逐文件显示成功或拒绝原因、大小和批次；说明 40 MB 整批上限</span><span class="ko">파일별 성공·거부 사유, 크기, 회차를 표시하고 한 번에 40 MB 제한을 안내</span></li>
+        <li><span class="zh">后端校验文件类型，拒绝可执行文件</span><span class="ko">서버에서 파일 형식을 검사해 실행 파일을 거부</span></li>
+        <li><span class="zh">第 3 步直接“上传补件并重新分析”，补件关联到具体待办</span><span class="ko">3단계에서 바로 ‘보완 자료 업로드 후 재분석’, 보완 자료를 해당 할 일에 연결</span></li>
+        <li><span class="zh">显示邮件服务是否已配置，按钮防重复提交，保留发送记录</span><span class="ko">메일 서비스 설정 여부를 표시하고 버튼 중복 제출을 막으며 발송 기록을 남김</span></li>
+      </ul>
+      <p class="accept"><label><span class="zh">验收</span><span class="ko">검수</span></label><span class="zh">部分文件被拒时逐个列出；快速双击只发送一次（用本机模拟邮件服务验证，不实际发信）。</span><span class="ko">일부 파일이 거부되면 하나씩 표시되고, 빠르게 두 번 눌러도 한 번만 발송됩니다(로컬 모의 메일 서버로 검증하며 실제로 보내지 않음).</span></p></div></li>
+    <li class="day"><div class="when"><span class="d">12/07</span><span class="w"><span class="zh">第 5 天 · 周一</span><span class="ko">5일차 · 월</span></span></div><div>
+      <h3><span class="zh">去掉写死内容 · 人工复核入口</span><span class="ko">하드코딩 제거 · 사람의 검토 기능</span></h3>
+      <ul>
+        <li><span class="zh">目标公司、核对日期、委托范围从案件读取，可以编辑</span><span class="ko">대상 회사, 기준일, 위임 범위를 사건 데이터에서 읽고 수정 가능</span></li>
+        <li><span class="zh">选择律所、保险、诉讼等范围时，不再套用“收购中国企业”的语境</span><span class="ko">법무법인·보험·소송 등 범위를 고르면 ‘중국 기업 인수’ 맥락을 더 이상 쓰지 않음</span></li>
+        <li><span class="zh">事实确认或纠错、风险确认或驳回（填写原因）、文件分类纠错</span><span class="ko">사실 확인·수정, 위험 확인·기각(사유 입력), 파일 분류 수정</span></li>
+        <li><span class="zh">每次处理记录操作者、时间和修改前后，并更新受影响的统计和审批</span><span class="ko">처리할 때마다 처리자, 시각, 변경 전후를 기록하고 영향받는 집계와 승인을 갱신</span></li>
+      </ul>
+      <p class="accept"><label><span class="zh">验收</span><span class="ko">검수</span></label><span class="zh">新建案件不出现演示公司信息；驳回一条风险后各处统计同步变化，处理记录可查。</span><span class="ko">새 사건에 시연 회사 정보가 나오지 않고, 위험 하나를 기각하면 모든 집계가 함께 바뀌며 처리 기록을 볼 수 있습니다.</span></p></div></li>
+    <li class="day"><div class="when"><span class="d">12/08</span><span class="w"><span class="zh">第 6 天 · 周二</span><span class="ko">6일차 · 화</span></span></div><div>
+      <h3><span class="zh">界面收敛与交付文件</span><span class="ko">화면 정리와 납품 파일</span></h3>
+      <ul>
+        <li><span class="zh">第 3 步分页签：待办、风险、关系图、时间线、补件历史</span><span class="ko">3단계를 탭으로 구분: 할 일, 위험, 관계도, 타임라인, 보완 이력</span></li>
+        <li><span class="zh">默认显示业务语言，检索方法、编号、权重等放进“依据详情”</span><span class="ko">기본 화면은 업무 용어로 표시하고 검색 방식·번호·가중치 등은 ‘근거 상세’로 이동</span></li>
+        <li><span class="zh">界面语言选一次，不再每句中韩双写；正文 14–16px</span><span class="ko">화면 언어는 한 번만 선택하고 모든 문장의 중·한 병기를 없앰. 본문 14–16px</span></li>
+        <li><span class="zh">1440 / 1024 / 768 / 390 宽度检查；表单标签、键盘焦点、状态提示可访问</span><span class="ko">1440 / 1024 / 768 / 390 너비 점검, 입력 라벨·키보드 포커스·상태 안내 접근성 확보</span></li>
+        <li><span class="zh">报告与补件函可下载 PDF / DOCX</span><span class="ko">보고서와 보완 요청서를 PDF / DOCX로 다운로드</span></li>
+      </ul>
+      <p class="accept"><label><span class="zh">验收</span><span class="ko">검수</span></label><span class="zh">手机宽度下首屏能看到当前状态和下一步；报告与补件函能直接发给客户。</span><span class="ko">휴대폰 너비에서도 첫 화면에 현재 상태와 다음 할 일이 보이고, 보고서와 요청서를 고객에게 바로 보낼 수 있습니다.</span></p></div></li>
+    <li class="day"><div class="when"><span class="d">12/09</span><span class="w"><span class="zh">第 7 天 · 周三</span><span class="ko">7일차 · 수</span></span></div><div>
+      <h3><span class="zh">全流程回归与演示准备</span><span class="ko">전체 흐름 회귀 테스트와 시연 준비</span></h3>
+      <ul>
+        <li><span class="zh">新建案件 → 配置范围和语言 → 上传 → 解析 → 处理缺失、过期、损坏 → 原件核验 → 跨组组队 → 两级审批 → 改材料使审批失效 → 重新确认 → 立项 → 脱敏复核 → 归档 → 查看专家经验变化</span><span class="ko">새 사건 → 범위·언어 설정 → 업로드 → 파싱 → 누락·만료·손상 처리 → 원본 확인 → 팀 간 구성 → 2단계 승인 → 자료 변경으로 승인 무효 → 재확인 → 프로젝트 등록 → 비식별 검토 → 보관 → 전문가 경험 변화 확인</span></li>
+        <li><span class="zh">全部自动化测试通过，截图与演示脚本整理完毕，清理测试案件</span><span class="ko">전체 자동화 테스트 통과, 스크린숏과 시연 대본 정리, 테스트 사건 정리</span></li>
+      </ul>
+      <p class="accept"><label><span class="zh">验收</span><span class="ko">검수</span></label><span class="zh">只用演示数据和本机模拟服务完成整条流程；真实模型和邮件服务若未连接测试，会明确写明“未测”。</span><span class="ko">시연 데이터와 로컬 모의 서비스만으로 전체 흐름을 마칩니다. 실제 모델과 메일 서비스를 연결해 시험하지 못했다면 ‘미시험’이라고 분명히 적습니다.</span></p></div></li>
+  </ol>
+  <p class="plan-note"><span class="zh">如果时间不够，先保第 1–5 天和第 7 天；第 6 天的 PDF / DOCX 导出可以顺延，现有 HTML / Markdown 报告照常可用。</span><span class="ko">시간이 부족하면 1–5일차와 7일차를 우선합니다. 6일차의 PDF / DOCX 내보내기는 미룰 수 있으며, 기존 HTML / Markdown 보고서는 그대로 쓸 수 있습니다.</span></p>
+</section>
+
+<section aria-labelledby="goal-t">
+  <div class="sec-head">
+    <div class="eyebrow"><span class="zh">一周后的样子</span><span class="ko">1주 후의 모습</span></div>
+    <h2 id="goal-t"><span class="zh">第一次用的业务人员，不看说明也能走完一个案件</span><span class="ko">처음 쓰는 실무자도 설명서 없이 사건 하나를 끝까지 처리합니다</span></h2>
+  </div>
+  <div class="target">
+    <ul class="checks">
+      <li><span><span class="zh">每一页都能看出案件现在处于什么状态、还差什么、为什么要处理、点哪里完成。</span><span class="ko">모든 화면에서 사건이 지금 어떤 상태인지, 무엇이 남았는지, 왜 처리해야 하는지, 어디를 누르면 되는지 알 수 있습니다.</span></span></li>
+      <li><span><span class="zh">同一件事在顶部、待办、审批、补件函、邮件和报告里数字一致。</span><span class="ko">같은 사항은 상단, 할 일, 승인, 보완 요청서, 이메일, 보고서에서 숫자가 일치합니다.</span></span></li>
+      <li><span><span class="zh">任何摘要、事实和风险都能一键回到原件对应位置。</span><span class="ko">모든 요약, 사실, 위험은 클릭 한 번으로 원본의 해당 위치로 돌아갑니다.</span></span></li>
+      <li><span><span class="zh">审批失效、无法归档、文件无法读取时，页面写明原因和处理入口。</span><span class="ko">승인 무효, 보관 불가, 파일 판독 불가 시 원인과 처리 경로를 화면에 표시합니다.</span></span></li>
+      <li><span><span class="zh">刷新、切换步骤、后台运行都不会丢失正在填写的内容。</span><span class="ko">새로고침, 단계 이동, 백그라운드 실행 중에도 작성 중인 내용이 사라지지 않습니다.</span></span></li>
+      <li><span><span class="zh">交付给客户的补件函和报告可以直接下载使用，语言按案件设置。</span><span class="ko">고객에게 보낼 보완 요청서와 보고서를 바로 내려받을 수 있고, 언어는 사건 설정을 따릅니다.</span></span></li>
+    </ul>
+    <div class="out">
+      <h3><span class="zh">不在本周范围</span><span class="ko">이번 주 범위 밖</span></h3>
+      <ul>
+        <li><span class="zh">企业级账号与权限体系</span><span class="ko">기업용 계정과 권한 체계</span></li>
+        <li><span class="zh">接入真实工商、司法数据库和制裁筛查</span><span class="ko">실제 기업·사법 데이터베이스 연동과 제재 대상 검색</span></li>
+        <li><span class="zh">复杂计费和正式报价</span><span class="ko">복잡한 요금 산정과 정식 견적</span></li>
+        <li><span class="zh">多模型平台管理</span><span class="ko">다중 모델 플랫폼 관리</span></li>
+        <li><span class="zh">团队能力覆盖视图、机构规则库的版本管理（下一阶段）</span><span class="ko">팀 역량 커버리지 화면, 기관 규칙 DB 버전 관리(다음 단계)</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer><span class="zh">跨境尽调 Agent · 课程概念原型（AI 에이전트 개발과 활용）。演示中的公司、人员与案例均为虚构；费率仅为示意；风险提示需人工核验，不构成法律意见。</span><span class="ko">크로스보더 실사 Agent · 수업용 콘셉트 프로토타입(AI 에이전트 개발과 활용). 시연 속 회사, 인물, 사례는 모두 가상이며 요율은 예시입니다. 위험 안내는 사람의 확인이 필요하며 법률 의견이 아닙니다.</span></footer>
+</div>
+
+<script>
+const ROWS=[
+  {zh:{m:["从邮件、文件夹收资料","来源分散，重复登记"],p:"材料分散，找资料耗时",a:["建立案件并集中上传","资料归入同一案件"],title:"接收资料",
+      why:"资料散在邮件和共享文件夹里，每轮都要重新登记、重新找。系统把文件集中到案件中，保留原件只读副本，后续解析、阅读和补件比较都从这里开始。",
+      human:"负责人确认委托方类型、委托范围和核对日期，这些决定后续用哪套核对清单。",state:"已实现",note:"逐文件上传结果与拒绝原因在第 4 天完善。"},
+   ko:{m:["이메일과 폴더에서 자료 수집","자료가 흩어져 중복 등록"],p:"자료가 흩어져 검색에 시간 소요",a:["사건 생성 후 자료를 한곳에 업로드","파일을 한 사건에 모음"],title:"자료 접수",
+      why:"자료가 이메일과 공유 폴더에 흩어져 있어 회차마다 다시 등록하고 찾아야 합니다. 시스템은 파일을 사건 단위로 모으고 원본을 읽기 전용으로 보관하며, 이후 파싱·열람·보완 비교가 모두 여기서 시작됩니다.",
+      human:"책임자가 위임인 유형, 위임 범위, 기준일을 확인합니다. 이에 따라 어떤 점검표를 쓸지 정해집니다.",state:"구현됨",note:"파일별 업로드 결과와 거부 사유는 4일차에 보완합니다."},kind:"done"},
+  {zh:{m:["逐份打开、分类和翻译","手工摘录文件重点"],p:"重复劳动，长文件难读",a:["自动标注、翻译并归纳","通过阅读器对照原文和译文"],title:"阅读器：自动标注与翻译归纳",
+      why:"人工逐份打开、分类、翻译和摘录，长文件容易漏看。阅读器把原文、标注、译文和摘要放在一起，点击标注回到原件位置，核对金额、日期和义务。",
+      human:"“来源定位通过”只说明摘录在原文里找得到，关键事实仍需人工确认或纠错。",state:"本周完善",note:"按段落翻译在第 1 天，原件阅读器与出处直达在第 2 天。"},
+   ko:{m:["파일을 하나씩 열어 분류·번역","핵심 내용을 직접 발췌"],p:"반복 작업, 긴 문서 검토 부담",a:["자동 표시·번역·요약","리더에서 원문과 번역문 대조"],title:"리더: 자동 표시·번역·요약",
+      why:"파일을 하나씩 열어 분류·번역·발췌하다 보면 긴 문서에서 놓치는 부분이 생깁니다. 리더는 원문, 표시, 번역문, 요약을 함께 보여 주고, 표시를 누르면 원본 위치로 이동해 금액·날짜·의무를 확인할 수 있습니다.",
+      human:"‘출처 위치 확인’은 발췌문이 원문에 있다는 뜻일 뿐이며, 핵심 사실은 사람이 확인하거나 수정해야 합니다.",state:"이번 주 보완",note:"단락별 번역은 1일차, 원본 리더와 출처 바로가기는 2일차입니다."},kind:"part"},
+  {zh:{m:["人工对清单、找风险","依据散落，容易漏看"],p:"缺件、风险和关系难追溯",a:["风险分析、关系图和事件时间线","关联主体、风险线索和原文来源"],title:"关系图与风险分析",
+      why:"按案件规则生成统一的资料待办和风险线索，用关系图呈现股东、质权人和关联方，用时间线回答“这家公司发生过什么”。每条线索都附原文出处。",
+      human:"风险一律标为“需核验”，由负责人确认或驳回并写明原因，系统不作违法认定。",state:"已实现",note:"资料待办与风险统计口径已于 12/02 统一；逐条确认、驳回入口在第 5 天。"},
+   ko:{m:["체크리스트 대조와 위험 검색","근거가 흩어져 누락 가능"],p:"누락·위험·관계 추적이 어려움",a:["위험 분석, 관계도와 사건 타임라인","관련 주체·위험 단서·원문 출처"],title:"관계도와 위험 분석",
+      why:"사건 규칙에 따라 통합된 자료 할 일 목록과 위험 단서를 만들고, 관계도로 주주·질권자·관계사를, 타임라인으로 ‘이 회사에 무슨 일이 있었는지’를 보여 줍니다. 모든 단서에는 원문 출처가 붙습니다.",
+      human:"위험은 모두 ‘확인 필요’로 표시되며 책임자가 사유와 함께 확인하거나 기각합니다. 시스템은 위법 여부를 판단하지 않습니다.",state:"구현됨",note:"자료 할 일과 위험 집계 기준은 12/02에 통일했습니다. 항목별 확인·기각 기능은 5일차입니다."},kind:"done"},
+  {zh:{m:["邮件催件，重新翻旧文件","手动比较每轮资料"],p:"补件变化难比较，催件费时",a:["分析补件、比较轮次并发邮件","生成补件邮件，核对后可一键发送"],title:"补件分析与邮件发送",
+      why:"每轮补件后自动比较新增了什么、解决了什么、还缺什么。补件函和邮件正文来自同一份待办，过期证照和无法读取的文件也会写进去。",
+      human:"发送前核对收件人和正文；需要先配置邮件服务，未配置时页面会明确说明。",state:"本周完善",note:"防重复发送、发送记录和第 3 步直接上传补件在第 4 天。"},
+   ko:{m:["이메일로 보완 요청 후 옛 파일 재검토","회차별 자료를 직접 비교"],p:"추가 자료 비교와 요청에 시간 소요",a:["보완 분석·회차 비교·이메일 발송","메일 작성 후 확인하고 한 번에 발송"],title:"보완 분석과 이메일 발송",
+      why:"보완 자료가 들어올 때마다 새로 추가된 것, 해결된 것, 아직 부족한 것을 자동으로 비교합니다. 보완 요청서와 이메일 본문은 같은 할 일 목록에서 만들어지며, 만료된 증서와 판독 불가 파일도 포함됩니다.",
+      human:"발송 전 수신자와 본문을 확인합니다. 메일 서비스를 먼저 설정해야 하며, 미설정 시 화면에 분명히 표시됩니다.",state:"이번 주 보완",note:"중복 발송 방지, 발송 기록, 3단계에서의 바로 업로드는 4일차입니다."},kind:"part"},
+  {zh:{m:["凭经验查团队和专家","不知道谁有空接案"],p:"匹配依赖经验，负载不透明",a:["按专长匹配并展示当前负载","查看在办项目、预计工时和可用容量"],title:"专家匹配与当前负载",
+      why:"按团队目录读取专家档案和案例记录，结合语言、负载和利益冲突记录推荐候选人，可以跨组组队。每条推荐理由都标明引用的记录。",
+      human:"负责人选定拟组队成员；“演示库无冲突记录”不等于已通过利益冲突审查。",state:"部分实现",note:"目前显示负载百分比和推荐理由；在办项目、预计工时和团队能力覆盖视图属于下一阶段。"},
+   ko:{m:["경험에 의존해 전문가 검색","누가 맡을 수 있는지 파악하기 어려움"],p:"매칭이 경험에 의존, 업무량 불투명",a:["전문 분야 매칭과 현재 업무량 표시","진행 중인 사건·예상 시간·가용 용량"],title:"전문가 매칭과 현재 업무량",
+      why:"팀 디렉터리의 전문가 프로필과 사례 기록을 읽고 언어·업무량·이해상충 기록을 함께 고려해 후보를 추천하며, 팀을 넘나들어 구성할 수 있습니다. 추천 이유마다 인용한 기록이 표시됩니다.",
+      human:"책임자가 투입 예정 인원을 확정합니다. ‘시연 DB에 이해상충 기록 없음’은 이해상충 심사 통과를 뜻하지 않습니다.",state:"일부 구현",note:"현재는 업무량 비율과 추천 이유를 표시합니다. 진행 중 사건, 예상 시간, 팀 역량 커버리지는 다음 단계입니다."},kind:"part"},
+  {zh:{m:["手工汇总后交接审批","信息分散，经验难复用"],p:"交接不清，结案经验流失",a:["审批后自动更新专家经验库","授权、脱敏后沉淀案件结果"],title:"审批后更新专家经验库",
+      why:"两级审批绑定资料、团队、冲突结果和报价，数据变化后会提示重新审批。立项后生成脱敏草稿，自动检查残留名称和编号，复核授权后写入案例库，下次匹配可以检索到这条经验。",
+      human:"复核人逐句检查脱敏文本并授权；案例标为“接案阶段”，发现是待核验线索，不记作专家业绩。",state:"已实现",note:"归档前置校验与独立残留检查已于 12/02 完成。"},
+   ko:{m:["결과를 수작업으로 정리해 인계·승인","정보가 흩어지고 경험 재사용이 어려움"],p:"인계 모호, 사건 경험이 사라짐",a:["승인 후 전문가 경험 DB 갱신","동의·비식별화 후 사건 결과 축적"],title:"승인 후 전문가 경험 DB 갱신",
+      why:"2단계 승인은 자료·팀·이해상충 결과·견적에 묶여 있어 데이터가 바뀌면 재승인을 요청합니다. 프로젝트 등록 후 비식별화 초안을 만들고 남은 이름과 번호를 자동 점검하며, 검토·승인 후 사례 DB에 기록되어 다음 매칭에서 검색됩니다.",
+      human:"검토자가 비식별 문장을 한 줄씩 확인하고 승인합니다. 사례는 ‘수임 단계’로 표시되고 발견 사항은 확인 대상 단서이며, 전문가 실적으로 기록되지 않습니다.",state:"구현됨",note:"보관 전 조건 검증과 독립 잔여 정보 점검은 12/02에 완료했습니다."},kind:"done"}
+];
+const UI={zh:{pain:"痛点",now:"当前环节",human:"人工确认保留",dev:"开发状态",flow:"人工流程与 Agent 流程对照",title:"跨境尽调 Agent",htmlLang:"zh-CN"},
+          ko:{pain:"문제점",now:"현재 단계",human:"사람의 확인 유지",dev:"개발 상태",flow:"수작업 흐름과 Agent 흐름 비교",title:"크로스보더 실사 Agent",htmlLang:"ko"}};
+const rowsEl=document.getElementById("rows"),detail=document.getElementById("detail");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let lang="zh",current=0;
+function renderRows(){const u=UI[lang];document.getElementById("flow").setAttribute("aria-label",u.flow);
+  rowsEl.innerHTML=ROWS.map((row,i)=>{const r=row[lang],n=String(i+1).padStart(2,"0");return `<button type="button" class="flow-row" id="row-${i}" aria-pressed="${i===current}" aria-controls="detail">
+  <span class="cell manual"><span class="num">${n}</span><span><b>${esc(r.m[0])}</b><small>${esc(r.m[1])}</small></span></span>
+  <span class="pain"><span>${u.pain} ${n}</span><b>${esc(r.p)}</b></span>
+  <span class="cell agent"><span class="num">${n}</span><span><b>${esc(r.a[0])}</b><small>${esc(r.a[1])}</small></span></span></button>`}).join("")}
+function show(i){current=i;const row=ROWS[i],r=row[lang],u=UI[lang];document.querySelectorAll(".flow-row").forEach((b,j)=>b.setAttribute("aria-pressed",String(j===i)));
+  detail.innerHTML=`<div><div class="eyebrow">${u.now} · ${String(i+1).padStart(2,"0")}</div><h3>${esc(r.title)}<span class="chip ${row.kind}">${esc(r.state)}</span></h3><p class="why">${esc(r.why)}</p></div>
+  <div class="detail-side"><div class="box human"><label>${u.human}</label>${esc(r.human)}</div><div class="box state"><label>${u.dev}</label>${esc(r.note)}</div></div>`}
+function setLang(l){lang=l==="ko"?"ko":"zh";const root=document.documentElement;root.setAttribute("data-lang",lang);root.setAttribute("lang",UI[lang].htmlLang);document.title=UI[lang].title;
+  document.querySelectorAll(".lang-switch button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===lang)));
+  renderRows();show(current);try{localStorage.setItem("dd-site-lang",lang)}catch(e){}}
+document.querySelector(".lang-switch").addEventListener("click",e=>{const b=e.target.closest("button[data-lang]");if(b)setLang(b.dataset.lang)});
+rowsEl.addEventListener("click",e=>{const b=e.target.closest(".flow-row");if(b)show(Number(b.id.slice(4)))});
+rowsEl.addEventListener("keydown",e=>{const b=e.target.closest(".flow-row");if(!b)return;const i=Number(b.id.slice(4));let j=null;if(e.key==="ArrowDown")j=Math.min(ROWS.length-1,i+1);if(e.key==="ArrowUp")j=Math.max(0,i-1);if(j!==null){e.preventDefault();show(j);document.getElementById("row-"+j).focus()}});
+let saved=null;try{saved=localStorage.getItem("dd-site-lang")}catch(e){}
+setLang(saved||((navigator.language||"").toLowerCase().startsWith("ko")?"ko":"zh"));
+</script>
+
+</body>
+</html>
