@@ -158,6 +158,44 @@ tr:last-child td{border-bottom:0}
 .accept label{font-weight:700;color:var(--agent);margin-right:6px}
 .plan-note{margin-top:14px;font-size:14px;color:var(--muted)}
 
+/* ---------- ROI */
+.roi-method{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;margin-bottom:22px}
+.formula{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:18px 20px;display:grid;gap:10px;align-content:start}
+.formula .eq{font:500 15px/1.6 var(--mono);background:var(--paper);border-radius:8px;padding:10px 12px;overflow-wrap:anywhere}
+.formula p{font-size:14px;color:var(--muted)}
+.formula ul{margin:0;padding-left:18px;font-size:14px;color:var(--muted)}
+.roles{display:grid;gap:10px;align-content:start}
+.role{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:baseline;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.role b{font-size:15px}
+.role small{grid-column:1/-1;font-size:13px;color:var(--muted)}
+.role .rate{font:500 15px var(--mono);font-variant-numeric:tabular-nums}
+.roi-table td.n,.roi-table th.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.roi-table td.save{color:var(--human);font-weight:700}
+.roi-table tfoot td{font-weight:700;background:var(--paper);border-top:1px solid var(--line)}
+.roi-table .who{font-size:12px;color:var(--faint);display:block}
+.roi-calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:22px;margin-top:22px}
+.inputs{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:grid;gap:10px;align-content:start}
+.inputs h3,.kpi-wrap h3{font-size:17px}
+.field{display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:10px;align-items:center;font-size:14px}
+.field input{width:100%;font:500 14px var(--mono);color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:7px 9px;text-align:right}
+.field input:focus-visible{outline:2px solid var(--agent);outline-offset:1px}
+.inputs .hint{font-size:12px;color:var(--faint)}
+.reset{justify-self:start;border:1px solid var(--line);background:transparent;color:var(--muted);font:500 13px var(--body);border-radius:8px;padding:6px 12px;cursor:pointer}
+.reset:focus-visible{outline:2px solid var(--agent);outline-offset:2px}
+.kpi-wrap{display:grid;gap:12px;align-content:start}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:2px;align-content:start}
+.kpi span{font-size:12px;color:var(--muted)}
+.kpi b{font:500 22px/1.25 var(--mono);font-variant-numeric:tabular-nums}
+.kpi small{font-size:12px;color:var(--faint)}
+.kpi.main{background:var(--human-bg);border-color:transparent}
+.kpi.main b{color:var(--human)}
+.scen td.n{text-align:right}
+.roi-notes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:22px}
+.roi-notes .out ul{margin:0}
+@media (max-width:860px){.roi-method,.roi-calc,.roi-notes{grid-template-columns:1fr}}
+@media (max-width:560px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.field{grid-template-columns:minmax(0,1fr) 108px}}
+
 /* ---------- target */
 .target{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px}
 .checks{list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -290,6 +328,98 @@ footer{padding-block:28px 48px;border-top:1px solid var(--line);font-size:13px;c
           <tr><td>Claude API</td><td><span class="zh">可选云端模型</span><span class="ko">선택형 클라우드 모델</span></td><td><span class="zh">解析后的文本块、文件名与术语表；原始文件不发送</span><span class="ko">파싱된 텍스트 블록, 파일명, 용어집. 원본 파일은 보내지 않음</span></td></tr>
         </tbody>
       </table>
+    </div>
+  </div>
+</section>
+
+<section id="roi" aria-labelledby="roi-t">
+  <div class="sec-head">
+    <div class="eyebrow"><span class="zh">投资回报 ROI</span><span class="ko">투자 수익률 ROI</span></div>
+    <h2 id="roi-t"><span class="zh">每个案件省下约 34 小时，大约 5–6 个月收回投入</span><span class="ko">사건 하나에 약 34시간 절약, 약 5~6개월이면 투자 회수</span></h2>
+    <p><span class="zh">按人才库的职级把成员分为初级和高级，逐步计算有无 Agent 的工时差，再乘以各职级的人力成本。下方数字可以直接修改，结果会实时重算。</span><span class="ko">인재 DB의 직급에 따라 구성원을 주니어와 시니어로 나누고, 단계별로 Agent 유무에 따른 업무 시간 차이를 계산한 뒤 직급별 인건비를 곱했습니다. 아래 숫자는 직접 바꿀 수 있고 결과가 바로 다시 계산됩니다.</span></p>
+  </div>
+
+  <div class="roi-method">
+    <div class="formula">
+      <h3><span class="zh">采用的口径：人力成本节约型 ROI</span><span class="ko">적용 기준: 인건비 절감형 ROI</span></h3>
+      <div class="eq"><span class="zh">ROI = (节省的人力成本 − 系统总成本) ÷ 系统总成本</span><span class="ko">ROI = (절감 인건비 − 시스템 총비용) ÷ 시스템 총비용</span></div>
+      <div class="eq"><span class="zh">节省的人力成本 = Σ 各职级节省工时 × 该职级每小时成本 × 年案件数 × 兑现率</span><span class="ko">절감 인건비 = Σ 직급별 절약 시간 × 직급별 시간당 비용 × 연간 사건 수 × 실현율</span></div>
+      <p><span class="zh">同时报告第一年 ROI、三年 ROI 和回收期。选这个口径，是因为本系统的收益主要就是省下的工时，而工时可以按步骤、按职级计时核实。</span><span class="ko">1년 차 ROI, 3년 ROI, 회수 기간을 함께 제시합니다. 이 시스템의 효과는 주로 절약된 업무 시간이고, 시간은 단계별·직급별로 측정해 확인할 수 있기 때문에 이 기준을 골랐습니다.</span></p>
+      <ul>
+        <li><span class="zh">没有用收入型 ROI：省下的时间能不能变成更多收入，取决于案源，难以验证。</span><span class="ko">매출형 ROI는 쓰지 않았습니다. 절약된 시간이 매출로 바뀌는지는 수주 상황에 달려 있어 검증하기 어렵습니다.</span></li>
+        <li><span class="zh">没有用 NPV / IRR 作主指标：还要假设折现率和多年现金流，不确定性更大。</span><span class="ko">NPV / IRR은 주 지표로 쓰지 않았습니다. 할인율과 여러 해 현금흐름까지 가정해야 해서 불확실성이 더 큽니다.</span></li>
+      </ul>
+    </div>
+    <div class="roles" aria-label="职级与人力成本">
+      <div class="role"><b><span class="zh">初级 · Analyst</span><span class="ko">주니어 · Analyst</span></b><span class="rate" data-rate="j"></span>
+        <small><span class="zh">人才库 16 人。负责阅读、整理、翻译核对和补件跟进。假设年薪 5,800 万韩元。</span><span class="ko">인재 DB 16명. 자료 열람·정리, 번역 확인, 보완 요청 관리를 맡습니다. 연봉 5,800만 원 가정.</span></small></div>
+      <div class="role"><b><span class="zh">高级 · Manager / Director</span><span class="ko">시니어 · Manager / Director</span></b><span class="rate" data-rate="s"></span>
+        <small><span class="zh">人才库 12 人（7 + 5）。负责风险判断、组队和审批材料。假设年薪 1.3 亿韩元。</span><span class="ko">인재 DB 12명(7 + 5). 위험 판단, 팀 구성, 승인 자료를 맡습니다. 연봉 1.3억 원 가정.</span></small></div>
+      <div class="role"><b><span class="zh">合伙人 · Partner</span><span class="ko">파트너 · Partner</span></b><span class="rate" data-rate="p"></span>
+        <small><span class="zh">人才库 2 人。只参与第二级审批。假设年薪 3 亿韩元。</span><span class="ko">인재 DB 2명. 2단계 승인에만 참여합니다. 연봉 3억 원 가정.</span></small></div>
+      <p class="hint" style="font-size:12px;color:var(--faint)"><span class="zh">每小时成本 = 年薪 × 1.3（四大保险、办公等附加成本）÷ 1,900 工作小时，取整。年薪是假设值，没有查到可靠的公开分职级数据，请按实际情况修改。</span><span class="ko">시간당 비용 = 연봉 × 1.3(4대 보험, 사무 비용 등) ÷ 연 1,900시간, 반올림. 연봉은 가정값입니다. 신뢰할 만한 직급별 공개 자료를 찾지 못했으니 실제 값으로 바꿔 주세요.</span></p>
+    </div>
+  </div>
+
+  <h3 style="font-size:18px;margin-bottom:10px"><span class="zh">每个案件的工时差（按职级）</span><span class="ko">사건당 업무 시간 차이(직급별)</span></h3>
+  <div class="table-wrap">
+    <table class="roi-table">
+      <thead><tr>
+        <th><span class="zh">步骤</span><span class="ko">단계</span></th>
+        <th><span class="zh">职级</span><span class="ko">직급</span></th>
+        <th class="n"><span class="zh">纯人工</span><span class="ko">수작업</span></th>
+        <th class="n"><span class="zh">Agent + 人工复核</span><span class="ko">Agent + 사람 검토</span></th>
+        <th class="n"><span class="zh">节省</span><span class="ko">절약</span></th>
+      </tr></thead>
+      <tbody id="roi-rows"></tbody>
+      <tfoot id="roi-foot"></tfoot>
+    </table>
+  </div>
+  <p class="plan-note"><span class="zh">单位：小时。“Agent + 人工复核”已包含人对照原文核对结果的时间；合伙人只计审批时阅读材料的时间。</span><span class="ko">단위: 시간. ‘Agent + 사람 검토’에는 사람이 원문과 대조해 결과를 확인하는 시간이 포함되어 있습니다. 파트너는 승인 자료를 읽는 시간만 계산했습니다.</span></p>
+
+  <div class="roi-calc">
+    <form class="inputs" id="roi-form" onsubmit="return false">
+      <h3><span class="zh">修改假设</span><span class="ko">가정 바꾸기</span></h3>
+      <label class="field"><span><span class="zh">每个案件的资料份数</span><span class="ko">사건당 자료 수</span></span><input type="number" name="docs" min="1" max="500" step="1"></label>
+      <label class="field"><span><span class="zh">每年案件数</span><span class="ko">연간 사건 수</span></span><input type="number" name="cases" min="1" max="1000" step="1"></label>
+      <label class="field"><span><span class="zh">初级每小时成本（韩元）</span><span class="ko">주니어 시간당 비용(원)</span></span><input type="number" name="rj" min="0" step="1000"></label>
+      <label class="field"><span><span class="zh">高级每小时成本（韩元）</span><span class="ko">시니어 시간당 비용(원)</span></span><input type="number" name="rs" min="0" step="1000"></label>
+      <label class="field"><span><span class="zh">合伙人每小时成本（韩元）</span><span class="ko">파트너 시간당 비용(원)</span></span><input type="number" name="rp" min="0" step="1000"></label>
+      <label class="field"><span><span class="zh">节省兑现率（%）</span><span class="ko">절약 실현율(%)</span></span><input type="number" name="real" min="0" max="100" step="5"></label>
+      <label class="field"><span><span class="zh">一次性投入（万韩元，不含培训）</span><span class="ko">초기 투자(만 원, 교육 제외)</span></span><input type="number" name="capex" min="0" step="100"></label>
+      <label class="field"><span><span class="zh">每年运维成本（万韩元）</span><span class="ko">연간 운영 비용(만 원)</span></span><input type="number" name="opex" min="0" step="100"></label>
+      <p class="hint"><span class="zh">兑现率：估算省下的时间里，实际能省下来的比例。基准取 80%，留出熟悉系统和例外情况的余量。</span><span class="ko">실현율: 추정 절약 시간 중 실제로 줄어드는 비율입니다. 시스템 적응과 예외 상황을 고려해 기준값을 80%로 잡았습니다.</span></p>
+      <button type="button" class="reset" id="roi-reset"><span class="zh">恢复基准值</span><span class="ko">기준값으로 되돌리기</span></button>
+    </form>
+    <div class="kpi-wrap">
+      <h3><span class="zh">计算结果</span><span class="ko">계산 결과</span></h3>
+      <div class="kpis" id="roi-kpis" aria-live="polite"></div>
+      <div class="table-wrap">
+        <table class="scen">
+          <thead><tr><th><span class="zh">情景（兑现率）</span><span class="ko">시나리오(실현율)</span></th><th class="n"><span class="zh">年节省</span><span class="ko">연간 절감</span></th><th class="n"><span class="zh">第一年 ROI</span><span class="ko">1년 차 ROI</span></th><th class="n"><span class="zh">三年 ROI</span><span class="ko">3년 ROI</span></th><th class="n"><span class="zh">回收期</span><span class="ko">회수 기간</span></th></tr></thead>
+          <tbody id="roi-scen"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="roi-notes">
+    <div class="out">
+      <h3><span class="zh">成本包括什么（基准值）</span><span class="ko">비용 구성(기준값)</span></h3>
+      <ul>
+        <li><span class="zh">本机模型工作站 600 万韩元：运行 Qwen，资料不出公司，没有按次计费的 API 费用。</span><span class="ko">로컬 모델 워크스테이션 600만 원: Qwen을 실행하며 자료가 회사 밖으로 나가지 않고 호출당 API 비용이 없습니다.</span></li>
+        <li><span class="zh">部署与定制 1,000 万韩元：核对清单、补件函模板、人才库导入。</span><span class="ko">구축·맞춤화 1,000만 원: 점검표, 보완 요청서 양식, 인재 DB 이관.</span></li>
+        <li><span class="zh">培训：30 人各 3 小时，按各自职级成本计算（自动随时薪变化）。</span><span class="ko">교육: 30명이 각 3시간, 직급별 비용으로 계산(시간당 비용에 따라 자동 반영).</span></li>
+        <li><span class="zh">每年运维 1,000 万韩元：约 0.1 名工程师维护、模型更新、电费。</span><span class="ko">연간 운영 1,000만 원: 엔지니어 약 0.1명 유지보수, 모델 업데이트, 전기료.</span></li>
+      </ul>
+    </div>
+    <div class="out">
+      <h3><span class="zh">哪些是实测，哪些是估算</span><span class="ko">실측과 추정의 구분</span></h3>
+      <ul>
+        <li><span class="zh">实测：演示案卷 15 份资料，本机 Qwen 首轮处理 42 分钟，补件轮 6 分钟，处理时不需要人守着。</span><span class="ko">실측: 시연 사건 자료 15건, 로컬 Qwen 1차 처리 42분, 보완 회차 6분. 처리 중 사람이 지켜볼 필요가 없습니다.</span></li>
+        <li><span class="zh">估算：各步骤的人工工时和年薪。下一步在试点案件中逐步计时，用实测值替换。</span><span class="ko">추정: 단계별 사람 업무 시간과 연봉. 다음 단계에서 시범 사건으로 단계별 시간을 재고 실측값으로 바꿉니다.</span></li>
+        <li><span class="zh">没有计入（所以结果偏保守）：多接案件带来的收入、少漏风险避免的损失、首轮结果提前出来带来的客户体验。</span><span class="ko">포함하지 않은 효과(그래서 결과가 보수적): 추가 수임 매출, 위험 누락 감소로 피한 손실, 1차 결과가 빨리 나와 좋아지는 고객 경험.</span></li>
+      </ul>
     </div>
   </div>
 </section>
@@ -490,6 +620,79 @@ rowsEl.addEventListener("keydown",e=>{const b=e.target.closest(".flow-row");if(!
 let saved=null;try{saved=localStorage.getItem("dd-site-lang")}catch(e){}
 setLang(saved||((navigator.language||"").toLowerCase().startsWith("ko")?"ko":"zh"));
 </script>
+<script>
+(()=>{
+const BASE={docs:40,cases:40,rj:40000,rs:89000,rp:205000,real:80,capex:1600,opex:1000};
+const HEAD={j:16,s:12,p:2}, TRAIN_H=3, DAY_H=7, MACHINE_MIN_PER_DOC=42/15, HOURS_YEAR=1900;
+/* 每步：[纯人工, Agent+人工复核]，单位小时；n = 资料份数 */
+const STEPS=[
+  {zh:"① 资料接收与整理",ko:"① 자료 접수·정리",read:true,j:n=>[n*3/60,n*0.5/60]},
+  {zh:"② 阅读、分类、翻译、抽取",ko:"② 열람·분류·번역·추출",read:true,j:n=>[n*30/60,n*6/60]},
+  {zh:"③ 补件清单、补件函、邮件（2 轮）",ko:"③ 보완 목록·요청서·이메일(2회)",j:()=>[3,0.5],s:()=>[1,0.5]},
+  {zh:"③ 风险、关系图、时间线",ko:"③ 위험·관계도·타임라인",j:()=>[4,1],s:()=>[8,4]},
+  {zh:"④ 专家匹配与组队",ko:"④ 전문가 매칭·팀 구성",s:()=>[3,0.5]},
+  {zh:"⑤ 两级审批材料",ko:"⑤ 2단계 승인 자료",s:()=>[2,0.5],p:()=>[1,0.5]},
+  {zh:"⑥ 脱敏与案例入库",ko:"⑥ 비식별·사례 DB 저장",j:()=>[3,0.5],s:()=>[0,0.5]},
+];
+const ROLE={j:["初级","주니어"],s:["高级","시니어"],p:["合伙人","파트너"]};
+const form=document.getElementById("roi-form");
+const bi=(zh,ko)=>`<span class="zh">${zh}</span><span class="ko">${ko}</span>`;
+const h=x=>(Math.round(x*10)/10).toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1});
+const man=x=>Math.round(x/1e4).toLocaleString("en-US");
+const won=x=>bi(man(x)+" 万韩元",man(x)+"만 원");
+const pct=x=>isFinite(x)?Math.round(x*100)+"%":"—";
+const months=x=>isFinite(x)&&x>=0?bi((Math.round(x*10)/10)+" 个月",(Math.round(x*10)/10)+"개월"):bi("无法回收","회수 불가");
+
+function read(){const v={};for(const k in BASE){const n=parseFloat(form.elements[k].value);v[k]=isFinite(n)&&n>=0?n:BASE[k]}return v}
+function model(v){
+  const rate={j:v.rj,s:v.rs,p:v.rp}, saved={j:0,s:0,p:0}, before={j:0,s:0,p:0}, after={j:0,s:0,p:0}, rows=[];
+  let readBefore=0, readAfter=0;
+  STEPS.forEach(st=>["j","s","p"].forEach(r=>{if(!st[r])return;const[a,b]=st[r](v.docs);
+    before[r]+=a;after[r]+=b;saved[r]+=a-b;rows.push({st,r,a,b});if(st.read&&r==="j"){readBefore+=a;readAfter+=b}}));
+  const perCase=saved.j*rate.j+saved.s*rate.s+saved.p*rate.p;
+  const benefit=perCase*v.cases*v.real/100;
+  const training=TRAIN_H*(HEAD.j*rate.j+HEAD.s*rate.s+HEAD.p*rate.p);
+  const oneOff=v.capex*1e4+training, opex=v.opex*1e4;
+  const scen=r=>{const b=perCase*v.cases*r;const y1=(b-oneOff-opex)/(oneOff+opex);const c3=oneOff+3*opex;
+    return {b,y1,y3:(3*b-c3)/c3,pay:b>opex?oneOff/((b-opex)/12):Infinity}};
+  return {rows,before,after,saved,perCase,benefit,training,oneOff,opex,scen,
+    hoursSaved:(saved.j+saved.s+saved.p),fte:(saved.j+saved.s+saved.p)*v.cases*v.real/100/HOURS_YEAR,
+    readDays:[readBefore/DAY_H,(v.docs*MACHINE_MIN_PER_DOC/60+readAfter)/DAY_H]};
+}
+function render(){
+  const v=read(), m=model(v);
+  document.querySelectorAll("[data-rate]").forEach(el=>{const r=el.dataset.rate;el.innerHTML=bi(
+    ({j:v.rj,s:v.rs,p:v.rp})[r].toLocaleString("en-US")+" 韩元/小时",({j:v.rj,s:v.rs,p:v.rp})[r].toLocaleString("en-US")+"원/시간")});
+  document.getElementById("roi-rows").innerHTML=m.rows.map(x=>`<tr><td>${bi(x.st.zh,x.st.ko)}</td><td>${bi(ROLE[x.r][0],ROLE[x.r][1])}</td>
+    <td class="n">${h(x.a)}</td><td class="n">${h(x.b)}</td><td class="n save">${h(x.a-x.b)}</td></tr>`).join("");
+  document.getElementById("roi-foot").innerHTML=["j","s","p"].map(r=>`<tr><td>${bi("小计","소계")}</td><td>${bi(ROLE[r][0],ROLE[r][1])}</td>
+    <td class="n">${h(m.before[r])}</td><td class="n">${h(m.after[r])}</td><td class="n save">${h(m.saved[r])}</td></tr>`).join("")+
+    `<tr><td>${bi("合计","합계")}</td><td></td><td class="n">${h(m.before.j+m.before.s+m.before.p)}</td><td class="n">${h(m.after.j+m.after.s+m.after.p)}</td><td class="n save">${h(m.hoursSaved)}</td></tr>`;
+  const s=m.scen(v.real/100), y3cost=m.oneOff+3*m.opex;
+  const unit=m.perCase*v.real/100, be=unit>0?Math.ceil((m.oneOff+m.opex)/unit):"—";
+  const k=(cls,lzh,lko,val,nzh,nko)=>`<div class="kpi ${cls}"><span>${bi(lzh,lko)}</span><b>${val}</b><small>${bi(nzh,nko)}</small></div>`;
+  document.getElementById("roi-kpis").innerHTML=[
+    k("","每案节省工时","사건당 절약 시간",bi(h(m.hoursSaved)+" 小时",h(m.hoursSaved)+"시간"),`初级 ${h(m.saved.j)} · 高级 ${h(m.saved.s)} · 合伙人 ${h(m.saved.p)}`,`주니어 ${h(m.saved.j)} · 시니어 ${h(m.saved.s)} · 파트너 ${h(m.saved.p)}`),
+    k("","每案节省人力成本","사건당 절감 인건비",won(m.perCase),"按 100% 兑现","실현율 100% 기준"),
+    k("","读完全部资料","전체 자료 열람 완료",bi(h(m.readDays[0])+" → "+h(m.readDays[1])+" 天",h(m.readDays[0])+" → "+h(m.readDays[1])+"일"),"每天 7 小时，含机器处理和复核","하루 7시간, 기계 처리·검토 포함"),
+    k("main","第一年 ROI","1년 차 ROI",pct(s.y1),`投入 ${man(m.oneOff+m.opex)} 万韩元`,`투자 ${man(m.oneOff+m.opex)}만 원`),
+    k("main","三年 ROI","3년 ROI",pct(s.y3),`三年投入 ${man(y3cost)} 万韩元`,`3년 투자 ${man(y3cost)}만 원`),
+    k("main","回收期","회수 기간",months(s.pay),`年节省 ${man(m.benefit)} 万韩元`,`연간 절감 ${man(m.benefit)}만 원`),
+  ].join("")+`<p class="hint" style="grid-column:1/-1;font-size:12px;color:var(--faint);margin:0">${bi(
+    `一年释放约 ${h(m.fte)} 名全职人员的工时，可用来多接案件或做更深的分析。一次性投入含培训 ${man(m.training)} 万韩元。按当前兑现率，每年约 ${be} 件案件第一年即可打平。`,
+    `1년에 약 ${h(m.fte)}명 분량의 업무 시간이 생기며, 추가 수임이나 더 깊은 분석에 쓸 수 있습니다. 초기 투자에는 교육비 ${man(m.training)}만 원이 포함됩니다. 현재 실현율이면 연간 약 ${be}건부터 1년 차에 손익분기입니다.`)}</p>`;
+  const rs=[...new Set([50,v.real,100])].sort((a,b)=>a-b);
+  document.getElementById("roi-scen").innerHTML=rs.map(r=>{const x=m.scen(r/100);
+    const name=r===v.real?bi("基准","기준"):r<v.real?bi("保守","보수"):bi("乐观","낙관");
+    return `<tr><td>${name}${bi("（"+r+"%）"," ("+r+"%)")}</td><td class="n mono">${won(x.b)}</td><td class="n mono">${pct(x.y1)}</td><td class="n mono">${pct(x.y3)}</td><td class="n mono">${months(x.pay)}</td></tr>`}).join("");
+}
+function fill(){for(const k in BASE)form.elements[k].value=BASE[k];render()}
+form.addEventListener("input",render);
+document.getElementById("roi-reset").addEventListener("click",fill);
+fill();
+})();
+</script>
+
 
 </body>
 </html>
