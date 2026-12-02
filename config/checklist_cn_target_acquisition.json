@@ -1,0 +1,213 @@
+{
+  "name": "演示尽调清单 · 收购中国目标公司",
+  "disclaimer": "本清单为课程演示用的可配置示例，不是权威法律标准，也不构成法律意见；实际案件的资料要求由专业人员确定。",
+  "version": "demo-2.0",
+  "items": [
+    {
+      "item_id": "K01",
+      "name": "目标公司营业执照",
+      "description": "主体资格与注册资本",
+      "required": true,
+      "applicability": "applicable",
+      "accepted_categories": [
+        "entity_cert"
+      ],
+      "keywords": [
+        "营业执照",
+        "Business License"
+      ],
+      "name_ko": "대상회사 영업집조(营业执照)",
+      "description_ko": "주체 자격 및 등록자본"
+    },
+    {
+      "item_id": "K02",
+      "name": "公司章程",
+      "description": "现行有效的公司章程",
+      "required": true,
+      "applicability": "applicable",
+      "accepted_categories": [
+        "entity_cert",
+        "other",
+        "pending_manual"
+      ],
+      "keywords": [
+        "章程",
+        "Articles of Association"
+      ],
+      "name_ko": "회사 정관(公司章程)",
+      "description_ko": "현행 유효한 회사 정관"
+    },
+    {
+      "item_id": "K03",
+      "name": "股东名册",
+      "description": "用于核对持股比例",
+      "required": true,
+      "applicability": "applicable",
+      "accepted_categories": [
+        "entity_cert",
+        "other",
+        "pending_manual"
+      ],
+      "keywords": [
+        "股东名册",
+        "Register of Members"
+      ],
+      "name_ko": "주주명부(股东名册)",
+      "description_ko": "지분율 대조용"
+    },
+    {
+      "item_id": "K04",
+      "name": "FY2024 审计报告",
+      "description": "最近第二个会计年度",
+      "required": true,
+      "applicability": "applicable",
+      "accepted_categories": [
+        "financial"
+      ],
+      "keywords": [
+        "审计报告"
+      ],
+      "keywords_all": [
+        "2024"
+      ],
+      "name_ko": "FY2024 감사보고서",
+      "description_ko": "직전전기 회계연도"
+    },
+    {
+      "item_id": "K05",
+      "name": "FY2025 审计报告",
+      "description": "最近一个会计年度",
+      "required": true,
+      "applicability": "applicable",
+      "accepted_categories": [
+        "financial"
+      ],
+      "keywords": [
+        "审计报告"
+      ],
+      "keywords_all": [
+        "2025"
+      ],
+      "name_ko": "FY2025 감사보고서",
+      "description_ko": "직전 회계연도"
+    },
+    {
+      "item_id": "K06",
+      "name": "重大合同",
+      "description": "对收入或经营有重大影响的合同",
+      "required": true,
+      "applicability": "applicable",
+      "accepted_categories": [
+        "contract"
+      ],
+      "keywords": [],
+      "name_ko": "주요 계약서",
+      "description_ko": "매출 또는 영업에 중대한 영향을 미치는 계약"
+    },
+    {
+      "item_id": "K07",
+      "name": "诉讼情况",
+      "description": "判决书、裁定书或仲裁文书",
+      "required": true,
+      "applicability": "applicable",
+      "accepted_categories": [
+        "litigation"
+      ],
+      "keywords": [],
+      "name_ko": "소송 관련 자료",
+      "description_ko": "판결문, 결정문 또는 중재 서류"
+    },
+    {
+      "item_id": "K08",
+      "name": "行政处罚/合规文件",
+      "description": "行政处罚决定书、许可和证书",
+      "required": true,
+      "applicability": "applicable",
+      "accepted_categories": [
+        "compliance"
+      ],
+      "keywords": [],
+      "name_ko": "행정처분·컴플라이언스 문서",
+      "description_ko": "행정처분 결정서, 인허가 및 증서"
+    },
+    {
+      "item_id": "K09",
+      "name": "对外担保与股权质押说明",
+      "description": "股权是否已质押、是否存在对外担保",
+      "required": true,
+      "applicability": "applicable",
+      "accepted_categories": [
+        "correspondence",
+        "contract",
+        "other",
+        "pending_manual"
+      ],
+      "keywords": [
+        "担保",
+        "质押"
+      ],
+      "name_ko": "대외 보증 및 지분 질권 설정 설명서",
+      "description_ko": "지분 질권 설정 여부와 대외 보증 존재 여부"
+    },
+    {
+      "item_id": "K10",
+      "name": "关联交易说明",
+      "description": "关联方交易的金额与定价",
+      "required": true,
+      "applicability": "applicable",
+      "accepted_categories": [
+        "correspondence",
+        "contract",
+        "other",
+        "pending_manual"
+      ],
+      "keywords": [
+        "关联交易"
+      ],
+      "name_ko": "특수관계자 거래 설명서",
+      "description_ko": "특수관계자 거래의 금액과 가격 산정 방식"
+    },
+    {
+      "item_id": "K11",
+      "name": "客户调查需求书",
+      "description": "客户的调查范围与回复期限",
+      "required": true,
+      "applicability": "applicable",
+      "accepted_categories": [
+        "client_request"
+      ],
+      "keywords": [],
+      "name_ko": "고객 실사 요청서",
+      "description_ko": "고객의 조사 범위와 회신 기한"
+    }
+  ],
+  "expiry_rule": {
+    "applies_to_categories": [
+      "entity_cert"
+    ],
+    "severity": "high"
+  },
+  "discrepancy_amount_types": [
+    "registered_capital",
+    "revenue"
+  ],
+  "discrepancy_date_types": [],
+  "knowledge_basis": {
+    "owner": "知识管理员（课程演示）",
+    "source": "对应项目/客户类型的资料要求模板；实际部署需接入本机构的尽调手册、客户委托范围、保险承保规则或律所业务指引。",
+    "version": "demo-2.0",
+    "updated_at": "2026-12-02",
+    "scope": "演示尽调清单 · 收购中国目标公司",
+    "method": "按资料类别、文件名/标题关键词和会计年度匹配；条件适用项需人工确认；证照有效期结合已核实日期判断；人工确认优先显示。",
+    "caveat": "演示规则只用于说明如何按客户背景选择核对项，不代表任何机构的正式标准；条件适用项需人工确认，且清单命中不证明客户资料已全部齐备。",
+    "selection_key": "engagement_scope + client_type + target_industry + target_jurisdiction",
+    "required_context": [
+      "客户/委托方类型",
+      "目标公司行业与注册地",
+      "交易/服务范围",
+      "财务期间",
+      "客户或机构规则库编号"
+    ],
+    "context_source": "案件立项字段（委托方类型、行业、法域和范围）+ 当前内置演示规则；正式使用前需由知识管理员接入并校验本机构/客户的手册和规则库。"
+  }
+}

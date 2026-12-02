@@ -1,0 +1,64 @@
+{
+ "glossary_version": "ff4e1be1",
+ "target_lang": "ko",
+ "blocks": {
+  "b0001": {
+   "src_hash": "95ee206a5d",
+   "status": "done",
+   "text": "경영진 상황 설명",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0002": {
+   "src_hash": "f1bb510410",
+   "status": "done",
+   "text": "일자: 2026년 11월 10일",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0003": {
+   "src_hash": "b2a20b77bd",
+   "status": "done",
+   "text": "실사에 부합하기 위해, 회사 경영진은 최근 2년간의 경영 상황에 대해 다음과 같이 설명합니다.",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0004": {
+   "src_hash": "6336d7d2fa",
+   "status": "done",
+   "text": "1. 2024년도에 회사는 매출액으로 위안 3억 5,000만 원을 달성하였으며, 이는 전년 대비 약 12% 증가한 것입니다.",
+   "flags": [
+    "术语未按术语表翻译：人民币 → 应为「위안(CNY)」"
+   ],
+   "provider": "ollama"
+  },
+  "b0005": {
+   "src_hash": "4378e60279",
+   "status": "done",
+   "text": "2. 회사는 현재 2025년도 감사보고서를 작성 중이며, 2026년 12월 말 전에 완료할 예정입니다.",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0006": {
+   "src_hash": "2bb17a2548",
+   "status": "done",
+   "text": "3. 회사는 2024년도 감사보고서에서应收账款에 대한 한정의견이 주로 고객의 결제 진행 상황과 관련되어 있으며, 이는 회사의 지속적인 경영에 영향을 미치지 않는다고 판단합니다.",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0007": {
+   "src_hash": "62beeb3cca",
+   "status": "done",
+   "text": "경영진은 위 설명의 진실성을 보장합니다.",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0008": {
+   "src_hash": "42c072ea6f",
+   "status": "done",
+   "text": "【수업 과제용 가상 시연 자료입니다.】",
+   "flags": [],
+   "provider": "ollama"
+  }
+ }
+}

@@ -1,0 +1,15 @@
+.venv/
+.env
+.env.*
+!.env.example
+data/
+__pycache__/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+.superpowers/
+.streamlit/
+.DS_Store
+**/.DS_Store
+samples/precomputed.previous-*/
+.git/

@@ -1,0 +1,122 @@
+[
+{
+"block_id": "b0001",
+"order": 1,
+"text": "审计报告",
+"kind": "paragraph",
+"page": 1,
+"paragraph_index": null,
+"table_pos": null,
+"source": "text_layer",
+"ocr_confidence": null,
+"lang": "zh"
+},
+{
+"block_id": "b0002",
+"order": 2,
+"text": "恒川会计师事务所（特殊普通合伙）（虚构） 报告编号：恒审字〔2026〕第023号",
+"kind": "paragraph",
+"page": 1,
+"paragraph_index": null,
+"table_pos": null,
+"source": "text_layer",
+"ocr_confidence": null,
+"lang": "zh"
+},
+{
+"block_id": "b0003",
+"order": 3,
+"text": "上海恒远智能科技有限公司全体股东：",
+"kind": "paragraph",
+"page": 1,
+"paragraph_index": null,
+"table_pos": null,
+"source": "text_layer",
+"ocr_confidence": null,
+"lang": "zh"
+},
+{
+"block_id": "b0004",
+"order": 4,
+"text": "一、审计意见（无保留意见）",
+"kind": "paragraph",
+"page": 1,
+"paragraph_index": null,
+"table_pos": null,
+"source": "text_layer",
+"ocr_confidence": null,
+"lang": "zh"
+},
+{
+"block_id": "b0005",
+"order": 5,
+"text": "我们审计了上海恒远智能科技有限公司财务报表，包括2025年12月31日的资产负债表，2025年度的利润表、现金流量表以及财务报表附注。",
+"kind": "paragraph",
+"page": 1,
+"paragraph_index": null,
+"table_pos": null,
+"source": "text_layer",
+"ocr_confidence": null,
+"lang": "zh"
+},
+{
+"block_id": "b0006",
+"order": 6,
+"text": "我们认为，后附的财务报表在所有重大方面按照企业会计准则的规定编制，公允反映了公司2025年12月31日的财务状况以及2025年度的经营成果。",
+"kind": "paragraph",
+"page": 1,
+"paragraph_index": null,
+"table_pos": null,
+"source": "text_layer",
+"ocr_confidence": null,
+"lang": "zh"
+},
+{
+"block_id": "b0007",
+"order": 7,
+"text": "二、关键财务数据",
+"kind": "paragraph",
+"page": 1,
+"paragraph_index": null,
+"table_pos": null,
+"source": "text_layer",
+"ocr_confidence": null,
+"lang": "zh"
+},
+{
+"block_id": "b0008",
+"order": 8,
+"text": "2025年度营业收入为人民币3.8亿元，净利润为人民币3,400万元；2025年12月31日总资产为人民币4.5亿元，总负债为人民币2.4亿元。",
+"kind": "paragraph",
+"page": 1,
+"paragraph_index": null,
+"table_pos": null,
+"source": "text_layer",
+"ocr_confidence": null,
+"lang": "zh"
+},
+{
+"block_id": "b0009",
+"order": 9,
+"text": "2026年4月28日",
+"kind": "paragraph",
+"page": 1,
+"paragraph_index": null,
+"table_pos": null,
+"source": "text_layer",
+"ocr_confidence": null,
+"lang": "zh"
+},
+{
+"block_id": "b0010",
+"order": 10,
+"text": "【虚构演示资料，仅用于课程作业】",
+"kind": "paragraph",
+"page": 1,
+"paragraph_index": null,
+"table_pos": null,
+"source": "text_layer",
+"ocr_confidence": null,
+"lang": "zh"
+}
+]

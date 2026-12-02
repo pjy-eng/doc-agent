@@ -1,0 +1,48 @@
+{
+ "note": "虚构案卷的预期结果：故意埋入的问题和各批次后应得到的清单/风险。用于测试与演示，不是模型评估基准。",
+ "initial": [
+  "조사요청서_한빛인베스트먼트.docx",
+  "营业执照_恒远科技_扫描件.pdf",
+  "公司章程_恒远科技.docx",
+  "公司章程_恒远科技(副本).docx",
+  "股东名册_恒远科技.png",
+  "审计报告_FY2024_恒远科技.pdf",
+  "管理层情况说明_2025.docx",
+  "高新技术企业证书.pdf",
+  "Supply_Agreement_Hengyuan_Nordic.pdf",
+  "民事判决书_(2025)沪0199民初12345号.pdf",
+  "行政处罚决定书_恒环罚〔2025〕88号.pdf",
+  "董事会决议_扫描.pdf"
+ ],
+ "supplement": [
+  "审计报告_FY2025_恒远科技.pdf",
+  "对外担保及股权质押说明.docx",
+  "关联交易说明.docx"
+ ],
+ "missing_after_initial": [
+  "K05",
+  "K09",
+  "K10"
+ ],
+ "missing_after_supplement": [],
+ "inconsistencies": [
+  "registered_capital",
+  "legal_rep",
+  "revenue_2024"
+ ],
+ "expired": [
+  "高新技术企业证书"
+ ],
+ "risks_after_supplement": [
+  "R-PLEDGE",
+  "R-LIT",
+  "R-PEN",
+  "R-AUD",
+  "R-COC",
+  "R-RPT"
+ ],
+ "risks_new_after_supplement": [
+  "R-PLEDGE",
+  "R-RPT"
+ ]
+}

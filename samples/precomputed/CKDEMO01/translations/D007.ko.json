@@ -1,0 +1,62 @@
+{
+ "glossary_version": "ff4e1be1",
+ "target_lang": "ko",
+ "blocks": {
+  "b0001": {
+   "src_hash": "d78d990da1",
+   "status": "done",
+   "text": "상하이항위안스마트테크 유한회사 주주명부",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0002": {
+   "src_hash": "5f90a81b65",
+   "status": "done",
+   "text": "2026년 10월 31일 기준",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0003": {
+   "src_hash": "485c675268",
+   "status": "done",
+   "text": "순번 주주명칭 출자금액 (만 위안) 지분비율",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0004": {
+   "src_hash": "3851cc6c2e",
+   "status": "done",
+   "text": "1. 하이저우원교 투자 파트너십 (유한 파트너십) 3,600 60%",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0005": {
+   "src_hash": "9c83882ddb",
+   "status": "done",
+   "text": "2. 닝보헝신기업관리 유한회사 1,500 25%",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0006": {
+   "src_hash": "38e14ed008",
+   "status": "done",
+   "text": "3. 상하이항위안동심기업관리 파트너십 (유한 파트너십) 900 15%",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0007": {
+   "src_hash": "65a8f70b85",
+   "status": "done",
+   "text": "합계 6,000 100%",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0008": {
+   "src_hash": "59ced85fc5",
+   "status": "done",
+   "text": "가상 시연 자료는 과제용으로만 사용됩니다.",
+   "flags": [],
+   "provider": "ollama"
+  }
+ }
+}

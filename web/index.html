@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#15243a">
+  <title>跨境尽调 Agent</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">D</div><div><strong>Due Diligence</strong><small>AI WORKSPACE · CONCEPT DEMO</small></div></div>
+      <div class="side-label">运行环境</div>
+      <select id="modeSelect" class="select dark-select">
+        <option value="demo">演示规则 · 本地</option><option value="ollama">本机 Qwen · Ollama</option><option value="claude">Claude API</option>
+      </select>
+      <div id="modeStatus" class="mode-status"></div>
+      <section id="apiConfigPanel" class="api-config-panel" hidden>
+        <div class="api-config-title">Claude API 配置</div>
+        <label for="apiBaseUrl">API URL</label>
+        <input id="apiBaseUrl" type="url" placeholder="https://api.anthropic.com" autocomplete="url">
+        <small class="api-config-help">填写 Anthropic Messages API 兼容服务的基础 URL。</small>
+        <label for="apiModel">模型名称</label>
+        <input id="apiModel" type="text" placeholder="claude-opus-5-5" autocomplete="off">
+        <label for="apiKey">API 密钥</label>
+        <input id="apiKey" type="password" placeholder="已保存时留空即可" autocomplete="new-password">
+        <div id="apiConfigState" class="api-config-state">密钥保存在本机 .env 文件中，不会回显。</div>
+        <button id="saveApiConfig" class="api-config-save" type="button" data-action="save-api-config">保存 API 配置</button>
+      </section>
+      <div class="side-label side-label-row"><span>当前项目</span><button id="newCaseBtn" class="icon-btn" title="新建案件">＋</button></div>
+      <select id="caseSelect" class="select dark-select"></select>
+      <button id="precomputedBtn" class="side-demo" type="button" data-action="precomputed"><span>◈</span><span><b>载入演示案卷</b><small>预计算 · 恒远科技</small></span><i>→</i></button>
+      <div id="stepProgress" class="step-progress"></div>
+      <button id="reportBtn" class="side-report">▤　报告预览与下载</button>
+      <div class="sidebar-footer"><span class="tiny-dot"></span> 本地原型 · 虚构案卷
+        <p>Kroll 相关流程为概念方案，不代表其实际部署。演示中的公司与人员均为虚构。</p>
+      </div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar"><div><span class="eyebrow">PROJECT WORKFLOW</span><div class="top-title">跨境并购尽职调查</div></div>
+        <div class="top-actions"><a href="/workflow.html" class="provider-badge" style="text-decoration:none">人工流程 vs Agent 流程</a><span id="providerBadge" class="provider-badge">演示规则（非模型）</span><span id="caseBadge" class="case-badge"></span></div>
+      </header>
+      <div id="stepNav" class="step-nav"></div>
+      <section id="content" class="content"></section>
+      <footer class="page-footer"><button id="prevBtn" class="btn btn-quiet">← 上一步</button><span id="footerStep"></span><button id="nextBtn" class="btn btn-primary">下一步 →</button></footer>
+    </main>
+  </div>
+  <div id="modal" class="modal hidden"><div class="modal-backdrop" data-action="close-modal"></div><div class="modal-panel"><button class="modal-close" data-action="close-modal">×</button><div id="modalBody"></div></div></div>
+  <div id="toast" class="toast hidden"></div>
+  <script src="/assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+[
+{
+"block_id": "b0001",
+"order": 1,
+"text": "管理层情况说明",
+"kind": "paragraph",
+"page": null,
+"paragraph_index": 1,
+"table_pos": null,
+"source": "docx",
+"ocr_confidence": null,
+"lang": "zh"
+},
+{
+"block_id": "b0002",
+"order": 2,
+"text": "日期：2026年11月10日",
+"kind": "paragraph",
+"page": null,
+"paragraph_index": 2,
+"table_pos": null,
+"source": "docx",
+"ocr_confidence": null,
+"lang": "zh"
+},
+{
+"block_id": "b0003",
+"order": 3,
+"text": "为配合尽职调查，公司管理层就近两年经营情况说明如下：",
+"kind": "paragraph",
+"page": null,
+"paragraph_index": 3,
+"table_pos": null,
+"source": "docx",
+"ocr_confidence": null,
+"lang": "zh"
+},
+{
+"block_id": "b0004",
+"order": 4,
+"text": "1. 2024年度公司实现营业收入人民币3.5亿元，较上年增长约12%。",
+"kind": "paragraph",
+"page": null,
+"paragraph_index": 4,
+"table_pos": null,
+"source": "docx",
+"ocr_confidence": null,
+"lang": "zh"
+},
+{
+"block_id": "b0005",
+"order": 5,
+"text": "2. 公司目前正在编制2025年度审计报告，预计在2026年12月底前完成。",
+"kind": "paragraph",
+"page": null,
+"paragraph_index": 5,
+"table_pos": null,
+"source": "docx",
+"ocr_confidence": null,
+"lang": "zh"
+},
+{
+"block_id": "b0006",
+"order": 6,
+"text": "3. 公司认为2024年度审计报告中关于应收账款的保留意见，主要涉及客户付款进度，不影响公司持续经营。",
+"kind": "paragraph",
+"page": null,
+"paragraph_index": 6,
+"table_pos": null,
+"source": "docx",
+"ocr_confidence": null,
+"lang": "zh"
+},
+{
+"block_id": "b0007",
+"order": 7,
+"text": "管理层对以上说明的真实性负责。",
+"kind": "paragraph",
+"page": null,
+"paragraph_index": 7,
+"table_pos": null,
+"source": "docx",
+"ocr_confidence": null,
+"lang": "zh"
+},
+{
+"block_id": "b0008",
+"order": 8,
+"text": "【虚构演示资料，仅用于课程作业】",
+"kind": "paragraph",
+"page": null,
+"paragraph_index": 8,
+"table_pos": null,
+"source": "docx",
+"ocr_confidence": null,
+"lang": "zh"
+}
+]

@@ -1,0 +1,6734 @@
+{
+ "case_id": "CKDEMO01",
+ "title": "恒远科技收购尽调 · 预计算演示案卷（虚构）",
+ "scenario": "cn_target_acquisition",
+ "client_alias": "한빛인베스트먼트（虚构）",
+ "client_language": "ko",
+ "internal_language": "zh",
+ "check_date": "2026-12-01",
+ "created_at": "2026-12-02T16:52:12",
+ "notes": "",
+ "documents": [
+  {
+   "doc_id": "D001",
+   "original_name": "Supply_Agreement_Hengyuan_Nordic.pdf",
+   "stored_name": "D001__Supply_Agreement_Hengyuan_Nordic.pdf",
+   "ext": ".pdf",
+   "size_bytes": 2156,
+   "sha256": "1d50ffae34dbaa88f36271913cff53f955fb47d2c82e699967a49ace886e18f0",
+   "batch": "initial",
+   "uploaded_at": "2026-12-02T16:52:12",
+   "language": "en",
+   "page_count": 1,
+   "paragraph_count": null,
+   "char_count": 875,
+   "text_sha256": "2d48457e07bfb8238df006f21def8c828de855744ea2d921a7ce798c17368413",
+   "parse_status": "parsed",
+   "parse_method": "pdf_text_layer",
+   "parse_notes": [],
+   "ocr_pages": [],
+   "ocr_vl_pages": [],
+   "ocr_pending": [],
+   "duplicate_of": null,
+   "category": "contract",
+   "category_confidence": 1.0,
+   "category_source": "llm",
+   "category_reason": "文件标题为'SUPPLY AGREEMENT'，包含双方主体、生效日期、合同金额、付款条款、管辖法律等合同核心要素，符合合同类文件特征。",
+   "template": "contract",
+   "suggested_name": "合同_供应协议_D001.pdf",
+   "translation": {
+    "target_lang": "ko",
+    "status": "done",
+    "translated_blocks": 10,
+    "total_blocks": 10,
+    "chunks": 1,
+    "flags": 1,
+    "note": ""
+   },
+   "extraction_status": "done",
+   "extraction_note": "",
+   "analysis_mode": "ollama",
+   "risk_clues_done": true,
+   "security_flags": [],
+   "open_questions": []
+  },
+  {
+   "doc_id": "D002",
+   "original_name": "公司章程_恒远科技(副本).docx",
+   "stored_name": "D002__公司章程_恒远科技(副本).docx",
+   "ext": ".docx",
+   "size_bytes": 37077,
+   "sha256": "16737caf7c124937862f41e6b7f44bc36a21b8bca52b03dcfc476fdd1da8eb8f",
+   "batch": "initial",
+   "uploaded_at": "2026-12-02T16:52:12",
+   "language": "unknown",
+   "page_count": null,
+   "paragraph_count": null,
+   "char_count": 0,
+   "text_sha256": null,
+   "parse_status": "duplicate",
+   "parse_method": "",
+   "parse_notes": [],
+   "ocr_pages": [],
+   "ocr_vl_pages": [],
+   "ocr_pending": [],
+   "duplicate_of": "D003",
+   "category": "entity_cert",
+   "category_confidence": 0.0,
+   "category_source": "llm",
+   "category_reason": "",
+   "template": "",
+   "suggested_name": "",
+   "translation": {
+    "target_lang": "",
+    "status": "pending",
+    "translated_blocks": 0,
+    "total_blocks": 0,
+    "chunks": 0,
+    "flags": 0,
+    "note": ""
+   },
+   "extraction_status": "pending",
+   "extraction_note": "",
+   "analysis_mode": "",
+   "risk_clues_done": false,
+   "security_flags": [],
+   "open_questions": []
+  },
+  {
+   "doc_id": "D003",
+   "original_name": "公司章程_恒远科技.docx",
+   "stored_name": "D003__公司章程_恒远科技.docx",
+   "ext": ".docx",
+   "size_bytes": 37077,
+   "sha256": "16737caf7c124937862f41e6b7f44bc36a21b8bca52b03dcfc476fdd1da8eb8f",
+   "batch": "initial",
+   "uploaded_at": "2026-12-02T16:52:12",
+   "language": "zh",
+   "page_count": null,
+   "paragraph_count": 8,
+   "char_count": 278,
+   "text_sha256": "1a3c9eeabe0cc68793f4c597ba81e9cf039c227fdaec3e278ab8f0f9e8536613",
+   "parse_status": "parsed",
+   "parse_method": "docx",
+   "parse_notes": [],
+   "ocr_pages": [],
+   "ocr_vl_pages": [],
+   "ocr_pending": [],
+   "duplicate_of": null,
+   "category": "entity_cert",
+   "category_confidence": 1.0,
+   "category_source": "llm",
+   "category_reason": "文件标题为《公司章程》，内容包含公司名称、注册资本、股东结构、法定代表人、章程生效日期等主体证明信息。",
+   "template": "entity_cert",
+   "suggested_name": "主体证明_公司章程_D003.docx",
+   "translation": {
+    "target_lang": "ko",
+    "status": "done",
+    "translated_blocks": 8,
+    "total_blocks": 8,
+    "chunks": 1,
+    "flags": 0,
+    "note": ""
+   },
+   "extraction_status": "done",
+   "extraction_note": "",
+   "analysis_mode": "ollama",
+   "risk_clues_done": true,
+   "security_flags": [],
+   "open_questions": [
+    "公司章程中未提及公司注册号、成立日期、注册资本实缴情况，是否需进一步核实？"
+   ]
+  },
+  {
+   "doc_id": "D004",
+   "original_name": "审计报告_FY2024_恒远科技.pdf",
+   "stored_name": "D004__审计报告_FY2024_恒远科技.pdf",
+   "ext": ".pdf",
+   "size_bytes": 81598,
+   "sha256": "0bec90b9e5cc167121842aa306e076d7558bb5086efec1d3ec84df58112e2d2f",
+   "batch": "initial",
+   "uploaded_at": "2026-12-02T16:52:12",
+   "language": "zh",
+   "page_count": 1,
+   "paragraph_count": null,
+   "char_count": 444,
+   "text_sha256": "2419aff6252833cfbb5ac7a10a828dba09b1ba801b9c0b8cfcfd3cf08a737c7f",
+   "parse_status": "parsed",
+   "parse_method": "pdf_text_layer",
+   "parse_notes": [],
+   "ocr_pages": [],
+   "ocr_vl_pages": [],
+   "ocr_pending": [],
+   "duplicate_of": null,
+   "category": "financial",
+   "category_confidence": 1.0,
+   "category_source": "llm",
+   "category_reason": "文件标题为'审计报告'，内容包含财务报表、关键财务数据及审计意见，符合财务资料定义。",
+   "template": "financial",
+   "suggested_name": "财务资料_上海恒远智能科技有限公司2024年度财务报表审计报告_D004.pdf",
+   "translation": {
+    "target_lang": "ko",
+    "status": "done",
+    "translated_blocks": 13,
+    "total_blocks": 13,
+    "chunks": 1,
+    "flags": 2,
+    "note": ""
+   },
+   "extraction_status": "done",
+   "extraction_note": "",
+   "analysis_mode": "ollama",
+   "risk_clues_done": true,
+   "security_flags": [],
+   "open_questions": []
+  },
+  {
+   "doc_id": "D005",
+   "original_name": "民事判决书_(2025)沪0199民初12345号.pdf",
+   "stored_name": "D005__民事判决书_(2025)沪0199民初12345号.pdf",
+   "ext": ".pdf",
+   "size_bytes": 82163,
+   "sha256": "2b93d305c8583853b68170005a8dadddede350cf2b54e765e8106f71bd91b8e4",
+   "batch": "initial",
+   "uploaded_at": "2026-12-02T16:52:12",
+   "language": "zh",
+   "page_count": 1,
+   "paragraph_count": null,
+   "char_count": 575,
+   "text_sha256": "f1958c79bb20856bff52c52438f7ec06a7ad79ee5b30252cd0d62073723ffdfc",
+   "parse_status": "parsed",
+   "parse_method": "pdf_text_layer",
+   "parse_notes": [],
+   "ocr_pages": [],
+   "ocr_vl_pages": [],
+   "ocr_pending": [],
+   "duplicate_of": null,
+   "category": "litigation",
+   "category_confidence": 1.0,
+   "category_source": "llm",
+   "category_reason": "文件标题为'民事判决书'，包含案号、当事人、案由、审理过程及判决结果，符合诉讼文书特征。",
+   "template": "litigation",
+   "suggested_name": "诉讼文书_民事判决书_(2025)沪0199民初12345号_D005.pdf",
+   "translation": {
+    "target_lang": "ko",
+    "status": "done",
+    "translated_blocks": 18,
+    "total_blocks": 18,
+    "chunks": 1,
+    "flags": 1,
+    "note": ""
+   },
+   "extraction_status": "needs_manual",
+   "extraction_note": "抽取失败",
+   "analysis_mode": "",
+   "risk_clues_done": false,
+   "security_flags": [],
+   "open_questions": []
+  },
+  {
+   "doc_id": "D006",
+   "original_name": "管理层情况说明_2025.docx",
+   "stored_name": "D006__管理层情况说明_2025.docx",
+   "ext": ".docx",
+   "size_bytes": 37033,
+   "sha256": "c097ee5b626880da5212c6c7e11e52e6e2255ae1bacf5787fd2be5553074621d",
+   "batch": "initial",
+   "uploaded_at": "2026-12-02T16:52:12",
+   "language": "zh",
+   "page_count": null,
+   "paragraph_count": 8,
+   "char_count": 203,
+   "text_sha256": "9e22ef1817716adae3c657a866ea446b2238c1d67c350e48edcc831e25c58655",
+   "parse_status": "parsed",
+   "parse_method": "docx",
+   "parse_notes": [],
+   "ocr_pages": [],
+   "ocr_vl_pages": [],
+   "ocr_pending": [],
+   "duplicate_of": null,
+   "category": "financial",
+   "category_confidence": 0.98,
+   "category_source": "llm",
+   "category_reason": "文档标题为'管理层情况说明'，内容涉及营业收入、审计报告进度及财务意见，属于财务资料范畴。",
+   "template": "financial",
+   "suggested_name": "财务资料_管理层情况说明_D006.docx",
+   "translation": {
+    "target_lang": "ko",
+    "status": "done",
+    "translated_blocks": 8,
+    "total_blocks": 8,
+    "chunks": 1,
+    "flags": 1,
+    "note": ""
+   },
+   "extraction_status": "done",
+   "extraction_note": "",
+   "analysis_mode": "ollama",
+   "risk_clues_done": true,
+   "security_flags": [],
+   "open_questions": [
+    "2024年度审计报告是否已出具？",
+    "保留意见的具体内容及影响范围是否在文件中明确说明？",
+    "管理层对持续经营能力的判断是否有其他支持性文件？"
+   ]
+  },
+  {
+   "doc_id": "D007",
+   "original_name": "股东名册_恒远科技.png",
+   "stored_name": "D007__股东名册_恒远科技.png",
+   "ext": ".png",
+   "size_bytes": 145075,
+   "sha256": "61cd104bf98a9b0578934239a21cd63f855e9d463873fc4f5ee370b01b01de55",
+   "batch": "initial",
+   "uploaded_at": "2026-12-02T16:52:12",
+   "language": "zh",
+   "page_count": 1,
+   "paragraph_count": null,
+   "char_count": 155,
+   "text_sha256": "47d114cc8b756303e27918a5c3ee6f3f75ba845f7f9ec6a9ab5b3701a067244c",
+   "parse_status": "parsed",
+   "parse_method": "ocr_tesseract",
+   "parse_notes": [],
+   "ocr_pages": [],
+   "ocr_vl_pages": [],
+   "ocr_pending": [],
+   "duplicate_of": null,
+   "category": "entity_cert",
+   "category_confidence": 1.0,
+   "category_source": "llm",
+   "category_reason": "文件标题为'股东名册'，内容包含股东名称、认缴出资额及持股比例，符合主体证明文件特征。",
+   "template": "entity_cert",
+   "suggested_name": "主体证明_股东名册_D007.png",
+   "translation": {
+    "target_lang": "ko",
+    "status": "done",
+    "translated_blocks": 8,
+    "total_blocks": 8,
+    "chunks": 1,
+    "flags": 0,
+    "note": ""
+   },
+   "extraction_status": "done",
+   "extraction_note": "",
+   "analysis_mode": "ollama",
+   "risk_clues_done": true,
+   "security_flags": [],
+   "open_questions": [
+    "文档未提供主体名称、注册编号、法定代表人、注册资本、成立日期等信息，无法确认主体合法性。"
+   ]
+  },
+  {
+   "doc_id": "D008",
+   "original_name": "营业执照_恒远科技_扫描件.pdf",
+   "stored_name": "D008__营业执照_恒远科技_扫描件.pdf",
+   "ext": ".pdf",
+   "size_bytes": 146376,
+   "sha256": "1f6080ad690e4c6416171f7318f53188f486103452f5f507928e5f84a6b8ca44",
+   "batch": "initial",
+   "uploaded_at": "2026-12-02T16:52:12",
+   "language": "zh",
+   "page_count": 1,
+   "paragraph_count": null,
+   "char_count": 188,
+   "text_sha256": "ed8d3e0d93b904b01ec22ade29f9e5f67bf57181340b90f0e8c1f7d19804d30a",
+   "parse_status": "parsed",
+   "parse_method": "pdf_text_layer+ocr_tesseract",
+   "parse_notes": [],
+   "ocr_pages": [
+    1
+   ],
+   "ocr_vl_pages": [],
+   "ocr_pending": [],
+   "duplicate_of": null,
+   "category": "entity_cert",
+   "category_confidence": 1.0,
+   "category_source": "llm",
+   "category_reason": "文件为营业执照，属于主体证明类文件。",
+   "template": "entity_cert",
+   "suggested_name": "主体证明_营业执照_D008.pdf",
+   "translation": {
+    "target_lang": "ko",
+    "status": "done",
+    "translated_blocks": 12,
+    "total_blocks": 12,
+    "chunks": 1,
+    "flags": 1,
+    "note": ""
+   },
+   "extraction_status": "done",
+   "extraction_note": "",
+   "analysis_mode": "ollama",
+   "risk_clues_done": true,
+   "security_flags": [],
+   "open_questions": []
+  },
+  {
+   "doc_id": "D009",
+   "original_name": "董事会决议_扫描.pdf",
+   "stored_name": "D009__董事会决议_扫描.pdf",
+   "ext": ".pdf",
+   "size_bytes": 953,
+   "sha256": "fd998fe5c26a59790da4226a63b3687ea9c334665724aeed744f45cdf6e69853",
+   "batch": "initial",
+   "uploaded_at": "2026-12-02T16:52:12",
+   "language": "unknown",
+   "page_count": null,
+   "paragraph_count": null,
+   "char_count": 0,
+   "text_sha256": null,
+   "parse_status": "needs_manual",
+   "parse_method": "",
+   "parse_notes": [
+    "PDF 没有页面；替代解析器：pypdf 也无法读取该 PDF: PdfStreamError"
+   ],
+   "ocr_pages": [],
+   "ocr_vl_pages": [],
+   "ocr_pending": [],
+   "duplicate_of": null,
+   "category": "pending_manual",
+   "category_confidence": 0.0,
+   "category_source": "",
+   "category_reason": "",
+   "template": "",
+   "suggested_name": "",
+   "translation": {
+    "target_lang": "",
+    "status": "pending",
+    "translated_blocks": 0,
+    "total_blocks": 0,
+    "chunks": 0,
+    "flags": 0,
+    "note": ""
+   },
+   "extraction_status": "pending",
+   "extraction_note": "",
+   "analysis_mode": "",
+   "risk_clues_done": false,
+   "security_flags": [],
+   "open_questions": []
+  },
+  {
+   "doc_id": "D010",
+   "original_name": "行政处罚决定书_恒环罚〔2025〕88号.pdf",
+   "stored_name": "D010__行政处罚决定书_恒环罚〔2025〕88号.pdf",
+   "ext": ".pdf",
+   "size_bytes": 64570,
+   "sha256": "14a2258aa0bdf6f7e9aea3ab4d6f573efb5f05881fb758c5620fe4af84dcb6a1",
+   "batch": "initial",
+   "uploaded_at": "2026-12-02T16:52:12",
+   "language": "zh",
+   "page_count": 1,
+   "paragraph_count": null,
+   "char_count": 298,
+   "text_sha256": "63ecfc791dc3e7c81f15ea5ec80c3a4874da3a67470e34802f8797796d5e6e3c",
+   "parse_status": "parsed",
+   "parse_method": "pdf_text_layer",
+   "parse_notes": [],
+   "ocr_pages": [],
+   "ocr_vl_pages": [],
+   "ocr_pending": [],
+   "duplicate_of": null,
+   "category": "compliance",
+   "category_confidence": 1.0,
+   "category_source": "llm",
+   "category_reason": "文件标题为'行政处罚决定书'，内容包含处罚决定、当事人信息、处罚依据及履行方式，符合行政·合规文件特征。",
+   "template": "compliance",
+   "suggested_name": "行政·合规文件_行政处罚决定书_D010.pdf",
+   "translation": {
+    "target_lang": "ko",
+    "status": "done",
+    "translated_blocks": 12,
+    "total_blocks": 12,
+    "chunks": 1,
+    "flags": 3,
+    "note": ""
+   },
+   "extraction_status": "done",
+   "extraction_note": "",
+   "analysis_mode": "ollama",
+   "risk_clues_done": true,
+   "security_flags": [],
+   "open_questions": []
+  },
+  {
+   "doc_id": "D011",
+   "original_name": "高新技术企业证书.pdf",
+   "stored_name": "D011__高新技术企业证书.pdf",
+   "ext": ".pdf",
+   "size_bytes": 32396,
+   "sha256": "d769b49e835584fe0a8b4c8c258324fe6ad215e068f657a2558161660e2f2890",
+   "batch": "initial",
+   "uploaded_at": "2026-12-02T16:52:12",
+   "language": "zh",
+   "page_count": 1,
+   "paragraph_count": null,
+   "char_count": 125,
+   "text_sha256": "bd5ead651e455029b62f44cf651b5674b31badb5a8f67798fea7f16c2496758e",
+   "parse_status": "parsed",
+   "parse_method": "pdf_text_layer",
+   "parse_notes": [],
+   "ocr_pages": [],
+   "ocr_vl_pages": [],
+   "ocr_pending": [],
+   "duplicate_of": null,
+   "category": "entity_cert",
+   "category_confidence": 1.0,
+   "category_source": "llm",
+   "category_reason": "文件标题为'高新技术企业证书'，内容包含企业名称、证书编号、发证时间、有效期等主体证明要素。",
+   "template": "entity_cert",
+   "suggested_name": "主体证明_高新技术企业证书_D011.pdf",
+   "translation": {
+    "target_lang": "ko",
+    "status": "done",
+    "translated_blocks": 8,
+    "total_blocks": 8,
+    "chunks": 1,
+    "flags": 0,
+    "note": ""
+   },
+   "extraction_status": "done",
+   "extraction_note": "",
+   "analysis_mode": "ollama",
+   "risk_clues_done": true,
+   "security_flags": [],
+   "open_questions": [
+    "该证书是否为真实有效文件？（原文标注为虚构演示资料）"
+   ]
+  },
+  {
+   "doc_id": "D012",
+   "original_name": "조사요청서_한빛인베스트먼트.docx",
+   "stored_name": "D012__조사요청서_한빛인베스트먼트.docx",
+   "ext": ".docx",
+   "size_bytes": 37339,
+   "sha256": "3d6b63650ff56f9c2feb0df1a4e320ec6a69881d349baa6590324031c169ed24",
+   "batch": "initial",
+   "uploaded_at": "2026-12-02T16:52:12",
+   "language": "ko",
+   "page_count": null,
+   "paragraph_count": 14,
+   "char_count": 476,
+   "text_sha256": "d14904199da0e4c0189198c50011c7152912454f1a79296a74fa422f46719c47",
+   "parse_status": "parsed",
+   "parse_method": "docx",
+   "parse_notes": [],
+   "ocr_pages": [],
+   "ocr_vl_pages": [],
+   "ocr_pending": [],
+   "duplicate_of": null,
+   "category": "client_request",
+   "category_confidence": 1.0,
+   "category_source": "llm",
+   "category_reason": "文档标题为'实사 요청서'，内容为委托方（한빛인베스트먼트）向外部顾问团队发出的调查请求，明确列出了调查范围和截止日期，符合客户调查需求/委托书的特征。",
+   "template": "client_request",
+   "suggested_name": "客户调查需求_实查请求书_D012.docx",
+   "translation": {
+    "target_lang": "zh",
+    "status": "done",
+    "translated_blocks": 14,
+    "total_blocks": 14,
+    "chunks": 1,
+    "flags": 0,
+    "note": ""
+   },
+   "extraction_status": "done",
+   "extraction_note": "",
+   "analysis_mode": "ollama",
+   "risk_clues_done": true,
+   "security_flags": [],
+   "open_questions": [
+    "委托人是否已与目标公司签署正式收购协议？",
+    "财务调查中是否需要提供原始财务数据或审计底稿？",
+    "运营调查中是否需要审查合同签署方资质或合同效力？",
+    "诉讼调查中是否需要提供法院判决书或执行状态？",
+    "合规调查中是否需要提供政府主管部门出具的合规证明文件？"
+   ]
+  },
+  {
+   "doc_id": "D013",
+   "original_name": "关联交易说明.docx",
+   "stored_name": "D013__关联交易说明.docx",
+   "ext": ".docx",
+   "size_bytes": 36985,
+   "sha256": "cb24d4e4f7dd8973c4be76b4169819c7ab3e63db69b3f0199f3b12a44388c5af",
+   "batch": "supplement-1",
+   "uploaded_at": "2026-12-02T17:35:17",
+   "language": "zh",
+   "page_count": null,
+   "paragraph_count": 6,
+   "char_count": 154,
+   "text_sha256": "d617dc14a126768f4525abec7299b835dcc63b5d91530e37179acb4f64b7bedc",
+   "parse_status": "parsed",
+   "parse_method": "docx",
+   "parse_notes": [],
+   "ocr_pages": [],
+   "ocr_vl_pages": [],
+   "ocr_pending": [],
+   "duplicate_of": null,
+   "category": "client_request",
+   "category_confidence": 0.95,
+   "category_source": "llm",
+   "category_reason": "文件抬头为致外部尽调顾问团队，内容为关联交易说明，属于客户委托的调查需求",
+   "template": "client_request",
+   "suggested_name": "客户调查需求_关联交易说明_D013.docx",
+   "translation": {
+    "target_lang": "ko",
+    "status": "done",
+    "translated_blocks": 6,
+    "total_blocks": 6,
+    "chunks": 1,
+    "flags": 0,
+    "note": ""
+   },
+   "extraction_status": "done",
+   "extraction_note": "",
+   "analysis_mode": "ollama",
+   "risk_clues_done": true,
+   "security_flags": [],
+   "open_questions": [
+    "是否需进一步核实关联方控制关系？",
+    "是否需补充其他年度关联交易数据？"
+   ]
+  },
+  {
+   "doc_id": "D014",
+   "original_name": "审计报告_FY2025_恒远科技.pdf",
+   "stored_name": "D014__审计报告_FY2025_恒远科技.pdf",
+   "ext": ".pdf",
+   "size_bytes": 58084,
+   "sha256": "e8107e4f91c1917a9b74301c1662f0431cf06e8b29ac05c4e24e8112606a6df8",
+   "batch": "supplement-1",
+   "uploaded_at": "2026-12-02T17:35:17",
+   "language": "zh",
+   "page_count": 1,
+   "paragraph_count": null,
+   "char_count": 317,
+   "text_sha256": "52389fbc177a7df43b6a7b62c0d5925ecb467cb25652cd371fa8cf3bd681c07b",
+   "parse_status": "parsed",
+   "parse_method": "pdf_text_layer",
+   "parse_notes": [],
+   "ocr_pages": [],
+   "ocr_vl_pages": [],
+   "ocr_pending": [],
+   "duplicate_of": null,
+   "category": "financial",
+   "category_confidence": 1.0,
+   "category_source": "llm",
+   "category_reason": "文件标题为'审计报告'，内容包含财务报表、审计意见及关键财务数据，符合财务资料定义。",
+   "template": "financial",
+   "suggested_name": "财务资料_上海恒远智能科技有限公司2025年度财务报表审计报告_D014.pdf",
+   "translation": {
+    "target_lang": "ko",
+    "status": "done",
+    "translated_blocks": 10,
+    "total_blocks": 10,
+    "chunks": 1,
+    "flags": 1,
+    "note": ""
+   },
+   "extraction_status": "done",
+   "extraction_note": "",
+   "analysis_mode": "ollama",
+   "risk_clues_done": true,
+   "security_flags": [],
+   "open_questions": []
+  },
+  {
+   "doc_id": "D015",
+   "original_name": "对外担保及股权质押说明.docx",
+   "stored_name": "D015__对外担保及股权质押说明.docx",
+   "ext": ".docx",
+   "size_bytes": 37133,
+   "sha256": "e86708c26a69afa90b185ee3e9477c76de84bf86e716cfab0c9dd16b9ad6e985",
+   "batch": "supplement-1",
+   "uploaded_at": "2026-12-02T17:35:17",
+   "language": "zh",
+   "page_count": null,
+   "paragraph_count": 9,
+   "char_count": 284,
+   "text_sha256": "84b80fd809135b8ecad236cd41700711804380df8b1e700b5d005e0cc4c30fde",
+   "parse_status": "parsed",
+   "parse_method": "docx",
+   "parse_notes": [],
+   "ocr_pages": [],
+   "ocr_vl_pages": [],
+   "ocr_pending": [],
+   "duplicate_of": null,
+   "category": "correspondence",
+   "category_confidence": 0.98,
+   "category_source": "llm",
+   "category_reason": "文件为致外部尽调顾问团队的说明函，包含具体业务事项及日期，符合函件/邮件/说明函特征。",
+   "template": "correspondence",
+   "suggested_name": "函件·说明_对外担保及股权质押说明_D015.docx",
+   "translation": {
+    "target_lang": "ko",
+    "status": "done",
+    "translated_blocks": 9,
+    "total_blocks": 9,
+    "chunks": 1,
+    "flags": 0,
+    "note": ""
+   },
+   "extraction_status": "done",
+   "extraction_note": "",
+   "analysis_mode": "ollama",
+   "risk_clues_done": true,
+   "security_flags": [],
+   "open_questions": [
+    "是否已核实股权质押登记状态？",
+    "关联方宁波恒信企业管理有限公司的借款合同是否已签署？",
+    "担保是否已办理登记手续？"
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "fact_id": "D001-doc_topic-fa431819",
+   "doc_id": "D001",
+   "field": "doc_topic",
+   "field_label": "文件主题",
+   "value": "供应协议",
+   "normalized": {
+    "role": "合同模板",
+    "date": "2024-03-12",
+    "date_type": "signing",
+    "amount": 18500000.0,
+    "currency": "USD",
+    "amount_type": "contract_value",
+    "period": "2024-04-01 至 2027-03-31",
+    "holder": "Shanghai Hengyuan Intelligent Technology Co., Ltd.",
+    "target": "Nordic Automation AB",
+    "entity": "Shanghai Hengyuan Intelligent Technology Co., Ltd.",
+    "dimension": "finance"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D001",
+     "doc_name": "Supply_Agreement_Hengyuan_Nordic.pdf",
+     "block_id": "b0003",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页",
+     "quote": "This Supply Agreement is made on 12 March 2024 between Shanghai Hengyuan Intelligent Technology Co., Ltd. (the \"Supplier\") and Nordic Automation AB (the \"Buyer\").",
+     "parse_method": "pdf_text_layer",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0003"
+    },
+    {
+     "doc_id": "D001",
+     "doc_name": "Supply_Agreement_Hengyuan_Nordic.pdf",
+     "block_id": "b0004",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页",
+     "quote": "This Agreement takes effect on 1 April 2024 and continues for three years.",
+     "parse_method": "pdf_text_layer",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0004"
+    },
+    {
+     "doc_id": "D001",
+     "doc_name": "Supply_Agreement_Hengyuan_Nordic.pdf",
+     "block_id": "b0005",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页",
+     "quote": "The total contract value is USD 18,500,000 over the term of this Agreement.",
+     "parse_method": "pdf_text_layer",
+     "from_ocr": false,
+     "status": "corrected",
+     "verify_note": "摘录跨越 b0005–b0006 两个文本块",
+     "claimed_location": "块 b0005"
+    }
+   ],
+   "evidence_status": "corrected",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "공급 계약"
+   }
+  },
+  {
+   "fact_id": "D001-party-b4c00dbd",
+   "doc_id": "D001",
+   "field": "party",
+   "field_label": "当事方/主体及角色",
+   "value": "转让方：Shanghai Hengyuan Intelligent Technology Co., Ltd.（供应商）",
+   "normalized": {
+    "role": "Supplier",
+    "date": "2024-03-12",
+    "date_type": "signing",
+    "amount": 18500000.0,
+    "currency": "USD",
+    "amount_type": "contract_value",
+    "period": "2024-04-01 至 2027-03-31",
+    "holder": "Shanghai Hengyuan Intelligent Technology Co., Ltd.",
+    "target": "Nordic Automation AB",
+    "entity": "Shanghai Hengyuan Intelligent Technology Co., Ltd.",
+    "dimension": "finance"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D001",
+     "doc_name": "Supply_Agreement_Hengyuan_Nordic.pdf",
+     "block_id": "b0003",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页",
+     "quote": "This Supply Agreement is made on 12 March 2024 between Shanghai Hengyuan Intelligent Technology Co., Ltd. (the \"Supplier\") and Nordic Automation AB (the \"Buyer\").",
+     "parse_method": "pdf_text_layer",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0003"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "양도자: 상하이항위안스마트테크 유한회사(공급자)"
+   }
+  },
+  {
+   "fact_id": "D001-party-93278880",
+   "doc_id": "D001",
+   "field": "party",
+   "field_label": "当事方/主体及角色",
+   "value": "受让方：Nordic Automation AB（买方）",
+   "normalized": {
+    "role": "Buyer",
+    "date": "2024-03-12",
+    "date_type": "signing",
+    "amount": 18500000.0,
+    "currency": "USD",
+    "amount_type": "contract_value",
+    "period": "2024-04-01 至 2027-03-31",
+    "holder": "Shanghai Hengyuan Intelligent Technology Co., Ltd.",
+    "target": "Nordic Automation AB",
+    "entity": "Nordic Automation AB",
+    "dimension": "finance"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D001",
+     "doc_name": "Supply_Agreement_Hengyuan_Nordic.pdf",
+     "block_id": "b0003",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页",
+     "quote": "This Supply Agreement is made on 12 March 2024 between Shanghai Hengyuan Intelligent Technology Co., Ltd. (the \"Supplier\") and Nordic Automation AB (the \"Buyer\").",
+     "parse_method": "pdf_text_layer",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0003"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "수용자: Nordic Automation AB(구매자)"
+   }
+  },
+  {
+   "fact_id": "D001-date-3a61aa32",
+   "doc_id": "D001",
+   "field": "date",
+   "field_label": "关键日期",
+   "value": "合同生效日期：2024-04-01",
+   "normalized": {
+    "role": "effective",
+    "date": "2024-04-01",
+    "date_type": "effective",
+    "amount": 18500000.0,
+    "currency": "USD",
+    "amount_type": "contract_value",
+    "period": "2024-04-01 至 2027-03-31",
+    "holder": "Shanghai Hengyuan Intelligent Technology Co., Ltd.",
+    "target": "Nordic Automation AB",
+    "entity": "Shanghai Hengyuan Intelligent Technology Co., Ltd.",
+    "dimension": "finance"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D001",
+     "doc_name": "Supply_Agreement_Hengyuan_Nordic.pdf",
+     "block_id": "b0004",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页",
+     "quote": "This Agreement takes effect on 1 April 2024 and continues for three years.",
+     "parse_method": "pdf_text_layer",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0004"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "계약 발효일: 2024-04-01"
+   }
+  },
+  {
+   "fact_id": "D001-amount-f82e53db",
+   "doc_id": "D001",
+   "field": "amount",
+   "field_label": "金额与币种",
+   "value": "合同总金额：USD 18,500,000",
+   "normalized": {
+    "role": "transaction_price",
+    "date": "2024-03-12",
+    "date_type": "signing",
+    "amount": 18500000.0,
+    "currency": "USD",
+    "amount_type": "transaction_price",
+    "period": "2024-04-01 至 2027-03-31",
+    "holder": "Shanghai Hengyuan Intelligent Technology Co., Ltd.",
+    "target": "Nordic Automation AB",
+    "entity": "Shanghai Hengyuan Intelligent Technology Co., Ltd.",
+    "dimension": "finance"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D001",
+     "doc_name": "Supply_Agreement_Hengyuan_Nordic.pdf",
+     "block_id": "b0005",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页",
+     "quote": "The total contract value is USD 18,500,000 over the term of this Agreement.",
+     "parse_method": "pdf_text_layer",
+     "from_ocr": false,
+     "status": "corrected",
+     "verify_note": "摘录跨越 b0005–b0006 两个文本块",
+     "claimed_location": "块 b0005"
+    }
+   ],
+   "evidence_status": "corrected",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "계약 총 금액: USD 18,500,000"
+   }
+  },
+  {
+   "fact_id": "D001-obligation-7daf3cc5",
+   "doc_id": "D001",
+   "field": "obligation",
+   "field_label": "主要义务/承诺",
+   "value": "买方应在收到货物后60天内支付每张发票",
+   "normalized": {
+    "role": "payment",
+    "date": "2024-03-12",
+    "date_type": "signing",
+    "amount": 18500000.0,
+    "currency": "USD",
+    "amount_type": "contract_value",
+    "period": "2024-04-01 至 2027-03-31",
+    "holder": "Shanghai Hengyuan Intelligent Technology Co., Ltd.",
+    "target": "Nordic Automation AB",
+    "entity": "Shanghai Hengyuan Intelligent Technology Co., Ltd.",
+    "dimension": "finance"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D001",
+     "doc_name": "Supply_Agreement_Hengyuan_Nordic.pdf",
+     "block_id": "b0007",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页",
+     "quote": "The Buyer shall pay each invoice within 60 days after receipt of the goods.",
+     "parse_method": "pdf_text_layer",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0007"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "구매자는 물품 수령 후 60일 이내에 각 청구서에 대해 지불해야 한다"
+   }
+  },
+  {
+   "fact_id": "D001-condition-c793c3c6",
+   "doc_id": "D001",
+   "field": "condition",
+   "field_label": "条件/先决条件",
+   "value": "如供应商发生控制权变更，买方有权在30天内书面通知终止合同",
+   "normalized": {
+    "role": "change_of_control",
+    "date": "2024-03-12",
+    "date_type": "signing",
+    "amount": 18500000.0,
+    "currency": "USD",
+    "amount_type": "contract_value",
+    "period": "2024-04-01 至 2027-03-31",
+    "holder": "Shanghai Hengyuan Intelligent Technology Co., Ltd.",
+    "target": "Nordic Automation AB",
+    "entity": "Shanghai Hengyuan Intelligent Technology Co., Ltd.",
+    "dimension": "compliance"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D001",
+     "doc_name": "Supply_Agreement_Hengyuan_Nordic.pdf",
+     "block_id": "b0008",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页",
+     "quote": "If the Supplier undergoes a Change of Control, the Buyer may terminate this Agreement by giving 30 days written notice to the Supplier.",
+     "parse_method": "pdf_text_layer",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0008"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "공급자가 경영권 변경이 발생할 경우, 구매자는 30일 이내에 서면으로 계약 해지 권리를 행사할 수 있다"
+   }
+  },
+  {
+   "fact_id": "D001-risk_clue-45576fab",
+   "doc_id": "D001",
+   "field": "risk_clue",
+   "field_label": "风险线索",
+   "value": "控制权变更定义为任何导致个人获得供应商超过50%投票权的交易",
+   "normalized": {
+    "role": "change_of_control",
+    "date": "2024-03-12",
+    "date_type": "signing",
+    "amount": 18500000.0,
+    "currency": "USD",
+    "amount_type": "contract_value",
+    "period": "2024-04-01 至 2027-03-31",
+    "holder": "Shanghai Hengyuan Intelligent Technology Co., Ltd.",
+    "target": "Nordic Automation AB",
+    "entity": "Shanghai Hengyuan Intelligent Technology Co., Ltd.",
+    "dimension": "compliance"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D001",
+     "doc_name": "Supply_Agreement_Hengyuan_Nordic.pdf",
+     "block_id": "b0008",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页",
+     "quote": "\"Change of Control\" means any transaction by which a person acquires more than 50% of the voting rights of the Supplier.",
+     "parse_method": "pdf_text_layer",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0008"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "경영권 변경은 개인이 공급자의 투표권의 50% 이상을 획득하는 모든 거래를 의미한다"
+   }
+  },
+  {
+   "fact_id": "D001-risk_clue-6cb992b9",
+   "doc_id": "D001",
+   "field": "risk_clue",
+   "field_label": "风险线索",
+   "value": "合同受瑞典法律管辖",
+   "normalized": {
+    "role": "governing_law",
+    "date": "2024-03-12",
+    "date_type": "signing",
+    "amount": 18500000.0,
+    "currency": "USD",
+    "amount_type": "contract_value",
+    "period": "2024-04-01 至 2027-03-31",
+    "holder": "Shanghai Hengyuan Intelligent Technology Co., Ltd.",
+    "target": "Nordic Automation AB",
+    "entity": "Shanghai Hengyuan Intelligent Technology Co., Ltd.",
+    "dimension": "compliance"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D001",
+     "doc_name": "Supply_Agreement_Hengyuan_Nordic.pdf",
+     "block_id": "b0009",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页",
+     "quote": "This Agreement is governed by the laws of Sweden.",
+     "parse_method": "pdf_text_layer",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0009"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "계약은 스웨덴법에 의해 규율된다"
+   }
+  },
+  {
+   "fact_id": "D003-doc_topic-cf6e1b21",
+   "doc_id": "D003",
+   "field": "doc_topic",
+   "field_label": "文件主题",
+   "value": "公司章程",
+   "normalized": {
+    "role": "主体证明",
+    "date": "2019-05-10",
+    "date_type": "effective",
+    "amount": 60000000.0,
+    "currency": "CNY",
+    "amount_type": "registered_capital",
+    "holder": "上海恒远智能科技有限公司",
+    "entity": "上海恒远智能科技有限公司",
+    "dimension": "compliance"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D003",
+     "doc_name": "公司章程_恒远科技.docx",
+     "block_id": "b0007",
+     "page": null,
+     "paragraph_index": 7,
+     "table_pos": null,
+     "location_label": "第 7 段",
+     "quote": "本章程自2019年5月10日起生效。",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0007"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "정관"
+   }
+  },
+  {
+   "fact_id": "D003-party-0de14c63",
+   "doc_id": "D003",
+   "field": "party",
+   "field_label": "当事方/主体及角色",
+   "value": "上海恒远智能科技有限公司，法定代表人",
+   "normalized": {
+    "role": "公司",
+    "entity": "上海恒远智能科技有限公司",
+    "dimension": "compliance"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D003",
+     "doc_name": "公司章程_恒远科技.docx",
+     "block_id": "b0001",
+     "page": null,
+     "paragraph_index": 1,
+     "table_pos": null,
+     "location_label": "第 1 段",
+     "quote": "上海恒远智能科技有限公司章程",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0001"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "상하이항위안스마트테크 유한회사, 법정대표자"
+   }
+  },
+  {
+   "fact_id": "D003-legal_rep-592afae5",
+   "doc_id": "D003",
+   "field": "legal_rep",
+   "field_label": "法定代表人",
+   "value": "张维明",
+   "normalized": {
+    "role": "法定代表人",
+    "entity": "上海恒远智能科技有限公司",
+    "dimension": "compliance"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D003",
+     "doc_name": "公司章程_恒远科技.docx",
+     "block_id": "b0005",
+     "page": null,
+     "paragraph_index": 5,
+     "table_pos": null,
+     "location_label": "第 5 段",
+     "quote": "法定代表人：张维明。",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0005"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "장위명"
+   }
+  },
+  {
+   "fact_id": "D003-entity_id-85d532de",
+   "doc_id": "D003",
+   "field": "entity_id",
+   "field_label": "主体编号",
+   "value": "上海恒远智能科技有限公司",
+   "normalized": {
+    "role": "公司主体",
+    "entity": "上海恒远智能科技有限公司",
+    "dimension": "compliance"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D003",
+     "doc_name": "公司章程_恒远科技.docx",
+     "block_id": "b0001",
+     "page": null,
+     "paragraph_index": 1,
+     "table_pos": null,
+     "location_label": "第 1 段",
+     "quote": "上海恒远智能科技有限公司章程",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0001"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "상하이항위안스마트테크 유한회사"
+   }
+  },
+  {
+   "fact_id": "D003-equity-eca1ea42",
+   "doc_id": "D003",
+   "field": "equity",
+   "field_label": "持股关系",
+   "value": "杭州远桥投资合伙企业（有限合伙）持股60%",
+   "normalized": {
+    "role": "股东及持股比例",
+    "amount": 36000000.0,
+    "currency": "CNY",
+    "amount_type": "capital_contribution",
+    "holder": "杭州远桥投资合伙企业（有限合伙）",
+    "target": "上海恒远智能科技有限公司",
+    "percent": 60.0,
+    "entity": "上海恒远智能科技有限公司",
+    "dimension": "equity"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D003",
+     "doc_name": "公司章程_恒远科技.docx",
+     "block_id": "b0004",
+     "page": null,
+     "paragraph_index": 4,
+     "table_pos": null,
+     "location_label": "第 4 段",
+     "quote": "杭州远桥投资合伙企业（有限合伙）认缴出资人民币3,600万元，持股60%；",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0004"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "항저우위안차오투자조합이 60%를 지분 보유"
+   }
+  },
+  {
+   "fact_id": "D003-equity-99e2b297",
+   "doc_id": "D003",
+   "field": "equity",
+   "field_label": "持股关系",
+   "value": "宁波恒信企业管理有限公司持股25%",
+   "normalized": {
+    "role": "股东及持股比例",
+    "amount": 15000000.0,
+    "currency": "CNY",
+    "amount_type": "capital_contribution",
+    "holder": "宁波恒信企业管理有限公司",
+    "target": "上海恒远智能科技有限公司",
+    "percent": 25.0,
+    "entity": "上海恒远智能科技有限公司",
+    "dimension": "equity"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D003",
+     "doc_name": "公司章程_恒远科技.docx",
+     "block_id": "b0004",
+     "page": null,
+     "paragraph_index": 4,
+     "table_pos": null,
+     "location_label": "第 4 段",
+     "quote": "宁波恒信企业管理有限公司认缴出资人民币1,500万元，持股25%；",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0004"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "닝보헝신기업관리 유한회사가 25%를 지분 보유"
+   }
+  },
+  {
+   "fact_id": "D003-equity-5dc70dab",
+   "doc_id": "D003",
+   "field": "equity",
+   "field_label": "持股关系",
+   "value": "上海恒远同心企业管理合伙企业（有限合伙）持股15%",
+   "normalized": {
+    "role": "股东及持股比例",
+    "amount": 9000000.0,
+    "currency": "CNY",
+    "amount_type": "capital_contribution",
+    "holder": "上海恒远同心企业管理合伙企业（有限合伙）",
+    "target": "上海恒远智能科技有限公司",
+    "percent": 15.0,
+    "entity": "上海恒远智能科技有限公司",
+    "dimension": "equity"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D003",
+     "doc_name": "公司章程_恒远科技.docx",
+     "block_id": "b0004",
+     "page": null,
+     "paragraph_index": 4,
+     "table_pos": null,
+     "location_label": "第 4 段",
+     "quote": "上海恒远同心企业管理合伙企业（有限合伙）认缴出资人民币900万元，持股15%。",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0004"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "상하이항위안퉁신경영관리조합이 15%를 지분 보유"
+   }
+  },
+  {
+   "fact_id": "D003-risk_clue-3237e880",
+   "doc_id": "D003",
+   "field": "risk_clue",
+   "field_label": "风险线索",
+   "value": "章程中未明确记载公司注册号、成立日期、注册资本实缴情况。",
+   "normalized": {
+    "role": "风险线索",
+    "dimension": "compliance"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D003",
+     "doc_name": "公司章程_恒远科技.docx",
+     "block_id": "b0001",
+     "page": null,
+     "paragraph_index": 1,
+     "table_pos": null,
+     "location_label": "第 1 段",
+     "quote": "上海恒远智能科技有限公司章程",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0001"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "정관에는 회사 등록번호, 설립일, 등록자본 실缴 여부가 명확히 기재되지 않았다"
+   }
+  },
+  {
+   "fact_id": "D004-doc_topic-22b313ad",
+   "doc_id": "D004",
+   "field": "doc_topic",
+   "field_label": "文件主题",
+   "value": "上海恒远智能科技有限公司2024年度财务报表审计报告",
+   "normalized": {
+    "role": "audit_report",
+    "date": "2025-04-20",
+    "date_type": "issue",
+    "period": "2024",
+    "entity": "上海恒远智能科技有限公司",
+    "dimension": "finance",
+    "opinion": "qualified"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D004",
+     "doc_name": "审计报告_FY2024_恒远科技.pdf",
+     "block_id": "b0002",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页",
+     "quote": "报告编号：恒审字〔2025〕第018号",
+     "parse_method": "pdf_text_layer",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0002"
+    },
+    {
+     "doc_id": "D004",
+     "doc_name": "审计报告_FY2024_恒远科技.pdf",
+     "block_id": "b0012",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页",
+     "quote": "2025年4月20日",
+     "parse_method": "pdf_text_layer",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0012"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "상하이항위안스마트테크 유한회사 2024년도 재무제표 감사보고서"
+   }
+  },
+  {
+   "fact_id": "D004-party-4ae6cc65",
+   "doc_id": "D004",
+   "field": "party",
+   "field_label": "当事方/主体及角色",
+   "value": "上海恒远智能科技有限公司，被审计主体",
+   "normalized": {
+    "role": "audit_subject",
+    "entity": "上海恒远智能科技有限公司",
+    "dimension": "finance"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D004",
+     "doc_name": "审计报告_FY2024_恒远科技.pdf",
+     "block_id": "b0003",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页",
+     "quote": "上海恒远智能科技有限公司全体股东：",
+     "parse_method": "pdf_text_layer",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0003"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "상하이항위안스마트테크 유한회사, 감사 대상"
+   }
+  },
+  {
+   "fact_id": "D004-date-a3bb7230",
+   "doc_id": "D004",
+   "field": "date",
+   "field_label": "关键日期",
+   "value": "财务报表报告期末为2024年12月31日",
+   "normalized": {
+    "role": "period_end",
+    "date": "2024-12-31",
+    "date_type": "period_end",
+    "period": "2024",
+    "dimension": "finance"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D004",
+     "doc_name": "审计报告_FY2024_恒远科技.pdf",
+     "block_id": "b0005",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页",
+     "quote": "2024年12月31日的资产负债表",
+     "parse_method": "pdf_text_layer",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0005"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "재무제표 기준일은 2024년 12월 31일이다"
+   }
+  },
+  {
+   "fact_id": "D004-amount-9494b70f",
+   "doc_id": "D004",
+   "field": "amount",
+   "field_label": "金额与币种",
+   "value": "2024年度营业收入为人民币3.2亿元",
+   "normalized": {
+    "role": "revenue",
+    "amount": 320000000.0,
+    "currency": "CNY",
+    "amount_type": "revenue",
+    "period": "2024",
+    "dimension": "finance"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D004",
+     "doc_name": "审计报告_FY2024_恒远科技.pdf",
+     "block_id": "b0010",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页",
+     "quote": "2024年度营业收入为人民币3.2亿元",
+     "parse_method": "pdf_text_layer",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0010"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "2024년도 매출액은 위안(CNY) 3.2억 원이다"
+   }
+  },
+  {
+   "fact_id": "D004-amount-5d93b53f",
+   "doc_id": "D004",
+   "field": "amount",
+   "field_label": "金额与币种",
+   "value": "2024年度净利润为人民币2,850万元",
+   "normalized": {
+    "role": "net_profit",
+    "amount": 28500000.0,
+    "currency": "CNY",
+    "amount_type": "net_profit",
+    "period": "2024",
+    "dimension": "finance"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D004",
+     "doc_name": "审计报告_FY2024_恒远科技.pdf",
+     "block_id": "b0010",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页",
+     "quote": "净利润为人民币2,850万元",
+     "parse_method": "pdf_text_layer",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0010"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "2024년도 순이익은 위안(CNY) 2,850만 원이다"
+   }
+  },
+  {
+   "fact_id": "D004-amount-4a45d3ec",
+   "doc_id": "D004",
+   "field": "amount",
+   "field_label": "金额与币种",
+   "value": "2024年12月31日总资产为人民币4.1亿元",
+   "normalized": {
+    "role": "total_assets",
+    "date": "2024-12-31",
+    "date_type": "period_end",
+    "amount": 410000000.0,
+    "currency": "CNY",
+    "amount_type": "total_assets",
+    "period": "2024",
+    "dimension": "finance"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D004",
+     "doc_name": "审计报告_FY2024_恒远科技.pdf",
+     "block_id": "b0010",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页",
+     "quote": "2024年12月31日总资产为人民币4.1亿元",
+     "parse_method": "pdf_text_layer",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0010"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "2024년 12월 31일 총자산은 위안(CNY) 4.1억 원이다"
+   }
+  },
+  {
+   "fact_id": "D004-amount-567c8f70",
+   "doc_id": "D004",
+   "field": "amount",
+   "field_label": "金额与币种",
+   "value": "2024年12月31日总负债为人民币2.36亿元",
+   "normalized": {
+    "role": "total_liabilities",
+    "date": "2024-12-31",
+    "date_type": "period_end",
+    "amount": 236000000.0,
+    "currency": "CNY",
+    "amount_type": "total_liabilities",
+    "period": "2024",
+    "dimension": "finance"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D004",
+     "doc_name": "审计报告_FY2024_恒远科技.pdf",
+     "block_id": "b0010",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页",
+     "quote": "总负债为人民币2.36亿元",
+     "parse_method": "pdf_text_layer",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0010"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "2024년 12월 31일 총부채는 위안(CNY) 2.36억 원이다"
+   }
+  },
+  {
+   "fact_id": "D004-audit_status-0986b98d",
+   "doc_id": "D004",
+   "field": "audit_status",
+   "field_label": "审计状态",
+   "value": "审计意见为保留意见",
+   "normalized": {
+    "role": "audit_opinion",
+    "dimension": "finance",
+    "opinion": "qualified"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D004",
+     "doc_name": "审计报告_FY2024_恒远科技.pdf",
+     "block_id": "b0004",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页",
+     "quote": "一、保留意见",
+     "parse_method": "pdf_text_layer",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0004"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "감사 의견은 한정의견이다"
+   }
+  },
+  {
+   "fact_id": "D004-risk_clue-48b83c3e",
+   "doc_id": "D004",
+   "field": "risk_clue",
+   "field_label": "风险线索",
+   "value": "应收账款余额8,600万元中1,900万元账龄超三年未计提坏账准备，审计证据不足",
+   "normalized": {
+    "role": "risk",
+    "amount": 19000000.0,
+    "currency": "CNY",
+    "amount_type": "other",
+    "dimension": "finance"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D004",
+     "doc_name": "审计报告_FY2024_恒远科技.pdf",
+     "block_id": "b0008",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页",
+     "quote": "公司应收账款余额为人民币8,600万元，其中账龄超过三年的款项为人民币1,900万元，公司未计提坏账准备。",
+     "parse_method": "pdf_text_layer",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0008"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "매출채권 잔액 8,600만 위안 중 1,900만 위안은 3년 이상의 장기채권으로, 부채상각 준비금이 부여되지 않았으며, 감사 증거가 부족하다"
+   }
+  },
+  {
+   "fact_id": "D006-doc_topic-09e2c343",
+   "doc_id": "D006",
+   "field": "doc_topic",
+   "field_label": "文件主题",
+   "value": "管理层情况说明",
+   "normalized": {
+    "role": "说明文件",
+    "date": "2026-11-10",
+    "date_type": "signing",
+    "amount": 350000000.0,
+    "currency": "CNY",
+    "amount_type": "revenue",
+    "period": "2024年度",
+    "dimension": "finance"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D006",
+     "doc_name": "管理层情况说明_2025.docx",
+     "block_id": "b0002",
+     "page": null,
+     "paragraph_index": 2,
+     "table_pos": null,
+     "location_label": "第 2 段",
+     "quote": "日期：2026年11月10日",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0002"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "경영진 상황 설명"
+   }
+  },
+  {
+   "fact_id": "D006-party-ef736a24",
+   "doc_id": "D006",
+   "field": "party",
+   "field_label": "当事方/主体及角色",
+   "value": "公司管理层",
+   "normalized": {
+    "role": "说明主体",
+    "date": "2026-11-10",
+    "date_type": "signing",
+    "dimension": "finance"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D006",
+     "doc_name": "管理层情况说明_2025.docx",
+     "block_id": "b0003",
+     "page": null,
+     "paragraph_index": 3,
+     "table_pos": null,
+     "location_label": "第 3 段",
+     "quote": "为配合尽职调查，公司管理层就近两年经营情况说明如下：",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0003"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "회사 경영진"
+   }
+  },
+  {
+   "fact_id": "D006-date-fe6e9551",
+   "doc_id": "D006",
+   "field": "date",
+   "field_label": "关键日期",
+   "value": "2024年度报告期末",
+   "normalized": {
+    "role": "报告期末",
+    "date": "2024-12-31",
+    "date_type": "period_end",
+    "amount": 350000000.0,
+    "currency": "CNY",
+    "amount_type": "revenue",
+    "period": "2024年度",
+    "dimension": "finance"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D006",
+     "doc_name": "管理层情况说明_2025.docx",
+     "block_id": "b0004",
+     "page": null,
+     "paragraph_index": 4,
+     "table_pos": null,
+     "location_label": "第 4 段",
+     "quote": "2024年度公司实现营业收入人民币3.5亿元",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "insufficient",
+     "verify_note": "摘录存在但不支持该数值：摘录中没有日期 2024-12-31",
+     "claimed_location": "块 b0004"
+    }
+   ],
+   "evidence_status": "insufficient",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {}
+  },
+  {
+   "fact_id": "D006-audit_status-0ddae061",
+   "doc_id": "D006",
+   "field": "audit_status",
+   "field_label": "审计状态",
+   "value": "2024年度审计报告尚未完成",
+   "normalized": {
+    "role": "审计状态",
+    "date": "2026-12-31",
+    "date_type": "deadline",
+    "period": "2024年度",
+    "dimension": "finance"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D006",
+     "doc_name": "管理层情况说明_2025.docx",
+     "block_id": "b0005",
+     "page": null,
+     "paragraph_index": 5,
+     "table_pos": null,
+     "location_label": "第 5 段",
+     "quote": "公司目前正在编制2025年度审计报告，预计在2026年12月底前完成。",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0005"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "2024년도 감사보고서는 아직 완료되지 않았다"
+   }
+  },
+  {
+   "fact_id": "D006-risk_clue-c4114f79",
+   "doc_id": "D006",
+   "field": "risk_clue",
+   "field_label": "风险线索",
+   "value": "2024年度审计报告存在保留意见，涉及应收账款客户付款进度",
+   "normalized": {
+    "role": "风险线索",
+    "date": "2024-12-31",
+    "date_type": "period_end",
+    "period": "2024年度",
+    "dimension": "finance",
+    "opinion": "qualified"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D006",
+     "doc_name": "管理层情况说明_2025.docx",
+     "block_id": "b0006",
+     "page": null,
+     "paragraph_index": 6,
+     "table_pos": null,
+     "location_label": "第 6 段",
+     "quote": "2024年度审计报告中关于应收账款的保留意见，主要涉及客户付款进度",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0006"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "2024년도 감사보고서는 매출채권 고객의 결제 진행 상황과 관련하여 한정의견을 내렸다"
+   }
+  },
+  {
+   "fact_id": "D006-risk_clue-0cee6c89",
+   "doc_id": "D006",
+   "field": "risk_clue",
+   "field_label": "风险线索",
+   "value": "管理层称保留意见不影响持续经营，但未提供进一步说明",
+   "normalized": {
+    "role": "风险线索",
+    "date": "2024-12-31",
+    "date_type": "period_end",
+    "period": "2024年度",
+    "dimension": "finance"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D006",
+     "doc_name": "管理层情况说明_2025.docx",
+     "block_id": "b0006",
+     "page": null,
+     "paragraph_index": 6,
+     "table_pos": null,
+     "location_label": "第 6 段",
+     "quote": "不影响公司持续经营。",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0006"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "경영진은 한정의견이 지속적인 사업 운영에 영향을 미치지 않다고 주장하지만, 추가 설명을 제공하지 않았다"
+   }
+  },
+  {
+   "fact_id": "D007-doc_topic-b6942ae1",
+   "doc_id": "D007",
+   "field": "doc_topic",
+   "field_label": "文件主题",
+   "value": "股东名册",
+   "normalized": {
+    "role": "主体证明",
+    "date": "2026-10-31",
+    "date_type": "other",
+    "amount": 6000.0,
+    "currency": "CNY",
+    "amount_type": "registered_capital",
+    "period": "截至2026-10-31",
+    "holder": "上海恒远智能科技有限公司",
+    "target": "股东",
+    "percent": 100.0,
+    "entity": "上海恒远智能科技有限公司",
+    "dimension": "equity"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D007",
+     "doc_name": "股东名册_恒远科技.png",
+     "block_id": "b0002",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页（OCR 文本块 b0002）",
+     "quote": "截至2026年10月31日",
+     "parse_method": "ocr_tesseract",
+     "from_ocr": true,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0002"
+    },
+    {
+     "doc_id": "D007",
+     "doc_name": "股东名册_恒远科技.png",
+     "block_id": "b0007",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页（OCR 文本块 b0007）",
+     "quote": "合计6,000 100%",
+     "parse_method": "ocr_tesseract",
+     "from_ocr": true,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0007"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "주주명부"
+   }
+  },
+  {
+   "fact_id": "D007-party-c5329f4d",
+   "doc_id": "D007",
+   "field": "party",
+   "field_label": "当事方/主体及角色",
+   "value": "杭州远桥投资合伙企业 (有限合伙) 为股东",
+   "normalized": {
+    "role": "股东",
+    "amount": 3600.0,
+    "currency": "CNY",
+    "amount_type": "capital_contribution",
+    "holder": "上海恒远智能科技有限公司",
+    "target": "股东",
+    "percent": 60.0,
+    "entity": "杭州远桥投资合伙企业 (有限合伙)",
+    "dimension": "equity"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D007",
+     "doc_name": "股东名册_恒远科技.png",
+     "block_id": "b0004",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页（OCR 文本块 b0004）",
+     "quote": "1杭州远桥投资合伙企业 (有限合伙) 3,600 60%",
+     "parse_method": "ocr_tesseract",
+     "from_ocr": true,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0004"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "항저우위안차오투자조합은 주주이다"
+   }
+  },
+  {
+   "fact_id": "D007-party-70560415",
+   "doc_id": "D007",
+   "field": "party",
+   "field_label": "当事方/主体及角色",
+   "value": "宁波恒信企业管理有限公司 为股东",
+   "normalized": {
+    "role": "股东",
+    "amount": 1500.0,
+    "currency": "CNY",
+    "amount_type": "capital_contribution",
+    "holder": "上海恒远智能科技有限公司",
+    "target": "股东",
+    "percent": 25.0,
+    "entity": "宁波恒信企业管理有限公司",
+    "dimension": "equity"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D007",
+     "doc_name": "股东名册_恒远科技.png",
+     "block_id": "b0005",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页（OCR 文本块 b0005）",
+     "quote": "2宁波恒信企业管理有限公司1,500 25%",
+     "parse_method": "ocr_tesseract",
+     "from_ocr": true,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0005"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "닝보헝신기업관리 유한회사는 주주이다"
+   }
+  },
+  {
+   "fact_id": "D007-party-426af464",
+   "doc_id": "D007",
+   "field": "party",
+   "field_label": "当事方/主体及角色",
+   "value": "上海恒远同心企业管理合伙企业 (有限合伙) 为股东",
+   "normalized": {
+    "role": "股东",
+    "amount": 900.0,
+    "currency": "CNY",
+    "amount_type": "capital_contribution",
+    "holder": "上海恒远智能科技有限公司",
+    "target": "股东",
+    "percent": 15.0,
+    "entity": "上海恒远同心企业管理合伙企业 (有限合伙)",
+    "dimension": "equity"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D007",
+     "doc_name": "股东名册_恒远科技.png",
+     "block_id": "b0006",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页（OCR 文本块 b0006）",
+     "quote": "3上海恒远同心企业管理合伙企业 (有限合伙) 900 15%",
+     "parse_method": "ocr_tesseract",
+     "from_ocr": true,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0006"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "상하이항위안퉁신경영관리조합은 주주이다"
+   }
+  },
+  {
+   "fact_id": "D007-risk_clue-fc7e2735",
+   "doc_id": "D007",
+   "field": "risk_clue",
+   "field_label": "风险线索",
+   "value": "文档注明为虚构演示资料，仅用于课程作业",
+   "normalized": {
+    "role": "风险线索",
+    "dimension": "compliance"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D007",
+     "doc_name": "股东名册_恒远科技.png",
+     "block_id": "b0008",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页（OCR 文本块 b0008）",
+     "quote": "虚构演示资料仅用于课程作业",
+     "parse_method": "ocr_tesseract",
+     "from_ocr": true,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0008"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "문서는 가상의 교육 과제용으로만 사용된 허구 자료임을 명시한다"
+   }
+  },
+  {
+   "fact_id": "D008-doc_topic-3026e5fc",
+   "doc_id": "D008",
+   "field": "doc_topic",
+   "field_label": "文件主题",
+   "value": "营业执照",
+   "normalized": {
+    "role": "主体证明",
+    "date": "2026-01-10",
+    "date_type": "issue",
+    "amount": 50000000.0,
+    "currency": "CNY",
+    "amount_type": "registered_capital",
+    "period": "2019-05-20 至 2049-05-19",
+    "holder": "上海恒远智能科技有限公司",
+    "target": "上海恒远智能科技有限公司",
+    "entity": "上海恒远智能科技有限公司",
+    "reg_no": "91310115MA1H8K2XoP",
+    "dimension": "compliance"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D008",
+     "doc_name": "营业执照_恒远科技_扫描件.pdf",
+     "block_id": "b0002",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页（OCR 文本块 b0002）",
+     "quote": "统一社会信用代码：91310115MA1H8K2XoP",
+     "parse_method": "ocr_tesseract",
+     "from_ocr": true,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0002"
+    },
+    {
+     "doc_id": "D008",
+     "doc_name": "营业执照_恒远科技_扫描件.pdf",
+     "block_id": "b0003",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页（OCR 文本块 b0003）",
+     "quote": "名称：上海恒远智能科技有限公司",
+     "parse_method": "ocr_tesseract",
+     "from_ocr": true,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0003"
+    },
+    {
+     "doc_id": "D008",
+     "doc_name": "营业执照_恒远科技_扫描件.pdf",
+     "block_id": "b0005",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页（OCR 文本块 b0005）",
+     "quote": "法定代表人：张伟明",
+     "parse_method": "ocr_tesseract",
+     "from_ocr": true,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0005"
+    },
+    {
+     "doc_id": "D008",
+     "doc_name": "营业执照_恒远科技_扫描件.pdf",
+     "block_id": "b0006",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页（OCR 文本块 b0006）",
+     "quote": "注册资本：人民币5,000万元整",
+     "parse_method": "ocr_tesseract",
+     "from_ocr": true,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0006"
+    },
+    {
+     "doc_id": "D008",
+     "doc_name": "营业执照_恒远科技_扫描件.pdf",
+     "block_id": "b0007",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页（OCR 文本块 b0007）",
+     "quote": "成立日期：2019年05月20日",
+     "parse_method": "ocr_tesseract",
+     "from_ocr": true,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0007"
+    },
+    {
+     "doc_id": "D008",
+     "doc_name": "营业执照_恒远科技_扫描件.pdf",
+     "block_id": "b0008",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页（OCR 文本块 b0008）",
+     "quote": "营业期限：2019年05月20日至2049年05月19日",
+     "parse_method": "ocr_tesseract",
+     "from_ocr": true,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0008"
+    },
+    {
+     "doc_id": "D008",
+     "doc_name": "营业执照_恒远科技_扫描件.pdf",
+     "block_id": "b0011",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页（OCR 文本块 b0011）",
+     "quote": "发证日期：2026年01月10日",
+     "parse_method": "ocr_tesseract",
+     "from_ocr": true,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0011"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "영업집조(사업자등록증)"
+   }
+  },
+  {
+   "fact_id": "D010-doc_topic-732ff514",
+   "doc_id": "D010",
+   "field": "doc_topic",
+   "field_label": "文件主题",
+   "value": "行政处罚决定书",
+   "normalized": {
+    "role": "行政·合规文件",
+    "date": "2025-11-06",
+    "date_type": "issue",
+    "amount": 450000.0,
+    "currency": "CNY",
+    "amount_type": "fine",
+    "period": "15日",
+    "holder": "上海恒远智能科技有限公司",
+    "target": "上海恒远智能科技有限公司",
+    "entity": "上海恒远智能科技有限公司",
+    "dimension": "compliance",
+    "case_ref": "恒环罚〔2025〕88号"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D010",
+     "doc_name": "行政处罚决定书_恒环罚〔2025〕88号.pdf",
+     "block_id": "b0002",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页",
+     "quote": "行政处罚决定书",
+     "parse_method": "pdf_text_layer",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0002"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "행정처분결정서"
+   }
+  },
+  {
+   "fact_id": "D010-party-37095506",
+   "doc_id": "D010",
+   "field": "party",
+   "field_label": "当事方/主体及角色",
+   "value": "上海恒远智能科技有限公司",
+   "normalized": {
+    "role": "被处罚主体",
+    "date": "2025-08-00",
+    "date_type": "other",
+    "entity": "上海恒远智能科技有限公司",
+    "dimension": "compliance",
+    "case_ref": "恒环罚〔2025〕88号"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D010",
+     "doc_name": "行政处罚决定书_恒环罚〔2025〕88号.pdf",
+     "block_id": "b0004",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页",
+     "quote": "当事人：上海恒远智能科技有限公司",
+     "parse_method": "pdf_text_layer",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0004"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "상하이항위안스마트테크 유한회사"
+   }
+  },
+  {
+   "fact_id": "D010-case_ref-bddba946",
+   "doc_id": "D010",
+   "field": "case_ref",
+   "field_label": "案号/文号",
+   "value": "恒环罚〔2025〕88号",
+   "normalized": {
+    "role": "行政·合规文件",
+    "date": "2025-11-06",
+    "date_type": "issue",
+    "dimension": "compliance",
+    "case_ref": "恒环罚〔2025〕88号"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D010",
+     "doc_name": "行政处罚决定书_恒环罚〔2025〕88号.pdf",
+     "block_id": "b0003",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页",
+     "quote": "恒环罚〔2025〕88号",
+     "parse_method": "pdf_text_layer",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0003"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "항위안벌〔2025〕88호"
+   }
+  },
+  {
+   "fact_id": "D010-date-e4a9f15a",
+   "doc_id": "D010",
+   "field": "date",
+   "field_label": "关键日期",
+   "value": "2025-11-06",
+   "normalized": {
+    "role": "行政·合规文件",
+    "date": "2025-11-06",
+    "date_type": "issue",
+    "dimension": "compliance",
+    "case_ref": "恒环罚〔2025〕88号"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D010",
+     "doc_name": "行政处罚决定书_恒环罚〔2025〕88号.pdf",
+     "block_id": "b0011",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页",
+     "quote": "2025年11月6日",
+     "parse_method": "pdf_text_layer",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0011"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "2025-11-06"
+   }
+  },
+  {
+   "fact_id": "D010-outcome-aaff0856",
+   "doc_id": "D010",
+   "field": "outcome",
+   "field_label": "判决/处罚结果",
+   "value": "责令立即改正行为，并处罚款人民币45万元",
+   "normalized": {
+    "role": "行政·合规文件",
+    "date": "2025-11-06",
+    "date_type": "issue",
+    "amount": 450000.0,
+    "currency": "CNY",
+    "amount_type": "fine",
+    "period": "15日",
+    "dimension": "compliance",
+    "case_ref": "恒环罚〔2025〕88号"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D010",
+     "doc_name": "行政处罚决定书_恒环罚〔2025〕88号.pdf",
+     "block_id": "b0008",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页",
+     "quote": "责令当事人立即改正上述行为，并处罚款人民币45万元",
+     "parse_method": "pdf_text_layer",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0008"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "즉시 행위를 바로잡고 위안(CNY) 45만 원의 과태료를 부과한다"
+   }
+  },
+  {
+   "fact_id": "D010-obligation-eff0ea3d",
+   "doc_id": "D010",
+   "field": "obligation",
+   "field_label": "主要义务/承诺",
+   "value": "自收到本决定书之日起十五日内缴纳罚款",
+   "normalized": {
+    "role": "行政·合规文件",
+    "date": "2025-11-06",
+    "date_type": "issue",
+    "period": "15日",
+    "dimension": "compliance",
+    "case_ref": "恒环罚〔2025〕88号"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D010",
+     "doc_name": "行政处罚决定书_恒环罚〔2025〕88号.pdf",
+     "block_id": "b0009",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页",
+     "quote": "当事人应当自收到本决定书之日起十五日内缴纳罚款",
+     "parse_method": "pdf_text_layer",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0009"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "본 결정서를 받은 날로부터 15일 이내에 벌금을 납부해야 한다"
+   }
+  },
+  {
+   "fact_id": "D010-risk_clue-2e15d915",
+   "doc_id": "D010",
+   "field": "risk_clue",
+   "field_label": "风险线索",
+   "value": "废气处理设施未正常运行，排放监测数据超许可限值",
+   "normalized": {
+    "role": "行政·合规文件",
+    "date": "2025-08-00",
+    "date_type": "other",
+    "dimension": "compliance",
+    "case_ref": "恒环罚〔2025〕88号"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D010",
+     "doc_name": "行政处罚决定书_恒环罚〔2025〕88号.pdf",
+     "block_id": "b0006",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页",
+     "quote": "废气处理设施在2025年8月检查期间未正常运行，废气排放监测数据超过许可限值",
+     "parse_method": "pdf_text_layer",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0006"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "폐기물 처리 시설이 정상적으로 작동하지 않아, 배출 모니터링 데이터가 허가 한도를 초과했다"
+   }
+  },
+  {
+   "fact_id": "D010-risk_clue-4a39cea6",
+   "doc_id": "D010",
+   "field": "risk_clue",
+   "field_label": "风险线索",
+   "value": "逾期不缴纳罚款将依法加处罚款",
+   "normalized": {
+    "role": "行政·合规文件",
+    "date": "2025-11-06",
+    "date_type": "issue",
+    "dimension": "compliance",
+    "case_ref": "恒环罚〔2025〕88号"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D010",
+     "doc_name": "行政处罚决定书_恒环罚〔2025〕88号.pdf",
+     "block_id": "b0009",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页",
+     "quote": "逾期不缴纳的，将依法加处罚款",
+     "parse_method": "pdf_text_layer",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0009"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "벌금을 지급하지 않을 경우 법적으로 추가 벌금이 부과된다"
+   }
+  },
+  {
+   "fact_id": "D010-risk_clue-e8b85298",
+   "doc_id": "D010",
+   "field": "risk_clue",
+   "field_label": "风险线索",
+   "value": "如不服本处罚决定，可在收到决定书之日起六十日内申请行政复议",
+   "normalized": {
+    "role": "行政·合规文件",
+    "date": "2025-11-06",
+    "date_type": "issue",
+    "period": "60日",
+    "dimension": "compliance",
+    "case_ref": "恒环罚〔2025〕88号"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D010",
+     "doc_name": "行政处罚决定书_恒环罚〔2025〕88号.pdf",
+     "block_id": "b0010",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页",
+     "quote": "如不服本处罚决定，可以在收到本决定书之日起六十日内申请行政复议",
+     "parse_method": "pdf_text_layer",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0010"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "본 처분에 불복하는 경우, 결정서를 받은 날로부터 60일 이내에 행정심판을 신청할 수 있다"
+   }
+  },
+  {
+   "fact_id": "D011-doc_topic-4563d865",
+   "doc_id": "D011",
+   "field": "doc_topic",
+   "field_label": "文件主题",
+   "value": "高新技术企业证书",
+   "normalized": {
+    "role": "主体证明",
+    "date": "2023-11-01",
+    "date_type": "issue",
+    "period": "2023-11-01 至 2026-10-31",
+    "holder": "上海恒远智能科技有限公司",
+    "entity": "上海恒远智能科技有限公司",
+    "reg_no": "GR202331000123",
+    "dimension": "compliance"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D011",
+     "doc_name": "高新技术企业证书.pdf",
+     "block_id": "b0002",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页",
+     "quote": "证书编号：GR202331000123（虚构）",
+     "parse_method": "pdf_text_layer",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0002"
+    },
+    {
+     "doc_id": "D011",
+     "doc_name": "高新技术企业证书.pdf",
+     "block_id": "b0003",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页",
+     "quote": "企业名称：上海恒远智能科技有限公司",
+     "parse_method": "pdf_text_layer",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0003"
+    },
+    {
+     "doc_id": "D011",
+     "doc_name": "高新技术企业证书.pdf",
+     "block_id": "b0004",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页",
+     "quote": "发证时间：2023年11月1日",
+     "parse_method": "pdf_text_layer",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0004"
+    },
+    {
+     "doc_id": "D011",
+     "doc_name": "高新技术企业证书.pdf",
+     "block_id": "b0005",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页",
+     "quote": "有效期：三年",
+     "parse_method": "pdf_text_layer",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0005"
+    },
+    {
+     "doc_id": "D011",
+     "doc_name": "高新技术企业证书.pdf",
+     "block_id": "b0006",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页",
+     "quote": "有效期至：2026年10月31日",
+     "parse_method": "pdf_text_layer",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0006"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "하이테크기업 인증서"
+   }
+  },
+  {
+   "fact_id": "D012-doc_topic-d21f440a",
+   "doc_id": "D012",
+   "field": "doc_topic",
+   "field_label": "文件主题",
+   "value": "实查请求书",
+   "normalized": {
+    "role": "委托人",
+    "date": "2026-11-18",
+    "date_type": "signing",
+    "entity": "한빛인베스트먼트"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D012",
+     "doc_name": "조사요청서_한빛인베스트먼트.docx",
+     "block_id": "b0004",
+     "page": null,
+     "paragraph_index": 4,
+     "table_pos": null,
+     "location_label": "第 4 段",
+     "quote": "요청일: 2026년 11월 18일",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0004"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "실사 요청서"
+   }
+  },
+  {
+   "fact_id": "D012-party-91efa1ed",
+   "doc_id": "D012",
+   "field": "party",
+   "field_label": "当事方/主体及角色",
+   "value": "한빛인베스트먼트 (한국 사모투자 운용사, 가상의 회사)",
+   "normalized": {
+    "role": "委托人",
+    "entity": "한빛인베스트먼트"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D012",
+     "doc_name": "조사요청서_한빛인베스트먼트.docx",
+     "block_id": "b0002",
+     "page": null,
+     "paragraph_index": 2,
+     "table_pos": null,
+     "location_label": "第 2 段",
+     "quote": "의뢰인: 한빛인베스트먼트 (한국 사모투자 운용사, 가상의 회사)",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0002"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "한빛인베스트먼트 (한국 사모투자 운용사, 가상의 회사)"
+   }
+  },
+  {
+   "fact_id": "D012-party-b4c30c82",
+   "doc_id": "D012",
+   "field": "party",
+   "field_label": "当事方/主体及角色",
+   "value": "외부 실사 자문팀",
+   "normalized": {
+    "role": "受托方",
+    "entity": "외부 실사 자문팀"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D012",
+     "doc_name": "조사요청서_한빛인베스트먼트.docx",
+     "block_id": "b0003",
+     "page": null,
+     "paragraph_index": 3,
+     "table_pos": null,
+     "location_label": "第 3 段",
+     "quote": "수신: 외부 실사 자문팀",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0003"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "외부 실사 자문팀"
+   }
+  },
+  {
+   "fact_id": "D012-party-2f455460",
+   "doc_id": "D012",
+   "field": "party",
+   "field_label": "当事方/主体及角色",
+   "value": "상하이항위안스마트테크 유한회사",
+   "normalized": {
+    "role": "目标公司",
+    "entity": "상하이항위안스마트테크 유한회사"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D012",
+     "doc_name": "조사요청서_한빛인베스트먼트.docx",
+     "block_id": "b0005",
+     "page": null,
+     "paragraph_index": 5,
+     "table_pos": null,
+     "location_label": "第 5 段",
+     "quote": "대상회사: 상하이항위안스마트테크 유한회사 (上海恒远智能科技有限公司)",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0005"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "상하이항위안스마트테크 유한회사"
+   }
+  },
+  {
+   "fact_id": "D012-date-1c8d5fcb",
+   "doc_id": "D012",
+   "field": "date",
+   "field_label": "关键日期",
+   "value": "2026-11-18",
+   "normalized": {
+    "role": "委托日期",
+    "date": "2026-11-18",
+    "date_type": "signing"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D012",
+     "doc_name": "조사요청서_한빛인베스트먼트.docx",
+     "block_id": "b0004",
+     "page": null,
+     "paragraph_index": 4,
+     "table_pos": null,
+     "location_label": "第 4 段",
+     "quote": "요청일: 2026년 11월 18일",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0004"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "2026-11-18"
+   }
+  },
+  {
+   "fact_id": "D012-scope-dd6492c3",
+   "doc_id": "D012",
+   "field": "scope",
+   "field_label": "调查范围/要求",
+   "value": "股权：确认股东构成、持股比例及股权质押情况",
+   "normalized": {
+    "role": "调查范围",
+    "dimension": "equity"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D012",
+     "doc_name": "조사요청서_한빛인베스트먼트.docx",
+     "block_id": "b0008",
+     "page": null,
+     "paragraph_index": 8,
+     "table_pos": null,
+     "location_label": "第 8 段",
+     "quote": "(1) 지분: 주주 구성, 지분율 및 지분 담보 설정 여부를 확인해 주십시오.",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0008"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "지분: 주주 구성을 확인하고 지분 비율 및 지분 질권 상황을 확인"
+   }
+  },
+  {
+   "fact_id": "D012-scope-293c715a",
+   "doc_id": "D012",
+   "field": "scope",
+   "field_label": "调查范围/要求",
+   "value": "财务：确认最近两个财年审计报告与管理层说明文件中的营业收入是否一致",
+   "normalized": {
+    "role": "调查范围",
+    "amount_type": "revenue",
+    "dimension": "finance"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D012",
+     "doc_name": "조사요청서_한빛인베스트먼트.docx",
+     "block_id": "b0009",
+     "page": null,
+     "paragraph_index": 9,
+     "table_pos": null,
+     "location_label": "第 9 段",
+     "quote": "(2) 재무: 최근 2개 사업연도 감사보고서와 경영진 설명 자료의 매출액이 일치하는지 확인해 주십시오.",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0009"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "재무: 최근 두 회계연도 감사보고서와 경영진 설명서에 기재된 매출액이 일치하는지 확인"
+   }
+  },
+  {
+   "fact_id": "D012-scope-5db6bf73",
+   "doc_id": "D012",
+   "field": "scope",
+   "field_label": "调查范围/要求",
+   "value": "运营：确认主要供应合同及经营权变更相关条款",
+   "normalized": {
+    "role": "调查范围",
+    "dimension": "operation"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D012",
+     "doc_name": "조사요청서_한빛인베스트먼트.docx",
+     "block_id": "b0010",
+     "page": null,
+     "paragraph_index": 10,
+     "table_pos": null,
+     "location_label": "第 10 段",
+     "quote": "(3) 운영: 주요 공급계약과 경영권 변경 관련 조항을 확인해 주십시오.",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0010"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "운영: 주요 공급 계약 및 경영권 변경 관련 조항을 확인"
+   }
+  },
+  {
+   "fact_id": "D012-scope-b75a8cc2",
+   "doc_id": "D012",
+   "field": "scope",
+   "field_label": "调查范围/要求",
+   "value": "诉讼：确认正在进行或已决的民事诉讼及判决金额",
+   "normalized": {
+    "role": "调查范围",
+    "amount_type": "judgment_amount",
+    "dimension": "litigation"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D012",
+     "doc_name": "조사요청서_한빛인베스트먼트.docx",
+     "block_id": "b0011",
+     "page": null,
+     "paragraph_index": 11,
+     "table_pos": null,
+     "location_label": "第 11 段",
+     "quote": "(4) 소송: 진행 중이거나 확정된 민사 소송과 판결 금액을 확인해 주십시오.",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0011"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "소송: 진행 중 또는 판결된 민사 소송 및 판결 금액을 확인"
+   }
+  },
+  {
+   "fact_id": "D012-scope-4e615855",
+   "doc_id": "D012",
+   "field": "scope",
+   "field_label": "调查范围/要求",
+   "value": "合规：确认行政处罚记录及许可、认证的有效期",
+   "normalized": {
+    "role": "调查范围",
+    "dimension": "compliance"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D012",
+     "doc_name": "조사요청서_한빛인베스트먼트.docx",
+     "block_id": "b0012",
+     "page": null,
+     "paragraph_index": 12,
+     "table_pos": null,
+     "location_label": "第 12 段",
+     "quote": "(5) 준법: 행정처분 내역과 인허가 및 인증서의 유효기간을 확인해 주십시오.",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0012"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "준법: 행정처분 기록 및 허가, 인증의 유효 기간을 확인"
+   }
+  },
+  {
+   "fact_id": "D012-request-426fb952",
+   "doc_id": "D012",
+   "field": "request",
+   "field_label": "请求/待办事项",
+   "value": "请于2026年12月15日前提交首次尽职调查摘要",
+   "normalized": {
+    "role": "请求/待办事项",
+    "date": "2026-12-15",
+    "date_type": "deadline"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D012",
+     "doc_name": "조사요청서_한빛인베스트먼트.docx",
+     "block_id": "b0013",
+     "page": null,
+     "paragraph_index": 13,
+     "table_pos": null,
+     "location_label": "第 13 段",
+     "quote": "회신 기한: 2026년 12월 15일까지 1차 실사 요약을 제출해 주십시오.",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0013"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "2026년 12월 15일 전에 최초 실사 요약을 제출하십시오"
+   }
+  },
+  {
+   "fact_id": "D012-risk_clue-a81d1404",
+   "doc_id": "D012",
+   "field": "risk_clue",
+   "field_label": "风险线索",
+   "value": "委托人拟收购目标公司60%股权，但未明确说明是否已签署正式协议或交易条款",
+   "normalized": {
+    "role": "风险提示",
+    "dimension": "equity"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D012",
+     "doc_name": "조사요청서_한빛인베스트먼트.docx",
+     "block_id": "b0006",
+     "page": null,
+     "paragraph_index": 6,
+     "table_pos": null,
+     "location_label": "第 6 段",
+     "quote": "의뢰인은 대상회사 지분 60%를 인수하는 방안을 검토하고 있으며, 인수 전 실사를 요청합니다.",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0006"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "위탁인은 목표회사의 60% 지분을 인수하려고 하지만, 공식 계약 또는 거래 조건이 체결되었는지 명확히 하지 않았다"
+   }
+  },
+  {
+   "fact_id": "D012-risk_clue-dc432148",
+   "doc_id": "D012",
+   "field": "risk_clue",
+   "field_label": "风险线索",
+   "value": "财务调查要求对比审计报告与管理层说明文件中的营业收入，但未明确是否需提供原始财务数据或审计底稿",
+   "normalized": {
+    "role": "风险提示",
+    "amount_type": "revenue",
+    "dimension": "finance"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D012",
+     "doc_name": "조사요청서_한빛인베스트먼트.docx",
+     "block_id": "b0009",
+     "page": null,
+     "paragraph_index": 9,
+     "table_pos": null,
+     "location_label": "第 9 段",
+     "quote": "(2) 재무: 최근 2개 사업연도 감사보고서와 경영진 설명 자료의 매출액이 일치하는지 확인해 주십시오.",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0009"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "재무 조사 요구사항은 감사보고서와 경영진 설명서에 기재된 매출액을 비교하되, 원본 재무 데이터 또는 감사 기초 자료를 제공해야 하는지 명확히 하지 않았다"
+   }
+  },
+  {
+   "fact_id": "D012-risk_clue-831efccc",
+   "doc_id": "D012",
+   "field": "risk_clue",
+   "field_label": "风险线索",
+   "value": "运营调查要求确认主要供应合同及经营权变更条款，但未明确是否需审查合同签署方资质或合同效力",
+   "normalized": {
+    "role": "风险提示",
+    "dimension": "operation"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D012",
+     "doc_name": "조사요청서_한빛인베스트먼트.docx",
+     "block_id": "b0010",
+     "page": null,
+     "paragraph_index": 10,
+     "table_pos": null,
+     "location_label": "第 10 段",
+     "quote": "(3) 운영: 주요 공급계약과 경영권 변경 관련 조항을 확인해 주십시오.",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0010"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "운영 조사 요구사항은 주요 공급 계약 및 경영권 변경 조항을 확인하되, 계약 체결 당사자의 자격 여부 또는 계약의 유효성 여부를 검토해야 하는지 명확히 하지 않았다"
+   }
+  },
+  {
+   "fact_id": "D012-risk_clue-f64e0001",
+   "doc_id": "D012",
+   "field": "risk_clue",
+   "field_label": "风险线索",
+   "value": "诉讼调查要求确认民事诉讼及判决金额，但未明确是否需提供法院判决书或执行状态",
+   "normalized": {
+    "role": "风险提示",
+    "amount_type": "judgment_amount",
+    "dimension": "litigation"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D012",
+     "doc_name": "조사요청서_한빛인베스트먼트.docx",
+     "block_id": "b0011",
+     "page": null,
+     "paragraph_index": 11,
+     "table_pos": null,
+     "location_label": "第 11 段",
+     "quote": "(4) 소송: 진행 중이거나 확정된 민사 소송과 판결 금액을 확인해 주십시오.",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0011"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "소송 조사 요구사항은 민사 소송 및 판결 금액을 확인하되, 법원 판결서 또는 집행 상태를 제공해야 하는지 명확히 하지 않았다"
+   }
+  },
+  {
+   "fact_id": "D012-risk_clue-e0f2758e",
+   "doc_id": "D012",
+   "field": "risk_clue",
+   "field_label": "风险线索",
+   "value": "合规调查要求确认行政处罚记录及许可、认证有效期，但未明确是否需提供政府主管部门出具的合规证明文件",
+   "normalized": {
+    "role": "风险提示",
+    "dimension": "compliance"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D012",
+     "doc_name": "조사요청서_한빛인베스트먼트.docx",
+     "block_id": "b0012",
+     "page": null,
+     "paragraph_index": 12,
+     "table_pos": null,
+     "location_label": "第 12 段",
+     "quote": "(5) 준법: 행정처분 내역과 인허가 및 인증서의 유효기간을 확인해 주십시오.",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0012"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "준법 조사 요구사항은 행정처분 기록 및 허가, 인증의 유효 기간을 확인하되, 정부 관계부서가 발행한 준법 증명서를 제공해야 하는지 명확히 하지 않았다"
+   }
+  },
+  {
+   "fact_id": "D001-risk_clue-m4532d967",
+   "doc_id": "D001",
+   "field": "risk_clue",
+   "field_label": "风险线索",
+   "value": "供应商若发生控制权变更，买方有权终止协议",
+   "normalized": {
+    "dimension": "equity"
+   },
+   "fact_type": "model_inference",
+   "sources": [
+    {
+     "doc_id": "D001",
+     "doc_name": "Supply_Agreement_Hengyuan_Nordic.pdf",
+     "block_id": "b0008",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页",
+     "quote": "If the Supplier undergoes a Change of Control, the Buyer may terminate this Agreement by giving 30 days written notice to the Supplier.",
+     "parse_method": "pdf_text_layer",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0008"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "需要核实：供应商当前股权结构及是否存在潜在控制权变更风险。",
+   "translations": {
+    "ko": "공급자가 경영권 변경이 발생할 경우, 구매자는 계약을 해지할 수 있다"
+   }
+  },
+  {
+   "fact_id": "D003-risk_clue-m8669cd97",
+   "doc_id": "D003",
+   "field": "risk_clue",
+   "field_label": "风险线索",
+   "value": "股东结构显示存在多个有限合伙股东",
+   "normalized": {
+    "dimension": "equity"
+   },
+   "fact_type": "model_inference",
+   "sources": [
+    {
+     "doc_id": "D003",
+     "doc_name": "公司章程_恒远科技.docx",
+     "block_id": "b0004",
+     "page": null,
+     "paragraph_index": 4,
+     "table_pos": null,
+     "location_label": "第 4 段",
+     "quote": "杭州远桥投资合伙企业（有限合伙）认缴出资人民币3,600万元，持股60%；宁波恒信企业管理有限公司认缴出资人民币1,500万元，持股25%；上海恒远同心企业管理合伙企业（有限合伙）认缴出资人民币900万元，持股15%。",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0004"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "需要核实各有限合伙股东的实际控制人及资金来源。",
+   "translations": {
+    "ko": "주주 구조는 여러 제한적 합자 주주를 포함한다"
+   }
+  },
+  {
+   "fact_id": "D003-risk_clue-m87c1baba",
+   "doc_id": "D003",
+   "field": "risk_clue",
+   "field_label": "风险线索",
+   "value": "股权转让需经其他股东过半数同意并赋予优先购买权",
+   "normalized": {
+    "dimension": "equity"
+   },
+   "fact_type": "model_inference",
+   "sources": [
+    {
+     "doc_id": "D003",
+     "doc_name": "公司章程_恒远科技.docx",
+     "block_id": "b0006",
+     "page": null,
+     "paragraph_index": 6,
+     "table_pos": null,
+     "location_label": "第 6 段",
+     "quote": "股东向股东以外的人转让股权，应当经其他股东过半数同意；其他股东在同等条件下享有优先购买权。",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0006"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "需要核实该条款在实际执行中是否被遵守，是否存在限制性转让障碍。",
+   "translations": {
+    "ko": "지분 이전은 다른 주주들의 과반수 동의를 받아야 하며, 우선 구매권을 부여해야 한다"
+   }
+  },
+  {
+   "fact_id": "D004-risk_clue-mae258e0b",
+   "doc_id": "D004",
+   "field": "risk_clue",
+   "field_label": "风险线索",
+   "value": "应收账款未计提坏账准备且存在三年以上账龄款项",
+   "normalized": {
+    "dimension": "finance"
+   },
+   "fact_type": "model_inference",
+   "sources": [
+    {
+     "doc_id": "D004",
+     "doc_name": "审计报告_FY2024_恒远科技.pdf",
+     "block_id": "b0008",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页",
+     "quote": "截至2024年12月31日，公司应收账款余额为人民币8,600万元，其中账龄超过三年的款项为人民币1,900万元，公司未计提坏账准备。",
+     "parse_method": "pdf_text_layer",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0008"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "需要核实该部分应收账款的可收回性及管理层未计提坏账准备的合理性。",
+   "translations": {
+    "ko": "매출채권은 부채상각 준비금이 부여되지 않았으며, 3년 이상의 장기채권이 존재한다"
+   }
+  },
+  {
+   "fact_id": "D006-risk_clue-m21de9a8b",
+   "doc_id": "D006",
+   "field": "risk_clue",
+   "field_label": "风险线索",
+   "value": "2024年度审计报告存在保留意见",
+   "normalized": {
+    "dimension": "finance"
+   },
+   "fact_type": "model_inference",
+   "sources": [
+    {
+     "doc_id": "D006",
+     "doc_name": "管理层情况说明_2025.docx",
+     "block_id": "b0006",
+     "page": null,
+     "paragraph_index": 6,
+     "table_pos": null,
+     "location_label": "第 6 段",
+     "quote": "公司认为2024年度审计报告中关于应收账款的保留意见，主要涉及客户付款进度，不影响公司持续经营。",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0006"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "需要核实该保留意见的具体内容及对财务报表的影响程度。",
+   "translations": {
+    "ko": "2024년도 감사보고서는 한정의견을 내렸다"
+   }
+  },
+  {
+   "fact_id": "D006-risk_clue-mec327cc4",
+   "doc_id": "D006",
+   "field": "risk_clue",
+   "field_label": "风险线索",
+   "value": "2025年度审计报告尚未完成",
+   "normalized": {
+    "dimension": "finance"
+   },
+   "fact_type": "model_inference",
+   "sources": [
+    {
+     "doc_id": "D006",
+     "doc_name": "管理层情况说明_2025.docx",
+     "block_id": "b0005",
+     "page": null,
+     "paragraph_index": 5,
+     "table_pos": null,
+     "location_label": "第 5 段",
+     "quote": "公司目前正在编制2025年度审计报告，预计在2026年12月底前完成。",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0005"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "需要核实2025年度审计报告的编制进度及预计完成日期的合理性。",
+   "translations": {
+    "ko": "2025년도 감사보고서는 아직 완료되지 않았다"
+   }
+  },
+  {
+   "fact_id": "D007-risk_clue-ma63df348",
+   "doc_id": "D007",
+   "field": "risk_clue",
+   "field_label": "风险线索",
+   "value": "股东名册显示公司注册资本为6000万元，但标注为虚构演示资料",
+   "normalized": {
+    "dimension": "equity"
+   },
+   "fact_type": "model_inference",
+   "sources": [
+    {
+     "doc_id": "D007",
+     "doc_name": "股东名册_恒远科技.png",
+     "block_id": "b0008",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页（OCR 文本块 b0008）",
+     "quote": "虚构演示资料仅用于课程作业",
+     "parse_method": "ocr_tesseract",
+     "from_ocr": true,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0008"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "需要核实该文件是否为真实公司文件，或是否为教学用例",
+   "translations": {
+    "ko": "주주명부에 따르면 회사의 등록자본은 6,000만 위안이며, 가상의 교육용 자료임을 표시한다"
+   }
+  },
+  {
+   "fact_id": "D010-risk_clue-m9f2f9e17",
+   "doc_id": "D010",
+   "field": "risk_clue",
+   "field_label": "风险线索",
+   "value": "公司因废气处理设施未正常运行被环保部门处罚",
+   "normalized": {
+    "dimension": "compliance"
+   },
+   "fact_type": "model_inference",
+   "sources": [
+    {
+     "doc_id": "D010",
+     "doc_name": "行政处罚决定书_恒环罚〔2025〕88号.pdf",
+     "block_id": "b0006",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页",
+     "quote": "废气处理设施在2025年8月检查期间未正常运行，废气排放监测数据超过许可限值。",
+     "parse_method": "pdf_text_layer",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0006"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "需要核实该处罚是否影响公司当前运营资质或未来环保合规成本。",
+   "translations": {
+    "ko": "회사는 폐기물 처리 시설이 정상적으로 작동하지 않아 환경부로부터 처벌을 받았다"
+   }
+  },
+  {
+   "fact_id": "D012-risk_clue-m96d8e4e1",
+   "doc_id": "D012",
+   "field": "risk_clue",
+   "field_label": "风险线索",
+   "value": "要求核查目标公司股东结构及股权质押情况",
+   "normalized": {
+    "dimension": "equity"
+   },
+   "fact_type": "model_inference",
+   "sources": [
+    {
+     "doc_id": "D012",
+     "doc_name": "조사요청서_한빛인베스트먼트.docx",
+     "block_id": "b0008",
+     "page": null,
+     "paragraph_index": 8,
+     "table_pos": null,
+     "location_label": "第 8 段",
+     "quote": "주주 구성, 지분율 및 지분 담보 설정 여부를 확인해 주십시오.",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0008"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "需要核实目标公司股东名册及股权质押登记文件。",
+   "translations": {
+    "ko": "목표회사의 주주 구조 및 지분 질권 상황을 검토할 것을 요구한다"
+   }
+  },
+  {
+   "fact_id": "D012-risk_clue-m8d9fed62",
+   "doc_id": "D012",
+   "field": "risk_clue",
+   "field_label": "风险线索",
+   "value": "要求核对财务数据与管理层说明的一致性",
+   "normalized": {
+    "dimension": "finance"
+   },
+   "fact_type": "model_inference",
+   "sources": [
+    {
+     "doc_id": "D012",
+     "doc_name": "조사요청서_한빛인베스트먼트.docx",
+     "block_id": "b0009",
+     "page": null,
+     "paragraph_index": 9,
+     "table_pos": null,
+     "location_label": "第 9 段",
+     "quote": "최근 2개 사업연도 감사보고서와 경영진 설명 자료의 매출액이 일치하는지 확인해 주십시오.",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0009"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "需要核实最近两个财年审计报告与管理层说明中的收入数据是否一致。",
+   "translations": {
+    "ko": "재무 데이터와 경영진 설명서의 일치성을 검토할 것을 요구한다"
+   }
+  },
+  {
+   "fact_id": "D012-risk_clue-m3e0e0ceb",
+   "doc_id": "D012",
+   "field": "risk_clue",
+   "field_label": "风险线索",
+   "value": "要求核查关键供应合同及控制权变更条款",
+   "normalized": {
+    "dimension": "operation"
+   },
+   "fact_type": "model_inference",
+   "sources": [
+    {
+     "doc_id": "D012",
+     "doc_name": "조사요청서_한빛인베스트먼트.docx",
+     "block_id": "b0010",
+     "page": null,
+     "paragraph_index": 10,
+     "table_pos": null,
+     "location_label": "第 10 段",
+     "quote": "주요 공급계약과 경영권 변경 관련 조항을 확인해 주십시오.",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0010"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "需要核实关键供应合同及控制权变更条款的具体内容。",
+   "translations": {
+    "ko": "핵심 공급 계약 및 경영권 변경 조항을 검토할 것을 요구한다"
+   }
+  },
+  {
+   "fact_id": "D012-risk_clue-me924852c",
+   "doc_id": "D012",
+   "field": "risk_clue",
+   "field_label": "风险线索",
+   "value": "要求核查正在进行或已决的民事诉讼及判决金额",
+   "normalized": {
+    "dimension": "litigation"
+   },
+   "fact_type": "model_inference",
+   "sources": [
+    {
+     "doc_id": "D012",
+     "doc_name": "조사요청서_한빛인베스트먼트.docx",
+     "block_id": "b0011",
+     "page": null,
+     "paragraph_index": 11,
+     "table_pos": null,
+     "location_label": "第 11 段",
+     "quote": "진행 중이거나 확정된 민사 소송과 판결 금액을 확인해 주십시오.",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0011"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "需要核实所有正在进行或已决的民事诉讼及判决金额记录。",
+   "translations": {
+    "ko": "진행 중인 또는 판결된 민사소송 및 판결 금액을 확인해야 합니다."
+   }
+  },
+  {
+   "fact_id": "D012-risk_clue-m22ac18e4",
+   "doc_id": "D012",
+   "field": "risk_clue",
+   "field_label": "风险线索",
+   "value": "要求核查行政处分记录及许可证书有效期",
+   "normalized": {
+    "dimension": "compliance"
+   },
+   "fact_type": "model_inference",
+   "sources": [
+    {
+     "doc_id": "D012",
+     "doc_name": "조사요청서_한빛인베스트먼트.docx",
+     "block_id": "b0012",
+     "page": null,
+     "paragraph_index": 12,
+     "table_pos": null,
+     "location_label": "第 12 段",
+     "quote": "행정처분 내역과 인허가 및 인증서의 유효기간을 확인해 주십시오.",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0012"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "需要核实行政处分记录及所有许可证书的有效期。",
+   "translations": {
+    "ko": "행정처분 기록 및 허가증 유효기간을 확인해야 합니다."
+   }
+  },
+  {
+   "fact_id": "D013-doc_topic-a27c1516",
+   "doc_id": "D013",
+   "field": "doc_topic",
+   "field_label": "文件主题",
+   "value": "关联交易说明",
+   "normalized": {
+    "role": "文件主题",
+    "date": "2026-11-26",
+    "date_type": "letter",
+    "amount": 56000000.0,
+    "currency": "CNY",
+    "amount_type": "transaction_price",
+    "period": "2025年度",
+    "holder": "宁波恒信企业管理有限公司",
+    "target": "目标公司",
+    "percent": 35.0,
+    "entity": "目标公司",
+    "dimension": "equity"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D013",
+     "doc_name": "关联交易说明.docx",
+     "block_id": "b0004",
+     "page": null,
+     "paragraph_index": 4,
+     "table_pos": null,
+     "location_label": "第 4 段",
+     "quote": "关联采购金额为人民币5,600万元，占当年采购总额的35%。",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0004"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "특수관계자 거래 설명"
+   }
+  },
+  {
+   "fact_id": "D013-party-e68bd009",
+   "doc_id": "D013",
+   "field": "party",
+   "field_label": "当事方/主体及角色",
+   "value": "目标公司（委托方）",
+   "normalized": {
+    "role": "委托方",
+    "date": "2026-11-26",
+    "date_type": "letter",
+    "entity": "目标公司"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D013",
+     "doc_name": "关联交易说明.docx",
+     "block_id": "b0002",
+     "page": null,
+     "paragraph_index": 2,
+     "table_pos": null,
+     "location_label": "第 2 段",
+     "quote": "致：外部尽调顾问团队",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0002"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "목표회사(위탁측)"
+   }
+  },
+  {
+   "fact_id": "D013-scope-2bb59715",
+   "doc_id": "D013",
+   "field": "scope",
+   "field_label": "调查范围/要求",
+   "value": "调查目标公司2025年度向关联方采购原材料及外协加工服务的交易情况",
+   "normalized": {
+    "role": "调查范围",
+    "date": "2026-11-26",
+    "date_type": "letter",
+    "amount": 56000000.0,
+    "currency": "CNY",
+    "amount_type": "transaction_price",
+    "period": "2025年度",
+    "holder": "宁波恒信企业管理有限公司",
+    "target": "目标公司",
+    "percent": 35.0,
+    "entity": "目标公司",
+    "dimension": "equity"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D013",
+     "doc_name": "关联交易说明.docx",
+     "block_id": "b0004",
+     "page": null,
+     "paragraph_index": 4,
+     "table_pos": null,
+     "location_label": "第 4 段",
+     "quote": "关联采购金额为人民币5,600万元，占当年采购总额的35%。",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0004"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "목표회사가 2025년도에 특수관계자로부터 원자재 및 외주 가공 서비스를 구매한 거래 상황을 조사하십시오."
+   }
+  },
+  {
+   "fact_id": "D013-request-609e8d2b",
+   "doc_id": "D013",
+   "field": "request",
+   "field_label": "请求/待办事项",
+   "value": "请尽调顾问核实关联交易定价是否符合市场公允性",
+   "normalized": {
+    "role": "请求事项",
+    "date": "2026-11-26",
+    "date_type": "letter",
+    "dimension": "equity"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D013",
+     "doc_name": "关联交易说明.docx",
+     "block_id": "b0005",
+     "page": null,
+     "paragraph_index": 5,
+     "table_pos": null,
+     "location_label": "第 5 段",
+     "quote": "关联交易定价参照同类非关联供应商报价确定，未经独立第三方评估。",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0005"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "상세 조사 컨설턴트가 특수관계자 거래의 가격이 시장 공정성에 부합하는지 확인하십시오."
+   }
+  },
+  {
+   "fact_id": "D013-risk_clue-3725b72b",
+   "doc_id": "D013",
+   "field": "risk_clue",
+   "field_label": "风险线索",
+   "value": "关联交易定价未经独立第三方评估，可能影响公允性",
+   "normalized": {
+    "role": "风险提示",
+    "date": "2026-11-26",
+    "date_type": "letter",
+    "dimension": "equity"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D013",
+     "doc_name": "关联交易说明.docx",
+     "block_id": "b0005",
+     "page": null,
+     "paragraph_index": 5,
+     "table_pos": null,
+     "location_label": "第 5 段",
+     "quote": "关联交易定价参照同类非关联供应商报价确定，未经独立第三方评估。",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0005"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "특수관계자 거래의 가격은 독립 제3자 평가를 받지 않았으며, 공정성에 영향을 줄 수 있습니다."
+   }
+  },
+  {
+   "fact_id": "D014-doc_topic-02745d8b",
+   "doc_id": "D014",
+   "field": "doc_topic",
+   "field_label": "文件主题",
+   "value": "上海恒远智能科技有限公司2025年度财务报表审计报告",
+   "normalized": {
+    "role": "audit_report",
+    "date": "2026-04-28",
+    "date_type": "issue",
+    "amount": 380000000.0,
+    "currency": "CNY",
+    "amount_type": "revenue",
+    "period": "2025",
+    "holder": "上海恒远智能科技有限公司",
+    "target": "全体股东",
+    "entity": "上海恒远智能科技有限公司",
+    "dimension": "finance",
+    "opinion": "unqualified"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D014",
+     "doc_name": "审计报告_FY2025_恒远科技.pdf",
+     "block_id": "b0002",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页",
+     "quote": "报告编号：恒审字〔2026〕第023号",
+     "parse_method": "pdf_text_layer",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0002"
+    },
+    {
+     "doc_id": "D014",
+     "doc_name": "审计报告_FY2025_恒远科技.pdf",
+     "block_id": "b0009",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页",
+     "quote": "2026年4月28日",
+     "parse_method": "pdf_text_layer",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0009"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "상하이항위안스마트테크 유한회사 2025년도 재무제표 감사보고서"
+   }
+  },
+  {
+   "fact_id": "D014-party-3483be4e",
+   "doc_id": "D014",
+   "field": "party",
+   "field_label": "当事方/主体及角色",
+   "value": "上海恒远智能科技有限公司为被审计主体，恒川会计师事务所（特殊普通合伙）为审计机构",
+   "normalized": {
+    "role": "audit_client",
+    "date_type": "other",
+    "holder": "上海恒远智能科技有限公司",
+    "target": "全体股东",
+    "entity": "上海恒远智能科技有限公司",
+    "dimension": "finance"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D014",
+     "doc_name": "审计报告_FY2025_恒远科技.pdf",
+     "block_id": "b0003",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页",
+     "quote": "上海恒远智能科技有限公司全体股东：",
+     "parse_method": "pdf_text_layer",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0003"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "상하이항위안스마트테크 유한회사가 감사 대상 주체이며, 항천회계법인(특수일반합자)이 감사 기관입니다."
+   }
+  },
+  {
+   "fact_id": "D014-audit_status-d544ca25",
+   "doc_id": "D014",
+   "field": "audit_status",
+   "field_label": "审计状态",
+   "value": "审计意见为无保留意见",
+   "normalized": {
+    "role": "audit_opinion",
+    "date_type": "other",
+    "dimension": "finance",
+    "opinion": "unqualified"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D014",
+     "doc_name": "审计报告_FY2025_恒远科技.pdf",
+     "block_id": "b0004",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页",
+     "quote": "一、审计意见（无保留意见）",
+     "parse_method": "pdf_text_layer",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0004"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "감사 의견은 무보류 의견입니다."
+   }
+  },
+  {
+   "fact_id": "D014-risk_clue-34e710e1",
+   "doc_id": "D014",
+   "field": "risk_clue",
+   "field_label": "风险线索",
+   "value": "报告中注明为虚构演示资料，仅用于课程作业",
+   "normalized": {
+    "role": "risk_clue",
+    "date_type": "other",
+    "dimension": "compliance"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D014",
+     "doc_name": "审计报告_FY2025_恒远科技.pdf",
+     "block_id": "b0010",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页",
+     "quote": "【虚构演示资料，仅用于课程作业】",
+     "parse_method": "pdf_text_layer",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0010"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "보고서에는 가상 교육 과제용으로만 사용된다고 명시되어 있습니다."
+   }
+  },
+  {
+   "fact_id": "D014-date-9e13c56f",
+   "doc_id": "D014",
+   "field": "date",
+   "field_label": "关键日期",
+   "value": "财务报表报告期末为2025年12月31日",
+   "normalized": {
+    "role": "period_end",
+    "date": "2025-12-31",
+    "date_type": "period_end",
+    "period": "2025",
+    "dimension": "finance"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D014",
+     "doc_name": "审计报告_FY2025_恒远科技.pdf",
+     "block_id": "b0005",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页",
+     "quote": "2025年12月31日的资产负债表",
+     "parse_method": "pdf_text_layer",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0005"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "재무제표의 기말일은 2025년 12월 31일입니다."
+   }
+  },
+  {
+   "fact_id": "D014-amount-2094f686",
+   "doc_id": "D014",
+   "field": "amount",
+   "field_label": "金额与币种",
+   "value": "2025年度营业收入为人民币3.8亿元",
+   "normalized": {
+    "role": "revenue",
+    "date_type": "other",
+    "amount": 380000000.0,
+    "currency": "CNY",
+    "amount_type": "revenue",
+    "period": "2025",
+    "dimension": "finance"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D014",
+     "doc_name": "审计报告_FY2025_恒远科技.pdf",
+     "block_id": "b0008",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页",
+     "quote": "2025年度营业收入为人民币3.8亿元",
+     "parse_method": "pdf_text_layer",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0008"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "2025년도 매출액은 위안(CNY) 3.8억 원입니다."
+   }
+  },
+  {
+   "fact_id": "D014-amount-9ea2ed98",
+   "doc_id": "D014",
+   "field": "amount",
+   "field_label": "金额与币种",
+   "value": "2025年度净利润为人民币3,400万元",
+   "normalized": {
+    "role": "net_profit",
+    "date_type": "other",
+    "amount": 34000000.0,
+    "currency": "CNY",
+    "amount_type": "net_profit",
+    "period": "2025",
+    "dimension": "finance"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D014",
+     "doc_name": "审计报告_FY2025_恒远科技.pdf",
+     "block_id": "b0008",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页",
+     "quote": "净利润为人民币3,400万元",
+     "parse_method": "pdf_text_layer",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0008"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "2025년도 순이익은 위안(CNY) 3,400만 원입니다."
+   }
+  },
+  {
+   "fact_id": "D014-amount-5f06163c",
+   "doc_id": "D014",
+   "field": "amount",
+   "field_label": "金额与币种",
+   "value": "2025年12月31日总资产为人民币4.5亿元",
+   "normalized": {
+    "role": "total_assets",
+    "date": "2025-12-31",
+    "date_type": "period_end",
+    "amount": 450000000.0,
+    "currency": "CNY",
+    "amount_type": "total_assets",
+    "period": "2025",
+    "dimension": "finance"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D014",
+     "doc_name": "审计报告_FY2025_恒远科技.pdf",
+     "block_id": "b0008",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页",
+     "quote": "2025年12月31日总资产为人民币4.5亿元",
+     "parse_method": "pdf_text_layer",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0008"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "2025년 12월 31일 총자산은 위안(CNY) 4.5억 원입니다."
+   }
+  },
+  {
+   "fact_id": "D014-amount-e8460c85",
+   "doc_id": "D014",
+   "field": "amount",
+   "field_label": "金额与币种",
+   "value": "2025年12月31日总负债为人民币2.4亿元",
+   "normalized": {
+    "role": "total_liabilities",
+    "date": "2025-12-31",
+    "date_type": "period_end",
+    "amount": 240000000.0,
+    "currency": "CNY",
+    "amount_type": "total_liabilities",
+    "period": "2025",
+    "dimension": "finance"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D014",
+     "doc_name": "审计报告_FY2025_恒远科技.pdf",
+     "block_id": "b0008",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页",
+     "quote": "总负债为人民币2.4亿元",
+     "parse_method": "pdf_text_layer",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0008"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "2025년 12월 31일 총부채는 위안(CNY) 2.4억 원입니다."
+   }
+  },
+  {
+   "fact_id": "D015-doc_topic-cbb5ecf5",
+   "doc_id": "D015",
+   "field": "doc_topic",
+   "field_label": "文件主题",
+   "value": "对外担保及股权质押说明",
+   "normalized": {
+    "role": "发函方",
+    "date": "2026-11-26",
+    "date_type": "letter",
+    "amount": 90000000.0,
+    "currency": "CNY",
+    "amount_type": "contract_value",
+    "period": "2026-08-12 至 2028-08-11",
+    "holder": "杭州远桥投资合伙企业（有限合伙）",
+    "target": "上海恒远智能科技有限公司",
+    "percent": 60.0,
+    "entity": "上海恒远智能科技有限公司",
+    "dimension": "finance"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D015",
+     "doc_name": "对外担保及股权质押说明.docx",
+     "block_id": "b0003",
+     "page": null,
+     "paragraph_index": 3,
+     "table_pos": null,
+     "location_label": "第 3 段",
+     "quote": "日期：2026年11月26日",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0003"
+    },
+    {
+     "doc_id": "D015",
+     "doc_name": "对外担保及股权质押说明.docx",
+     "block_id": "b0005",
+     "page": null,
+     "paragraph_index": 5,
+     "table_pos": null,
+     "location_label": "第 5 段",
+     "quote": "杭州远桥投资合伙企业（有限合伙）持有的目标公司60%股权已质押给上海浦江商业银行，担保的主债权本金为人民币9,000万元。",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0005"
+    },
+    {
+     "doc_id": "D015",
+     "doc_name": "对外担保及股权质押说明.docx",
+     "block_id": "b0006",
+     "page": null,
+     "paragraph_index": 6,
+     "table_pos": null,
+     "location_label": "第 6 段",
+     "quote": "质押登记日期：2026年8月12日。质押期限至2028年8月11日。",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0006"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "대외보증 및 지분 질권 설명"
+   }
+  },
+  {
+   "fact_id": "D015-party-d83e0def",
+   "doc_id": "D015",
+   "field": "party",
+   "field_label": "当事方/主体及角色",
+   "value": "发函方：上海恒远智能科技有限公司（管理层）；收函方：外部尽调顾问团队",
+   "normalized": {
+    "role": "发函方",
+    "date": "2026-11-26",
+    "date_type": "letter",
+    "amount": 30000000.0,
+    "currency": "CNY",
+    "amount_type": "contract_value",
+    "period": "2027-06-30",
+    "holder": "上海恒远智能科技有限公司",
+    "target": "宁波恒信企业管理有限公司",
+    "entity": "上海恒远智能科技有限公司",
+    "dimension": "finance"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D015",
+     "doc_name": "对外担保及股权质押说明.docx",
+     "block_id": "b0002",
+     "page": null,
+     "paragraph_index": 2,
+     "table_pos": null,
+     "location_label": "第 2 段",
+     "quote": "致：外部尽调顾问团队",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0002"
+    },
+    {
+     "doc_id": "D015",
+     "doc_name": "对外担保及股权质押说明.docx",
+     "block_id": "b0007",
+     "page": null,
+     "paragraph_index": 7,
+     "table_pos": null,
+     "location_label": "第 7 段",
+     "quote": "目标公司为关联方宁波恒信企业管理有限公司的银行借款提供连带责任保证，担保金额为人民币3,000万元，担保期限至2027年6月30日。",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0007"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "발신자: 상하이항위안스마트테크 유한회사(경영진); 수신자: 외부 상세 조사 컨설턴트 팀"
+   }
+  },
+  {
+   "fact_id": "D015-request-ade77f63",
+   "doc_id": "D015",
+   "field": "request",
+   "field_label": "请求/待办事项",
+   "value": "向外部尽调顾问团队说明目标公司的对外担保及股权质押情况",
+   "normalized": {
+    "role": "发函方",
+    "date": "2026-11-26",
+    "date_type": "letter",
+    "entity": "上海恒远智能科技有限公司",
+    "dimension": "finance"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D015",
+     "doc_name": "对外担保及股权质押说明.docx",
+     "block_id": "b0004",
+     "page": null,
+     "paragraph_index": 4,
+     "table_pos": null,
+     "location_label": "第 4 段",
+     "quote": "现就目标公司上海恒远智能科技有限公司的对外担保及股权质押情况说明如下：",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0004"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "외부 상세 조사 컨설턴트 팀에 목표회사의 대외보증 및 지분 질권 상황을 설명합니다."
+   }
+  },
+  {
+   "fact_id": "D015-obligation-99a042e7",
+   "doc_id": "D015",
+   "field": "obligation",
+   "field_label": "主要义务/承诺",
+   "value": "目标公司为关联方宁波恒信企业管理有限公司的银行借款提供连带责任保证，担保金额为人民币3,000万元，担保期限至2027年6月30日",
+   "normalized": {
+    "role": "目标公司",
+    "date": "2027-06-30",
+    "date_type": "deadline",
+    "amount": 30000000.0,
+    "currency": "CNY",
+    "amount_type": "contract_value",
+    "period": "2027-06-30",
+    "holder": "宁波恒信企业管理有限公司",
+    "target": "上海恒远智能科技有限公司",
+    "entity": "上海恒远智能科技有限公司",
+    "dimension": "finance"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D015",
+     "doc_name": "对外担保及股权质押说明.docx",
+     "block_id": "b0007",
+     "page": null,
+     "paragraph_index": 7,
+     "table_pos": null,
+     "location_label": "第 7 段",
+     "quote": "目标公司为关联方宁波恒信企业管理有限公司的银行借款提供连带责任保证，担保金额为人民币3,000万元，担保期限至2027年6月30日。",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0007"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "목표회사는 특수관계자 닝보헝신기업관리 유한회사의 은행 대출에 대해 보증 책임을 부담하며, 보증 금액은 위안(CNY) 3,000만 원이고, 보증 기간은 2027년 6월 30일까지입니다."
+   }
+  },
+  {
+   "fact_id": "D015-risk_clue-1f74d34a",
+   "doc_id": "D015",
+   "field": "risk_clue",
+   "field_label": "风险线索",
+   "value": "管理层提供的说明未经第三方核实",
+   "normalized": {
+    "role": "发函方",
+    "date": "2026-11-26",
+    "date_type": "other",
+    "entity": "上海恒远智能科技有限公司",
+    "dimension": "compliance"
+   },
+   "fact_type": "document_fact",
+   "sources": [
+    {
+     "doc_id": "D015",
+     "doc_name": "对外担保及股权质押说明.docx",
+     "block_id": "b0008",
+     "page": null,
+     "paragraph_index": 8,
+     "table_pos": null,
+     "location_label": "第 8 段",
+     "quote": "以上说明由公司管理层提供，未经第三方核实。",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0008"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "",
+   "translations": {
+    "ko": "경영진이 제공한 설명은 제3자 검증을 받지 않았습니다."
+   }
+  },
+  {
+   "fact_id": "D013-risk_clue-mff495860",
+   "doc_id": "D013",
+   "field": "risk_clue",
+   "field_label": "风险线索",
+   "value": "关联方控制企业采购占采购总额35%",
+   "normalized": {
+    "dimension": "equity"
+   },
+   "fact_type": "model_inference",
+   "sources": [
+    {
+     "doc_id": "D013",
+     "doc_name": "关联交易说明.docx",
+     "block_id": "b0004",
+     "page": null,
+     "paragraph_index": 4,
+     "table_pos": null,
+     "location_label": "第 4 段",
+     "quote": "关联采购金额为人民币5,600万元，占当年采购总额的35%",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0004"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "需要核实关联方是否在目标公司董事会或关键岗位有席位",
+   "translations": {
+    "ko": "특수관계자 관리 기업의 구매 비중은 총 구매액의 35%입니다."
+   }
+  },
+  {
+   "fact_id": "D013-risk_clue-m8705ef64",
+   "doc_id": "D013",
+   "field": "risk_clue",
+   "field_label": "风险线索",
+   "value": "关联交易定价未经过独立第三方评估",
+   "normalized": {
+    "dimension": "finance"
+   },
+   "fact_type": "model_inference",
+   "sources": [
+    {
+     "doc_id": "D013",
+     "doc_name": "关联交易说明.docx",
+     "block_id": "b0005",
+     "page": null,
+     "paragraph_index": 5,
+     "table_pos": null,
+     "location_label": "第 5 段",
+     "quote": "关联交易定价参照同类非关联供应商报价确定，未经独立第三方评估",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0005"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "需要核实同类非关联供应商报价的获取方式及评估依据",
+   "translations": {
+    "ko": "특수관계자 거래의 가격은 독립 제3자 평가를 받지 않았습니다."
+   }
+  },
+  {
+   "fact_id": "D015-risk_clue-m056b641d",
+   "doc_id": "D015",
+   "field": "risk_clue",
+   "field_label": "风险线索",
+   "value": "目标公司60%股权质押给银行，担保本金9000万元",
+   "normalized": {
+    "dimension": "equity"
+   },
+   "fact_type": "model_inference",
+   "sources": [
+    {
+     "doc_id": "D015",
+     "doc_name": "对外担保及股权质押说明.docx",
+     "block_id": "b0005",
+     "page": null,
+     "paragraph_index": 5,
+     "table_pos": null,
+     "location_label": "第 5 段",
+     "quote": "杭州远桥投资合伙企业（有限合伙）持有的目标公司60%股权已质押给上海浦江商业银行，担保的主债权本金为人民币9,000万元。",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0005"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "需要核实该股权质押是否已办理工商变更登记，以及是否存在其他优先权。",
+   "translations": {
+    "ko": "목표회사의 60% 지분이 은행에 질권을 설정되었으며, 보증 원금은 9,000만 위안입니다."
+   }
+  },
+  {
+   "fact_id": "D015-risk_clue-m6f81287f",
+   "doc_id": "D015",
+   "field": "risk_clue",
+   "field_label": "风险线索",
+   "value": "目标公司为关联方提供3000万元连带责任担保",
+   "normalized": {
+    "dimension": "finance"
+   },
+   "fact_type": "model_inference",
+   "sources": [
+    {
+     "doc_id": "D015",
+     "doc_name": "对外担保及股权质押说明.docx",
+     "block_id": "b0007",
+     "page": null,
+     "paragraph_index": 7,
+     "table_pos": null,
+     "location_label": "第 7 段",
+     "quote": "目标公司为关联方宁波恒信企业管理有限公司的银行借款提供连带责任保证，担保金额为人民币3,000万元，担保期限至2027年6月30日。",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0007"
+    }
+   ],
+   "evidence_status": "verified",
+   "origin": "llm",
+   "edited_by_human": false,
+   "note": "需要核实该担保是否已履行内部决策程序，以及关联方的偿债能力。",
+   "translations": {
+    "ko": "목표회사는 특수관계자에게 3,000만 위안의 보증 책임을 부담합니다."
+   }
+  }
+ ],
+ "risks": [
+  {
+   "risk_id": "R-AUD-4275e4cc",
+   "rule_id": "R-AUD",
+   "category": "audit",
+   "dimension": "finance",
+   "origin": "rule",
+   "title": "需核验：审计意见为“保留意见”（审计报告_FY2024_恒远科技.pdf）",
+   "description": "审计报告的意见类型为“保留意见”，不是无保留意见。",
+   "basis": "R-AUD：审计报告的审计意见不是无保留意见（演示规则，非法律标准）",
+   "basis_type": "consistency_rule",
+   "severity": "high",
+   "sources": [
+    {
+     "doc_id": "D004",
+     "doc_name": "审计报告_FY2024_恒远科技.pdf",
+     "block_id": "b0004",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页",
+     "quote": "一、保留意见",
+     "parse_method": "pdf_text_layer",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0004"
+    }
+   ],
+   "recommended_action": "取得审计报告全文和形成非无保留意见的事项说明，评估对财务数据可信度的影响",
+   "fingerprint": "53eca3e93b25",
+   "review": {
+    "status": "pending",
+    "reviewer": "",
+    "at": "",
+    "note": "",
+    "reviewed_fingerprint": ""
+   },
+   "translations": {
+    "ko": {
+     "title": "감사보고서_FY2024_恒远科技.pdf에 기재된 감사의견이 '한정의견'임을 확인해야 합니다.",
+     "description": "감사보고서의 의견 유형이 '한정의견'이며, 무조건적 의견이 아닙니다."
+    }
+   }
+  },
+  {
+   "risk_id": "R-COC-ca3130d3",
+   "rule_id": "R-COC",
+   "category": "change_of_control",
+   "dimension": "operation",
+   "origin": "rule",
+   "title": "需核验：Supply_Agreement_Hengyuan_Nordic.pdf 含控制权变更条款",
+   "description": "控制权变更定义为任何导致个人获得供应商超过50%投票权的交易",
+   "basis": "R-COC：合同含控制权变更条款（演示规则，非法律标准）",
+   "basis_type": "consistency_rule",
+   "severity": "medium",
+   "sources": [
+    {
+     "doc_id": "D001",
+     "doc_name": "Supply_Agreement_Hengyuan_Nordic.pdf",
+     "block_id": "b0008",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页",
+     "quote": "\"Change of Control\" means any transaction by which a person acquires more than 50% of the voting rights of the Supplier.",
+     "parse_method": "pdf_text_layer",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0008"
+    }
+   ],
+   "recommended_action": "核对该条款的触发条件和后果，判断本次收购是否触发，并评估是否需要取得合同相对方的同意或豁免",
+   "fingerprint": "9558d0a2e21e",
+   "review": {
+    "status": "pending",
+    "reviewer": "",
+    "at": "",
+    "note": "",
+    "reviewed_fingerprint": ""
+   },
+   "translations": {
+    "ko": {
+     "title": "Supply_Agreement_Hengyuan_Nordic.pdf에 경영권 변경 조항이 포함되어 있는지 확인해야 합니다.",
+     "description": "경영권 변경은 개인이 공급자의 투표권의 50% 이상을 획득하는 모든 거래를 의미한다"
+    }
+   }
+  },
+  {
+   "risk_id": "R-MISS-d35bf04f",
+   "rule_id": "R-MISS",
+   "category": "missing",
+   "dimension": "general",
+   "origin": "rule",
+   "title": "需核验：缺少 关联交易说明",
+   "description": "清单项 K10“关联交易说明”尚未收到。关联方交易的金额与定价",
+   "basis": "R-MISS：尽调清单中的必需资料尚未收到（清单见 checklist 配置）（演示规则，非法律标准）",
+   "basis_type": "checklist_rule",
+   "severity": "medium",
+   "sources": [],
+   "recommended_action": "向客户发出补件请求，说明所需资料的名称和用途",
+   "fingerprint": "092d0d697f33",
+   "review": {
+    "status": "pending",
+    "reviewer": "",
+    "at": "",
+    "note": "",
+    "reviewed_fingerprint": ""
+   },
+   "translations": {
+    "ko": {
+     "title": "특수관계자 거래 설명이 누락되어 있는지 확인해야 합니다.",
+     "description": "목록 항목 K10 '특수관계자 거래 설명'은 아직 수령되지 않았습니다. 관련 당사자 거래의 금액 및 가격."
+    }
+   }
+  },
+  {
+   "risk_id": "R-MODEL-0600f101",
+   "rule_id": "R-MODEL",
+   "category": "model_clue",
+   "dimension": "equity",
+   "origin": "model",
+   "title": "需核验：目标公司60%股权质押给银行，担保本金9000万元",
+   "description": "模型从原文摘出的线索：目标公司60%股权质押给银行，担保本金9000万元",
+   "basis": "R-MODEL：模型从原文摘出的风险线索，摘录已由程序在原文中核对；线索本身是模型的判断，只作低优先级提示（演示规则，非法律标准）",
+   "basis_type": "model_inference",
+   "severity": "low",
+   "sources": [
+    {
+     "doc_id": "D015",
+     "doc_name": "对外担保及股权质押说明.docx",
+     "block_id": "b0005",
+     "page": null,
+     "paragraph_index": 5,
+     "table_pos": null,
+     "location_label": "第 5 段",
+     "quote": "杭州远桥投资合伙企业（有限合伙）持有的目标公司60%股权已质押给上海浦江商业银行，担保的主债权本金为人民币9,000万元。",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0005"
+    }
+   ],
+   "recommended_action": "需要核实该股权质押是否已办理工商变更登记，以及是否存在其他优先权。",
+   "fingerprint": "2289306841ab",
+   "review": {
+    "status": "pending",
+    "reviewer": "",
+    "at": "",
+    "note": "",
+    "reviewed_fingerprint": ""
+   },
+   "translations": {
+    "ko": {
+     "title": "검증 필요: 목표회사의 60% 지분이 은행에 질권을 설정되었으며, 보증 원금은 9,000만 위안입니다.",
+     "description": "모델이 원문에서 추출한 단서: 목표회사의 60% 지분이 은행에 질권을 설정되었으며, 보증 원금은 9,000만 위안입니다."
+    }
+   }
+  },
+  {
+   "risk_id": "R-MODEL-08509fe4",
+   "rule_id": "R-MODEL",
+   "category": "model_clue",
+   "dimension": "equity",
+   "origin": "model",
+   "title": "需核验：股权转让需经其他股东过半数同意并赋予优先购买权",
+   "description": "模型从原文摘出的线索：股权转让需经其他股东过半数同意并赋予优先购买权",
+   "basis": "R-MODEL：模型从原文摘出的风险线索，摘录已由程序在原文中核对；线索本身是模型的判断，只作低优先级提示（演示规则，非法律标准）",
+   "basis_type": "model_inference",
+   "severity": "low",
+   "sources": [
+    {
+     "doc_id": "D003",
+     "doc_name": "公司章程_恒远科技.docx",
+     "block_id": "b0006",
+     "page": null,
+     "paragraph_index": 6,
+     "table_pos": null,
+     "location_label": "第 6 段",
+     "quote": "股东向股东以外的人转让股权，应当经其他股东过半数同意；其他股东在同等条件下享有优先购买权。",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0006"
+    }
+   ],
+   "recommended_action": "需要核实该条款在实际执行中是否被遵守，是否存在限制性转让障碍。",
+   "fingerprint": "364b51866470",
+   "review": {
+    "status": "pending",
+    "reviewer": "",
+    "at": "",
+    "note": "",
+    "reviewed_fingerprint": ""
+   },
+   "translations": {
+    "ko": {
+     "title": "주식 전환은 다른 주주들의 과반수 동의를 받아야 하며, 우선 구매권을 부여해야 합니다.",
+     "description": "모델이 원문에서 추출한 단서: 주식 전환은 다른 주주들의 과반수 동의를 받아야 하며, 우선 구매권을 부여해야 합니다."
+    }
+   }
+  },
+  {
+   "risk_id": "R-MODEL-1a649e3d",
+   "rule_id": "R-MODEL",
+   "category": "model_clue",
+   "dimension": "compliance",
+   "origin": "model",
+   "title": "需核验：要求核查行政处分记录及许可证书有效期",
+   "description": "模型从原文摘出的线索：要求核查行政处分记录及许可证书有效期",
+   "basis": "R-MODEL：模型从原文摘出的风险线索，摘录已由程序在原文中核对；线索本身是模型的判断，只作低优先级提示（演示规则，非法律标准）",
+   "basis_type": "model_inference",
+   "severity": "low",
+   "sources": [
+    {
+     "doc_id": "D012",
+     "doc_name": "조사요청서_한빛인베스트먼트.docx",
+     "block_id": "b0012",
+     "page": null,
+     "paragraph_index": 12,
+     "table_pos": null,
+     "location_label": "第 12 段",
+     "quote": "행정처분 내역과 인허가 및 인증서의 유효기간을 확인해 주십시오.",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0012"
+    }
+   ],
+   "recommended_action": "需要核实行政处分记录及所有许可证书的有效期。",
+   "fingerprint": "b3a6b7f77a5a",
+   "review": {
+    "status": "pending",
+    "reviewer": "",
+    "at": "",
+    "note": "",
+    "reviewed_fingerprint": ""
+   },
+   "translations": {
+    "ko": {
+     "title": "행정처분 기록 및 허가증 유효기간을 확인해야 합니다.",
+     "description": "모델이 원문에서 추출한 단서: 행정처분 기록 및 허가증 유효기간을 확인해야 합니다."
+    }
+   }
+  },
+  {
+   "risk_id": "R-MODEL-23a6db36",
+   "rule_id": "R-MODEL",
+   "category": "model_clue",
+   "dimension": "finance",
+   "origin": "model",
+   "title": "需核验：2024年度审计报告存在保留意见",
+   "description": "模型从原文摘出的线索：2024年度审计报告存在保留意见",
+   "basis": "R-MODEL：模型从原文摘出的风险线索，摘录已由程序在原文中核对；线索本身是模型的判断，只作低优先级提示（演示规则，非法律标准）",
+   "basis_type": "model_inference",
+   "severity": "low",
+   "sources": [
+    {
+     "doc_id": "D006",
+     "doc_name": "管理层情况说明_2025.docx",
+     "block_id": "b0006",
+     "page": null,
+     "paragraph_index": 6,
+     "table_pos": null,
+     "location_label": "第 6 段",
+     "quote": "公司认为2024年度审计报告中关于应收账款的保留意见，主要涉及客户付款进度，不影响公司持续经营。",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0006"
+    }
+   ],
+   "recommended_action": "需要核实该保留意见的具体内容及对财务报表的影响程度。",
+   "fingerprint": "1e43a852a31e",
+   "review": {
+    "status": "pending",
+    "reviewer": "",
+    "at": "",
+    "note": "",
+    "reviewed_fingerprint": ""
+   },
+   "translations": {
+    "ko": {
+     "title": "2024년도 감사보고서에 한정의견이 존재하는지 확인해야 합니다.",
+     "description": "모델이 원문에서 추출한 단서: 2024년도 감사보고서에 한정의견이 존재하는지 확인해야 합니다."
+    }
+   }
+  },
+  {
+   "risk_id": "R-MODEL-2669f140",
+   "rule_id": "R-MODEL",
+   "category": "model_clue",
+   "dimension": "finance",
+   "origin": "model",
+   "title": "需核验：目标公司为关联方提供3000万元连带责任担保",
+   "description": "模型从原文摘出的线索：目标公司为关联方提供3000万元连带责任担保",
+   "basis": "R-MODEL：模型从原文摘出的风险线索，摘录已由程序在原文中核对；线索本身是模型的判断，只作低优先级提示（演示规则，非法律标准）",
+   "basis_type": "model_inference",
+   "severity": "low",
+   "sources": [
+    {
+     "doc_id": "D015",
+     "doc_name": "对外担保及股权质押说明.docx",
+     "block_id": "b0007",
+     "page": null,
+     "paragraph_index": 7,
+     "table_pos": null,
+     "location_label": "第 7 段",
+     "quote": "目标公司为关联方宁波恒信企业管理有限公司的银行借款提供连带责任保证，担保金额为人民币3,000万元，担保期限至2027年6月30日。",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0007"
+    }
+   ],
+   "recommended_action": "需要核实该担保是否已履行内部决策程序，以及关联方的偿债能力。",
+   "fingerprint": "90e7fcdc88be",
+   "review": {
+    "status": "pending",
+    "reviewer": "",
+    "at": "",
+    "note": "",
+    "reviewed_fingerprint": ""
+   },
+   "translations": {
+    "ko": {
+     "title": "검증 필요: 목표회사가 특수관계자에게 3,000만 위안의 보증 책임을 부담합니다.",
+     "description": "모델이 원문에서 추출한 단서: 목표회사가 특수관계자에게 3,000만 위안의 보증 책임을 부담합니다."
+    }
+   }
+  },
+  {
+   "risk_id": "R-MODEL-2b47e52f",
+   "rule_id": "R-MODEL",
+   "category": "model_clue",
+   "dimension": "operation",
+   "origin": "model",
+   "title": "需核验：要求核查关键供应合同及控制权变更条款",
+   "description": "模型从原文摘出的线索：要求核查关键供应合同及控制权变更条款",
+   "basis": "R-MODEL：模型从原文摘出的风险线索，摘录已由程序在原文中核对；线索本身是模型的判断，只作低优先级提示（演示规则，非法律标准）",
+   "basis_type": "model_inference",
+   "severity": "low",
+   "sources": [
+    {
+     "doc_id": "D012",
+     "doc_name": "조사요청서_한빛인베스트먼트.docx",
+     "block_id": "b0010",
+     "page": null,
+     "paragraph_index": 10,
+     "table_pos": null,
+     "location_label": "第 10 段",
+     "quote": "주요 공급계약과 경영권 변경 관련 조항을 확인해 주십시오.",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0010"
+    }
+   ],
+   "recommended_action": "需要核实关键供应合同及控制权变更条款的具体内容。",
+   "fingerprint": "20153882d1cb",
+   "review": {
+    "status": "pending",
+    "reviewer": "",
+    "at": "",
+    "note": "",
+    "reviewed_fingerprint": ""
+   },
+   "translations": {
+    "ko": {
+     "title": "핵심 공급 계약 및 경영권 변경 조항을 확인해야 합니다.",
+     "description": "모델이 원문에서 추출한 단서: 핵심 공급 계약 및 경영권 변경 조항을 확인해야 합니다."
+    }
+   }
+  },
+  {
+   "risk_id": "R-MODEL-31cc8ba6",
+   "rule_id": "R-MODEL",
+   "category": "model_clue",
+   "dimension": "finance",
+   "origin": "model",
+   "title": "需核验：关联交易定价未经过独立第三方评估",
+   "description": "模型从原文摘出的线索：关联交易定价未经过独立第三方评估",
+   "basis": "R-MODEL：模型从原文摘出的风险线索，摘录已由程序在原文中核对；线索本身是模型的判断，只作低优先级提示（演示规则，非法律标准）",
+   "basis_type": "model_inference",
+   "severity": "low",
+   "sources": [
+    {
+     "doc_id": "D013",
+     "doc_name": "关联交易说明.docx",
+     "block_id": "b0005",
+     "page": null,
+     "paragraph_index": 5,
+     "table_pos": null,
+     "location_label": "第 5 段",
+     "quote": "关联交易定价参照同类非关联供应商报价确定，未经独立第三方评估",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0005"
+    }
+   ],
+   "recommended_action": "需要核实同类非关联供应商报价的获取方式及评估依据",
+   "fingerprint": "7089b8d0ccf6",
+   "review": {
+    "status": "pending",
+    "reviewer": "",
+    "at": "",
+    "note": "",
+    "reviewed_fingerprint": ""
+   },
+   "translations": {
+    "ko": {
+     "title": "검증 필요: 특수관계자 거래의 가격은 독립 제3자 평가를 받지 않았습니다.",
+     "description": "모델이 원문에서 추출한 단서: 특수관계자 거래의 가격은 독립 제3자 평가를 받지 않았습니다."
+    }
+   }
+  },
+  {
+   "risk_id": "R-MODEL-32b1fd3f",
+   "rule_id": "R-MODEL",
+   "category": "model_clue",
+   "dimension": "equity",
+   "origin": "model",
+   "title": "需核验：关联方控制企业采购占采购总额35%",
+   "description": "模型从原文摘出的线索：关联方控制企业采购占采购总额35%",
+   "basis": "R-MODEL：模型从原文摘出的风险线索，摘录已由程序在原文中核对；线索本身是模型的判断，只作低优先级提示（演示规则，非法律标准）",
+   "basis_type": "model_inference",
+   "severity": "low",
+   "sources": [
+    {
+     "doc_id": "D013",
+     "doc_name": "关联交易说明.docx",
+     "block_id": "b0004",
+     "page": null,
+     "paragraph_index": 4,
+     "table_pos": null,
+     "location_label": "第 4 段",
+     "quote": "关联采购金额为人民币5,600万元，占当年采购总额的35%",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0004"
+    }
+   ],
+   "recommended_action": "需要核实关联方是否在目标公司董事会或关键岗位有席位",
+   "fingerprint": "d81608c6a16e",
+   "review": {
+    "status": "pending",
+    "reviewer": "",
+    "at": "",
+    "note": "",
+    "reviewed_fingerprint": ""
+   },
+   "translations": {
+    "ko": {
+     "title": "검증 필요: 특수관계자 관리 기업의 구매 비중은 총 구매액의 35%입니다.",
+     "description": "모델이 원문에서 추출한 단서: 특수관계자 관리 기업의 구매 비중은 총 구매액의 35%입니다."
+    }
+   }
+  },
+  {
+   "risk_id": "R-MODEL-3b982300",
+   "rule_id": "R-MODEL",
+   "category": "model_clue",
+   "dimension": "equity",
+   "origin": "model",
+   "title": "需核验：供应商若发生控制权变更，买方有权终止协议",
+   "description": "模型从原文摘出的线索：供应商若发生控制权变更，买方有权终止协议",
+   "basis": "R-MODEL：模型从原文摘出的风险线索，摘录已由程序在原文中核对；线索本身是模型的判断，只作低优先级提示（演示规则，非法律标准）",
+   "basis_type": "model_inference",
+   "severity": "low",
+   "sources": [
+    {
+     "doc_id": "D001",
+     "doc_name": "Supply_Agreement_Hengyuan_Nordic.pdf",
+     "block_id": "b0008",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页",
+     "quote": "If the Supplier undergoes a Change of Control, the Buyer may terminate this Agreement by giving 30 days written notice to the Supplier.",
+     "parse_method": "pdf_text_layer",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0008"
+    }
+   ],
+   "recommended_action": "需要核实：供应商当前股权结构及是否存在潜在控制权变更风险。",
+   "fingerprint": "eadeee2be9c0",
+   "review": {
+    "status": "pending",
+    "reviewer": "",
+    "at": "",
+    "note": "",
+    "reviewed_fingerprint": ""
+   },
+   "translations": {
+    "ko": {
+     "title": "공급업체가 경영권 변경을 겪는 경우, 구매자가 계약을 해지할 권한이 있습니다.",
+     "description": "모델이 원문에서 추출한 단서: 공급업체가 경영권 변경을 겪는 경우, 구매자가 계약을 해지할 권한이 있습니다."
+    }
+   }
+  },
+  {
+   "risk_id": "R-MODEL-9078c0b7",
+   "rule_id": "R-MODEL",
+   "category": "model_clue",
+   "dimension": "finance",
+   "origin": "model",
+   "title": "需核验：应收账款未计提坏账准备且存在三年以上账龄款项",
+   "description": "模型从原文摘出的线索：应收账款未计提坏账准备且存在三年以上账龄款项",
+   "basis": "R-MODEL：模型从原文摘出的风险线索，摘录已由程序在原文中核对；线索本身是模型的判断，只作低优先级提示（演示规则，非法律标准）",
+   "basis_type": "model_inference",
+   "severity": "low",
+   "sources": [
+    {
+     "doc_id": "D004",
+     "doc_name": "审计报告_FY2024_恒远科技.pdf",
+     "block_id": "b0008",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页",
+     "quote": "截至2024年12月31日，公司应收账款余额为人民币8,600万元，其中账龄超过三年的款项为人民币1,900万元，公司未计提坏账准备。",
+     "parse_method": "pdf_text_layer",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0008"
+    }
+   ],
+   "recommended_action": "需要核实该部分应收账款的可收回性及管理层未计提坏账准备的合理性。",
+   "fingerprint": "b249e854d058",
+   "review": {
+    "status": "pending",
+    "reviewer": "",
+    "at": "",
+    "note": "",
+    "reviewed_fingerprint": ""
+   },
+   "translations": {
+    "ko": {
+     "title": "매출채권에 대해 부채상각 준비금을计提하지 않았으며, 3년 이상의 채권이 존재하는지 확인해야 합니다.",
+     "description": "모델이 원문에서 추출한 단서: 매출채권에 대해 부채상각 준비금을计提하지 않았으며, 3년 이상의 채권이 존재하는지 확인해야 합니다."
+    }
+   }
+  },
+  {
+   "risk_id": "R-MODEL-93495efd",
+   "rule_id": "R-MODEL",
+   "category": "model_clue",
+   "dimension": "finance",
+   "origin": "model",
+   "title": "需核验：2025年度审计报告尚未完成",
+   "description": "模型从原文摘出的线索：2025年度审计报告尚未完成",
+   "basis": "R-MODEL：模型从原文摘出的风险线索，摘录已由程序在原文中核对；线索本身是模型的判断，只作低优先级提示（演示规则，非法律标准）",
+   "basis_type": "model_inference",
+   "severity": "low",
+   "sources": [
+    {
+     "doc_id": "D006",
+     "doc_name": "管理层情况说明_2025.docx",
+     "block_id": "b0005",
+     "page": null,
+     "paragraph_index": 5,
+     "table_pos": null,
+     "location_label": "第 5 段",
+     "quote": "公司目前正在编制2025年度审计报告，预计在2026年12月底前完成。",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0005"
+    }
+   ],
+   "recommended_action": "需要核实2025年度审计报告的编制进度及预计完成日期的合理性。",
+   "fingerprint": "0eb95a963adc",
+   "review": {
+    "status": "pending",
+    "reviewer": "",
+    "at": "",
+    "note": "",
+    "reviewed_fingerprint": ""
+   },
+   "translations": {
+    "ko": {
+     "title": "2025년도 감사보고서가 아직 완료되지 않았습니다.",
+     "description": "모델이 원문에서 추출한 단서: 2025년도 감사보고서가 아직 완료되지 않았습니다."
+    }
+   }
+  },
+  {
+   "risk_id": "R-MODEL-98aa1438",
+   "rule_id": "R-MODEL",
+   "category": "model_clue",
+   "dimension": "equity",
+   "origin": "model",
+   "title": "需核验：股东结构显示存在多个有限合伙股东",
+   "description": "模型从原文摘出的线索：股东结构显示存在多个有限合伙股东",
+   "basis": "R-MODEL：模型从原文摘出的风险线索，摘录已由程序在原文中核对；线索本身是模型的判断，只作低优先级提示（演示规则，非法律标准）",
+   "basis_type": "model_inference",
+   "severity": "low",
+   "sources": [
+    {
+     "doc_id": "D003",
+     "doc_name": "公司章程_恒远科技.docx",
+     "block_id": "b0004",
+     "page": null,
+     "paragraph_index": 4,
+     "table_pos": null,
+     "location_label": "第 4 段",
+     "quote": "杭州远桥投资合伙企业（有限合伙）认缴出资人民币3,600万元，持股60%；宁波恒信企业管理有限公司认缴出资人民币1,500万元，持股25%；上海恒远同心企业管理合伙企业（有限合伙）认缴出资人民币900万元，持股15%。",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0004"
+    }
+   ],
+   "recommended_action": "需要核实各有限合伙股东的实际控制人及资金来源。",
+   "fingerprint": "edea2a2cfa69",
+   "review": {
+    "status": "pending",
+    "reviewer": "",
+    "at": "",
+    "note": "",
+    "reviewed_fingerprint": ""
+   },
+   "translations": {
+    "ko": {
+     "title": "주주 구조에 여러 제한적 파트너 주주가 존재하는지 확인해야 합니다.",
+     "description": "모델이 원문에서 추출한 단서: 주주 구조에 여러 제한적 파트너 주주가 존재하는지 확인해야 합니다."
+    }
+   }
+  },
+  {
+   "risk_id": "R-MODEL-ba59dd1c",
+   "rule_id": "R-MODEL",
+   "category": "model_clue",
+   "dimension": "equity",
+   "origin": "model",
+   "title": "需核验：股东名册显示公司注册资本为6000万元，但标注为虚构演示资料",
+   "description": "模型从原文摘出的线索：股东名册显示公司注册资本为6000万元，但标注为虚构演示资料",
+   "basis": "R-MODEL：模型从原文摘出的风险线索，摘录已由程序在原文中核对；线索本身是模型的判断，只作低优先级提示（演示规则，非法律标准）",
+   "basis_type": "model_inference",
+   "severity": "low",
+   "sources": [
+    {
+     "doc_id": "D007",
+     "doc_name": "股东名册_恒远科技.png",
+     "block_id": "b0008",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页（OCR 文本块 b0008）",
+     "quote": "虚构演示资料仅用于课程作业",
+     "parse_method": "ocr_tesseract",
+     "from_ocr": true,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0008"
+    }
+   ],
+   "recommended_action": "需要核实该文件是否为真实公司文件，或是否为教学用例",
+   "fingerprint": "d680c51dac9c",
+   "review": {
+    "status": "pending",
+    "reviewer": "",
+    "at": "",
+    "note": "",
+    "reviewed_fingerprint": ""
+   },
+   "translations": {
+    "ko": {
+     "title": "주주명부에 기재된 등록자본은 6,000만 위안이며, 이는 가상 시연 자료임을 표시하고 있습니다.",
+     "description": "모델이 원문에서 추출한 단서: 주주명부에 기재된 등록자본은 6,000만 위안이며, 이는 가상 시연 자료임을 표시하고 있습니다."
+    }
+   }
+  },
+  {
+   "risk_id": "R-MODEL-bff2d70a",
+   "rule_id": "R-MODEL",
+   "category": "model_clue",
+   "dimension": "compliance",
+   "origin": "model",
+   "title": "需核验：公司因废气处理设施未正常运行被环保部门处罚",
+   "description": "模型从原文摘出的线索：公司因废气处理设施未正常运行被环保部门处罚",
+   "basis": "R-MODEL：模型从原文摘出的风险线索，摘录已由程序在原文中核对；线索本身是模型的判断，只作低优先级提示（演示规则，非法律标准）",
+   "basis_type": "model_inference",
+   "severity": "low",
+   "sources": [
+    {
+     "doc_id": "D010",
+     "doc_name": "行政处罚决定书_恒环罚〔2025〕88号.pdf",
+     "block_id": "b0006",
+     "page": 1,
+     "paragraph_index": null,
+     "table_pos": null,
+     "location_label": "第 1 页",
+     "quote": "废气处理设施在2025年8月检查期间未正常运行，废气排放监测数据超过许可限值。",
+     "parse_method": "pdf_text_layer",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0006"
+    }
+   ],
+   "recommended_action": "需要核实该处罚是否影响公司当前运营资质或未来环保合规成本。",
+   "fingerprint": "42eebdfb853f",
+   "review": {
+    "status": "pending",
+    "reviewer": "",
+    "at": "",
+    "note": "",
+    "reviewed_fingerprint": ""
+   },
+   "translations": {
+    "ko": {
+     "title": "회사는 폐기물 처리 시설이 정상적으로 작동하지 않아 환경부로부터 처벌을 받았습니다.",
+     "description": "모델이 원문에서 추출한 단서: 회사는 폐기물 처리 시설이 정상적으로 작동하지 않아 환경부로부터 처벌을 받았습니다."
+    }
+   }
+  },
+  {
+   "risk_id": "R-MODEL-c9fd747f",
+   "rule_id": "R-MODEL",
+   "category": "model_clue",
+   "dimension": "finance",
+   "origin": "model",
+   "title": "需核验：要求核对财务数据与管理层说明的一致性",
+   "description": "模型从原文摘出的线索：要求核对财务数据与管理层说明的一致性",
+   "basis": "R-MODEL：模型从原文摘出的风险线索，摘录已由程序在原文中核对；线索本身是模型的判断，只作低优先级提示（演示规则，非法律标准）",
+   "basis_type": "model_inference",
+   "severity": "low",
+   "sources": [
+    {
+     "doc_id": "D012",
+     "doc_name": "조사요청서_한빛인베스트먼트.docx",
+     "block_id": "b0009",
+     "page": null,
+     "paragraph_index": 9,
+     "table_pos": null,
+     "location_label": "第 9 段",
+     "quote": "최근 2개 사업연도 감사보고서와 경영진 설명 자료의 매출액이 일치하는지 확인해 주십시오.",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0009"
+    }
+   ],
+   "recommended_action": "需要核实最近两个财年审计报告与管理层说明中的收入数据是否一致。",
+   "fingerprint": "c95ccbea5840",
+   "review": {
+    "status": "pending",
+    "reviewer": "",
+    "at": "",
+    "note": "",
+    "reviewed_fingerprint": ""
+   },
+   "translations": {
+    "ko": {
+     "title": "재무 데이터와 관리진의 설명이 일치하는지 확인해야 합니다.",
+     "description": "모델이 원문에서 추출한 단서: 재무 데이터와 관리진의 설명이 일치하는지 확인해야 합니다."
+    }
+   }
+  },
+  {
+   "risk_id": "R-MODEL-e9530397",
+   "rule_id": "R-MODEL",
+   "category": "model_clue",
+   "dimension": "equity",
+   "origin": "model",
+   "title": "需核验：要求核查目标公司股东结构及股权质押情况",
+   "description": "模型从原文摘出的线索：要求核查目标公司股东结构及股权质押情况",
+   "basis": "R-MODEL：模型从原文摘出的风险线索，摘录已由程序在原文中核对；线索本身是模型的判断，只作低优先级提示（演示规则，非法律标准）",
+   "basis_type": "model_inference",
+   "severity": "low",
+   "sources": [
+    {
+     "doc_id": "D012",
+     "doc_name": "조사요청서_한빛인베스트먼트.docx",
+     "block_id": "b0008",
+     "page": null,
+     "paragraph_index": 8,
+     "table_pos": null,
+     "location_label": "第 8 段",
+     "quote": "주주 구성, 지분율 및 지분 담보 설정 여부를 확인해 주십시오.",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0008"
+    }
+   ],
+   "recommended_action": "需要核实目标公司股东名册及股权质押登记文件。",
+   "fingerprint": "7bfa188d059a",
+   "review": {
+    "status": "pending",
+    "reviewer": "",
+    "at": "",
+    "note": "",
+    "reviewed_fingerprint": ""
+   },
+   "translations": {
+    "ko": {
+     "title": "목표회사의 주주 구조 및 지분 질권 상황을 확인해야 합니다.",
+     "description": "모델이 원문에서 추출한 단서: 목표회사의 주주 구조 및 지분 질권 상황을 확인해야 합니다."
+    }
+   }
+  },
+  {
+   "risk_id": "R-MODEL-f4c85263",
+   "rule_id": "R-MODEL",
+   "category": "model_clue",
+   "dimension": "litigation",
+   "origin": "model",
+   "title": "需核验：要求核查正在进行或已决的民事诉讼及判决金额",
+   "description": "模型从原文摘出的线索：要求核查正在进行或已决的民事诉讼及判决金额",
+   "basis": "R-MODEL：模型从原文摘出的风险线索，摘录已由程序在原文中核对；线索本身是模型的判断，只作低优先级提示（演示规则，非法律标准）",
+   "basis_type": "model_inference",
+   "severity": "low",
+   "sources": [
+    {
+     "doc_id": "D012",
+     "doc_name": "조사요청서_한빛인베스트먼트.docx",
+     "block_id": "b0011",
+     "page": null,
+     "paragraph_index": 11,
+     "table_pos": null,
+     "location_label": "第 11 段",
+     "quote": "진행 중이거나 확정된 민사 소송과 판결 금액을 확인해 주십시오.",
+     "parse_method": "docx",
+     "from_ocr": false,
+     "status": "verified",
+     "verify_note": "摘录与原文一致",
+     "claimed_location": "块 b0011"
+    }
+   ],
+   "recommended_action": "需要核实所有正在进行或已决的民事诉讼及判决金额记录。",
+   "fingerprint": "d11fb225dec7",
+   "review": {
+    "status": "pending",
+    "reviewer": "",
+    "at": "",
+    "note": "",
+    "reviewed_fingerprint": ""
+   },
+   "translations": {
+    "ko": {
+     "title": "진행 중인 또는 판결된 민사소송 및 판결 금액을 확인해야 합니다.",
+     "description": "모델이 원문에서 추출한 단서: 진행 중인 또는 판결된 민사소송 및 판결 금액을 확인해야 합니다."
+    }
+   }
+  }
+ ],
+ "checklist": [
+  {
+   "item_id": "K01",
+   "name": "目标公司营业执照",
+   "description": "主体资格与注册资本",
+   "name_ko": "대상회사 영업집조(营业执照)",
+   "description_ko": "주체 자격 및 등록자본",
+   "required": true,
+   "applicability": "applicable",
+   "accepted_categories": [
+    "entity_cert"
+   ],
+   "keywords": [
+    "营业执照",
+    "Business License"
+   ],
+   "keywords_all": [],
+   "status": "provided",
+   "matched_docs": [
+    "D008"
+   ],
+   "note": "",
+   "human_status": null,
+   "human_note": ""
+  },
+  {
+   "item_id": "K02",
+   "name": "公司章程",
+   "description": "现行有效的公司章程",
+   "name_ko": "회사 정관(公司章程)",
+   "description_ko": "현행 유효한 회사 정관",
+   "required": true,
+   "applicability": "applicable",
+   "accepted_categories": [
+    "entity_cert",
+    "other",
+    "pending_manual"
+   ],
+   "keywords": [
+    "章程",
+    "Articles of Association"
+   ],
+   "keywords_all": [],
+   "status": "provided",
+   "matched_docs": [
+    "D003"
+   ],
+   "note": "",
+   "human_status": null,
+   "human_note": ""
+  },
+  {
+   "item_id": "K03",
+   "name": "股东名册",
+   "description": "用于核对持股比例",
+   "name_ko": "주주명부(股东名册)",
+   "description_ko": "지분율 대조용",
+   "required": true,
+   "applicability": "applicable",
+   "accepted_categories": [
+    "entity_cert",
+    "other",
+    "pending_manual"
+   ],
+   "keywords": [
+    "股东名册",
+    "Register of Members"
+   ],
+   "keywords_all": [],
+   "status": "provided",
+   "matched_docs": [
+    "D007"
+   ],
+   "note": "",
+   "human_status": null,
+   "human_note": ""
+  },
+  {
+   "item_id": "K04",
+   "name": "FY2024 审计报告",
+   "description": "最近第二个会计年度",
+   "name_ko": "FY2024 감사보고서",
+   "description_ko": "직전전기 회계연도",
+   "required": true,
+   "applicability": "applicable",
+   "accepted_categories": [
+    "financial"
+   ],
+   "keywords": [
+    "审计报告"
+   ],
+   "keywords_all": [
+    "2024"
+   ],
+   "status": "provided",
+   "matched_docs": [
+    "D004"
+   ],
+   "note": "",
+   "human_status": null,
+   "human_note": ""
+  },
+  {
+   "item_id": "K05",
+   "name": "FY2025 审计报告",
+   "description": "最近一个会计年度",
+   "name_ko": "FY2025 감사보고서",
+   "description_ko": "직전 회계연도",
+   "required": true,
+   "applicability": "applicable",
+   "accepted_categories": [
+    "financial"
+   ],
+   "keywords": [
+    "审计报告"
+   ],
+   "keywords_all": [
+    "2025"
+   ],
+   "status": "provided",
+   "matched_docs": [
+    "D014"
+   ],
+   "note": "",
+   "human_status": null,
+   "human_note": ""
+  },
+  {
+   "item_id": "K06",
+   "name": "重大合同",
+   "description": "对收入或经营有重大影响的合同",
+   "name_ko": "주요 계약서",
+   "description_ko": "매출 또는 영업에 중대한 영향을 미치는 계약",
+   "required": true,
+   "applicability": "applicable",
+   "accepted_categories": [
+    "contract"
+   ],
+   "keywords": [],
+   "keywords_all": [],
+   "status": "provided",
+   "matched_docs": [
+    "D001"
+   ],
+   "note": "",
+   "human_status": null,
+   "human_note": ""
+  },
+  {
+   "item_id": "K07",
+   "name": "诉讼情况",
+   "description": "判决书、裁定书或仲裁文书",
+   "name_ko": "소송 관련 자료",
+   "description_ko": "판결문, 결정문 또는 중재 서류",
+   "required": true,
+   "applicability": "applicable",
+   "accepted_categories": [
+    "litigation"
+   ],
+   "keywords": [],
+   "keywords_all": [],
+   "status": "provided",
+   "matched_docs": [
+    "D005"
+   ],
+   "note": "",
+   "human_status": null,
+   "human_note": ""
+  },
+  {
+   "item_id": "K08",
+   "name": "行政处罚/合规文件",
+   "description": "行政处罚决定书、许可和证书",
+   "name_ko": "행정처분·컴플라이언스 문서",
+   "description_ko": "행정처분 결정서, 인허가 및 증서",
+   "required": true,
+   "applicability": "applicable",
+   "accepted_categories": [
+    "compliance"
+   ],
+   "keywords": [],
+   "keywords_all": [],
+   "status": "provided",
+   "matched_docs": [
+    "D010"
+   ],
+   "note": "",
+   "human_status": null,
+   "human_note": ""
+  },
+  {
+   "item_id": "K09",
+   "name": "对外担保与股权质押说明",
+   "description": "股权是否已质押、是否存在对外担保",
+   "name_ko": "대외 보증 및 지분 질권 설정 설명서",
+   "description_ko": "지분 질권 설정 여부와 대외 보증 존재 여부",
+   "required": true,
+   "applicability": "applicable",
+   "accepted_categories": [
+    "correspondence",
+    "contract",
+    "other",
+    "pending_manual"
+   ],
+   "keywords": [
+    "担保",
+    "质押"
+   ],
+   "keywords_all": [],
+   "status": "provided",
+   "matched_docs": [
+    "D015"
+   ],
+   "note": "",
+   "human_status": null,
+   "human_note": ""
+  },
+  {
+   "item_id": "K10",
+   "name": "关联交易说明",
+   "description": "关联方交易的金额与定价",
+   "name_ko": "특수관계자 거래 설명서",
+   "description_ko": "특수관계자 거래의 금액과 가격 산정 방식",
+   "required": true,
+   "applicability": "applicable",
+   "accepted_categories": [
+    "correspondence",
+    "contract",
+    "other",
+    "pending_manual"
+   ],
+   "keywords": [
+    "关联交易"
+   ],
+   "keywords_all": [],
+   "status": "missing",
+   "matched_docs": [],
+   "note": "",
+   "human_status": null,
+   "human_note": ""
+  },
+  {
+   "item_id": "K11",
+   "name": "客户调查需求书",
+   "description": "客户的调查范围与回复期限",
+   "name_ko": "고객 실사 요청서",
+   "description_ko": "고객의 조사 범위와 회신 기한",
+   "required": true,
+   "applicability": "applicable",
+   "accepted_categories": [
+    "client_request"
+   ],
+   "keywords": [],
+   "keywords_all": [],
+   "status": "provided",
+   "matched_docs": [
+    "D012",
+    "D013"
+   ],
+   "note": "",
+   "human_status": null,
+   "human_note": ""
+  }
+ ],
+ "reviews": [
+  {
+   "record_id": "RV-0001",
+   "at": "2026-12-02T17:42:22",
+   "actor": "项目负责人（演示预填）",
+   "target_type": "approval",
+   "target_id": "lead",
+   "action": "项目负责人审批",
+   "before": "",
+   "after": "可行",
+   "note": "演示预填：请现场复核"
+  },
+  {
+   "record_id": "RV-0002",
+   "at": "2026-12-02T17:42:22",
+   "actor": "合伙人（演示预填）",
+   "target_type": "approval",
+   "target_id": "partner",
+   "action": "合伙人审批",
+   "before": "",
+   "after": "接案",
+   "note": "演示预填：请现场复核"
+  },
+  {
+   "record_id": "RV-0003",
+   "at": "2026-12-02T17:42:22",
+   "actor": "项目负责人（演示预填）",
+   "target_type": "project",
+   "target_id": "DD-2026-MO01",
+   "action": "立项",
+   "before": "",
+   "after": "团队 3 人，报价合计 102,000,000 KRW（仅为示意的虚构费率）",
+   "note": ""
+  }
+ ],
+ "fact_reviews": {},
+ "summary_reviews": {},
+ "reports": {
+  "internal": {
+   "status": "draft",
+   "approved_by": "",
+   "approved_at": "",
+   "approved_fingerprint": ""
+  },
+  "client": {
+   "status": "draft",
+   "approved_by": "",
+   "approved_at": "",
+   "approved_fingerprint": ""
+  }
+ },
+ "run_ids": [
+  "R3CD53930",
+  "R61F414F9"
+ ],
+ "rounds": [
+  {
+   "run_id": "R3CD53930",
+   "batch": "initial",
+   "at": "2026-12-02T17:34:32",
+   "mode": "ollama",
+   "docs_added": [
+    "Supply_Agreement_Hengyuan_Nordic.pdf",
+    "公司章程_恒远科技(副本).docx",
+    "公司章程_恒远科技.docx",
+    "审计报告_FY2024_恒远科技.pdf",
+    "民事判决书_(2025)沪0199民初12345号.pdf",
+    "管理层情况说明_2025.docx",
+    "股东名册_恒远科技.png",
+    "营业执照_恒远科技_扫描件.pdf",
+    "董事会决议_扫描.pdf",
+    "行政处罚决定书_恒环罚〔2025〕88号.pdf",
+    "高新技术企业证书.pdf",
+    "조사요청서_한빛인베스트먼트.docx"
+   ],
+   "summary": {
+    "resolved_missing": [],
+    "new_missing": [
+     "FY2025 审计报告",
+     "对外担保与股权质押说明",
+     "关联交易说明"
+    ],
+    "new_risks": [
+     "需核验：审计意见为“保留意见”（审计报告_FY2024_恒远科技.pdf）",
+     "需核验：Supply_Agreement_Hengyuan_Nordic.pdf 含控制权变更条款",
+     "需核验：缺少 FY2025 审计报告",
+     "需核验：缺少 关联交易说明",
+     "需核验：缺少 对外担保与股权质押说明",
+     "需核验：股权转让需经其他股东过半数同意并赋予优先购买权",
+     "需核验：要求核查行政处分记录及许可证书有效期",
+     "需核验：2024年度审计报告存在保留意见",
+     "需核验：要求核查关键供应合同及控制权变更条款",
+     "需核验：供应商若发生控制权变更，买方有权终止协议",
+     "需核验：应收账款未计提坏账准备且存在三年以上账龄款项",
+     "需核验：2025年度审计报告尚未完成",
+     "需核验：股东结构显示存在多个有限合伙股东",
+     "需核验：股东名册显示公司注册资本为6000万元，但标注为虚构演示资料",
+     "需核验：公司因废气处理设施未正常运行被环保部门处罚",
+     "需核验：要求核对财务数据与管理层说明的一致性",
+     "需核验：要求核查目标公司股东结构及股权质押情况",
+     "需核验：要求核查正在进行或已决的民事诉讼及判决金额"
+    ],
+    "resolved_risks": [],
+    "facts_added": 76,
+    "docs_added": [
+     "Supply_Agreement_Hengyuan_Nordic.pdf",
+     "公司章程_恒远科技(副本).docx",
+     "公司章程_恒远科技.docx",
+     "审计报告_FY2024_恒远科技.pdf",
+     "民事判决书_(2025)沪0199民初12345号.pdf",
+     "管理层情况说明_2025.docx",
+     "股东名册_恒远科技.png",
+     "营业执照_恒远科技_扫描件.pdf",
+     "董事会决议_扫描.pdf",
+     "行政处罚决定书_恒环罚〔2025〕88号.pdf",
+     "高新技术企业证书.pdf",
+     "조사요청서_한빛인베스트먼트.docx"
+    ]
+   }
+  },
+  {
+   "run_id": "R61F414F9",
+   "batch": "supplement-1",
+   "at": "2026-12-02T17:41:38",
+   "mode": "ollama",
+   "docs_added": [
+    "关联交易说明.docx",
+    "审计报告_FY2025_恒远科技.pdf",
+    "对外担保及股权质押说明.docx"
+   ],
+   "summary": {
+    "resolved_missing": [
+     "FY2025 审计报告",
+     "对外担保与股权质押说明"
+    ],
+    "new_missing": [],
+    "new_risks": [
+     "需核验：目标公司60%股权质押给银行，担保本金9000万元",
+     "需核验：目标公司为关联方提供3000万元连带责任担保",
+     "需核验：关联交易定价未经过独立第三方评估",
+     "需核验：关联方控制企业采购占采购总额35%"
+    ],
+    "resolved_risks": [
+     "需核验：缺少 FY2025 审计报告",
+     "需核验：缺少 对外担保与股权质押说明"
+    ],
+    "facts_added": 23,
+    "docs_added": [
+     "关联交易说明.docx",
+     "审计报告_FY2025_恒远科技.pdf",
+     "对外担保及股权质押说明.docx"
+    ]
+   }
+  }
+ ],
+ "talent_match": {
+  "at": "2026-12-02T17:42:22",
+  "method": "qwen3-embedding:0.6b（Ollama 本地向量） 向量检索 + 规则重排",
+  "query": "韩国投资机构收购中国目标公司的尽职调查（中国并购尽调）；客户使用韩语，目标公司资料为中文；需要的专业方向：股权、财务、运营、诉讼、合规；风险线索类型：审计保留意见、控制权变更条款、资料缺失。团队需熟悉中国并购尽调，能用韩语和中文工作。",
+  "criteria": {
+   "weights": {
+    "similarity": 0.5,
+    "experience": 0.2,
+    "language": 0.2,
+    "load": 0.1
+   },
+   "require_languages": [
+    "ko",
+    "zh"
+   ],
+   "max_load": 90,
+   "top_k": 5
+  },
+  "recommendations": [
+   {
+    "employee_id": "E004",
+    "name": "金子墨",
+    "title": "Manager",
+    "score": 0.8979,
+    "rank": 1,
+    "score_parts": {
+     "similarity": 1.0,
+     "experience": 1.0,
+     "language": 0.667,
+     "load": 0.646
+    },
+    "reasons": [
+     {
+      "text": "金子墨曾主导韩国投资机构收购中国企业的中国并购尽调，涉及财务、运营、诉讼、合规维度，与本案需求高度匹配。",
+      "record_id": "LIB-013",
+      "origin": "model"
+     },
+     {
+      "text": "金子墨擅长股权结构与股权质押核查、诉讼与仲裁风险评估，符合本案对股权与诉讼风险的核查需求。",
+      "record_id": "LIB-013",
+      "origin": "model"
+     },
+     {
+      "text": "金子墨具备韩语、中文工作能力，且常驻首尔，可直接支持客户沟通与资料处理。",
+      "record_id": "P-E004",
+      "origin": "model"
+     }
+    ],
+    "recalled_evidence": [
+     {
+      "record_id": "LIB-013",
+      "kind": "case",
+      "similarity": 0.749,
+      "snippet": "跨境并购尽调，化工，中国，2024年"
+     },
+     {
+      "record_id": "LIB-005",
+      "kind": "case",
+      "similarity": 0.734,
+      "snippet": "跨境并购尽调，物流，中国，2021年"
+     },
+     {
+      "record_id": "P-E004",
+      "kind": "expert_profile",
+      "similarity": 0.703,
+      "snippet": "Manager，常驻首尔，工作语言：韩语、中文。8年跨境交易与尽职调查经验，多次主导韩国投资机构收购中国企业的中国并购尽调，擅长股权结构与股权质押核查、诉讼与仲裁风险评估；行业经验：智能制造、汽车零部件。"
+     }
+    ],
+    "conflict_status": "no_record_in_demo_db",
+    "conflict_note": "演示库中没有该专家与本案主体的利益冲突记录，不等于已通过利益冲突审查；需由合规部门在真实系统中确认。",
+    "load": 41,
+    "languages": [
+     "ko",
+     "zh"
+    ]
+   },
+   {
+    "employee_id": "E023",
+    "name": "赵海林",
+    "title": "Manager",
+    "score": 0.8233,
+    "rank": 2,
+    "score_parts": {
+     "similarity": 0.754,
+     "experience": 1.0,
+     "language": 1.0,
+     "load": 0.462
+    },
+    "reasons": [
+     {
+      "text": "赵海林参与过中国并购尽调项目，擅长财务尽调与收入真实性核查，符合本案财务尽调需求。",
+      "record_id": "P-E023",
+      "origin": "model"
+     },
+     {
+      "text": "赵海林在合规调查中发现关联交易并跟进，具备处理合规风险线索的能力。",
+      "record_id": "LIB-018",
+      "origin": "model"
+     },
+     {
+      "text": "赵海林具备韩语、中文、英语工作能力，可支持多语言沟通与资料处理。",
+      "record_id": "P-E023",
+      "origin": "model"
+     }
+    ],
+    "recalled_evidence": [
+     {
+      "record_id": "P-E023",
+      "kind": "expert_profile",
+      "similarity": 0.698,
+      "snippet": "Manager，常驻北京，工作语言：韩语、中文、英语。9年跨境交易与尽职调查经验，参与过中国并购尽调项目，擅长财务尽调与收入真实性核查、股权结构与股权质押核查、重大合同与控制权变更条款审阅；行业经验：新能源、生物医药。"
+     },
+     {
+      "record_id": "LIB-018",
+      "kind": "case",
+      "similarity": 0.673,
+      "snippet": "合规调查，生物医药，中国，2022年"
+     },
+     {
+      "record_id": "LIB-010",
+      "kind": "case",
+      "similarity": 0.621,
+      "snippet": "股权结构核查，汽车零部件，中国，2019年"
+     }
+    ],
+    "conflict_status": "no_record_in_demo_db",
+    "conflict_note": "演示库中没有该专家与本案主体的利益冲突记录，不等于已通过利益冲突审查；需由合规部门在真实系统中确认。",
+    "load": 53,
+    "languages": [
+     "ko",
+     "zh",
+     "en"
+    ]
+   },
+   {
+    "employee_id": "E012",
+    "name": "尹美琳",
+    "title": "Analyst",
+    "score": 0.7768,
+    "rank": 3,
+    "score_parts": {
+     "similarity": 0.618,
+     "experience": 1.0,
+     "language": 1.0,
+     "load": 0.677
+    },
+    "reasons": [
+     {
+      "text": "尹美琳擅长诉讼与仲裁风险评估，符合本案对诉讼风险的核查需求。",
+      "record_id": "P-E012",
+      "origin": "model"
+     },
+     {
+      "text": "尹美琳擅长重大合同与控制权变更条款审阅，符合本案对控制权变更条款的核查需求。",
+      "record_id": "P-E012",
+      "origin": "model"
+     },
+     {
+      "text": "尹美琳具备韩语、中文、英语工作能力，可支持多语言沟通与资料处理。",
+      "record_id": "P-E012",
+      "origin": "model"
+     }
+    ],
+    "recalled_evidence": [
+     {
+      "record_id": "LIB-013",
+      "kind": "case",
+      "similarity": 0.749,
+      "snippet": "跨境并购尽调，化工，中国，2024年"
+     },
+     {
+      "record_id": "LIB-006",
+      "kind": "case",
+      "similarity": 0.731,
+      "snippet": "跨境并购尽调，智能制造，中国，2021年"
+     },
+     {
+      "record_id": "P-E012",
+      "kind": "expert_profile",
+      "similarity": 0.617,
+      "snippet": "Analyst，常驻新加坡，工作语言：韩语、中文、英语。4年跨境交易与尽职调查经验，参与过中国并购尽调项目，擅长诉讼与仲裁风险评估、重大合同与控制权变更条款审阅、行政处罚与许可合规核查；行业经验：智能制造、半导体。"
+     }
+    ],
+    "conflict_status": "no_record_in_demo_db",
+    "conflict_note": "演示库中没有该专家与本案主体的利益冲突记录，不等于已通过利益冲突审查；需由合规部门在真实系统中确认。",
+    "load": 39,
+    "languages": [
+     "ko",
+     "zh",
+     "en"
+    ]
+   },
+   {
+    "employee_id": "E026",
+    "name": "尹炫宇",
+    "title": "Manager",
+    "score": 0.7748,
+    "rank": 4,
+    "score_parts": {
+     "similarity": 0.725,
+     "experience": 1.0,
+     "language": 1.0,
+     "load": 0.123
+    },
+    "reasons": [
+     {
+      "text": "尹炫宇擅长诉讼与仲裁风险评估，符合本案对诉讼风险的核查需求。",
+      "record_id": "P-E026",
+      "origin": "model"
+     },
+     {
+      "text": "尹炫宇在跨境并购尽调中发现合同含控制权变更条款并跟进，符合本案对控制权变更条款的核查需求。",
+      "record_id": "LIB-003",
+      "origin": "model"
+     },
+     {
+      "text": "尹炫宇具备韩语、中文、英语工作能力，可支持多语言沟通与资料处理。",
+      "record_id": "P-E026",
+      "origin": "model"
+     }
+    ],
+    "recalled_evidence": [
+     {
+      "record_id": "LIB-004",
+      "kind": "case",
+      "similarity": 0.756,
+      "snippet": "跨境并购尽调，化工，韩国，2025年"
+     },
+     {
+      "record_id": "LIB-003",
+      "kind": "case",
+      "similarity": 0.73,
+      "snippet": "跨境并购尽调，化工，中国，2019年"
+     },
+     {
+      "record_id": "P-E026",
+      "kind": "expert_profile",
+      "similarity": 0.636,
+      "snippet": "Manager，常驻北京，工作语言：韩语、中文、英语。9年跨境交易与尽职调查经验，参与过中国并购尽调项目，擅长诉讼与仲裁风险评估；行业经验：生物医药、软件。"
+     }
+    ],
+    "conflict_status": "no_record_in_demo_db",
+    "conflict_note": "演示库中没有该专家与本案主体的利益冲突记录，不等于已通过利益冲突审查；需由合规部门在真实系统中确认。",
+    "load": 75,
+    "languages": [
+     "ko",
+     "zh",
+     "en"
+    ]
+   },
+   {
+    "employee_id": "E010",
+    "name": "郑浩然",
+    "title": "Analyst",
+    "score": 0.7505,
+    "rank": 5,
+    "score_parts": {
+     "similarity": 0.603,
+     "experience": 1.0,
+     "language": 1.0,
+     "load": 0.492
+    },
+    "reasons": [
+     {
+      "text": "郑浩然擅长财务尽调与收入真实性核查，符合本案财务尽调需求。",
+      "record_id": "P-E010",
+      "origin": "model"
+     },
+     {
+      "text": "郑浩然在跨境并购尽调中发现股权已质押给银行并跟进，符合本案对股权质押风险的核查需求。",
+      "record_id": "LIB-006",
+      "origin": "model"
+     },
+     {
+      "text": "郑浩然具备韩语、中文、英语工作能力，可支持多语言沟通与资料处理。",
+      "record_id": "P-E010",
+      "origin": "model"
+     }
+    ],
+    "recalled_evidence": [
+     {
+      "record_id": "LIB-006",
+      "kind": "case",
+      "similarity": 0.731,
+      "snippet": "跨境并购尽调，智能制造，中国，2021年"
+     },
+     {
+      "record_id": "LIB-003",
+      "kind": "case",
+      "similarity": 0.73,
+      "snippet": "跨境并购尽调，化工，中国，2019年"
+     },
+     {
+      "record_id": "P-E010",
+      "kind": "expert_profile",
+      "similarity": 0.625,
+      "snippet": "Analyst，常驻首尔，工作语言：韩语、中文、英语。4年跨境交易与尽职调查经验，参与过中国并购尽调项目，擅长财务尽调与收入真实性核查；行业经验：物流、新能源。"
+     }
+    ],
+    "conflict_status": "no_record_in_demo_db",
+    "conflict_note": "演示库中没有该专家与本案主体的利益冲突记录，不等于已通过利益冲突审查；需由合规部门在真实系统中确认。",
+    "load": 51,
+    "languages": [
+     "ko",
+     "zh",
+     "en"
+    ]
+   }
+  ],
+  "excluded": [
+   {
+    "employee_id": "E005",
+    "name": "崔雅琳",
+    "kind": "load",
+    "reason": "负载 96 超过上限 90"
+   },
+   {
+    "employee_id": "E006",
+    "name": "王在勋",
+    "kind": "load",
+    "reason": "负载 97 超过上限 90"
+   },
+   {
+    "employee_id": "E007",
+    "name": "朴宝拉",
+    "kind": "language",
+    "reason": "语言不满足（缺少 韩语）"
+   },
+   {
+    "employee_id": "E008",
+    "name": "郑启明",
+    "kind": "conflict",
+    "reason": "曾代理 Hangzhou Yuanqiao Investment Partnership (Limited Partnership)（曾代理（委托人），2023）——与本案主体「杭州远桥投资合伙企业（有限合伙）（Hangzhou Yuanqiao Investment Partnership (Limited Partnership)）」为同一主体"
+   },
+   {
+    "employee_id": "E017",
+    "name": "李诗雅",
+    "kind": "language",
+    "reason": "语言不满足（缺少 韩语、中文）"
+   },
+   {
+    "employee_id": "E022",
+    "name": "沈俊赫",
+    "kind": "language",
+    "reason": "语言不满足（缺少 韩语）"
+   },
+   {
+    "employee_id": "E024",
+    "name": "沈秀妍",
+    "kind": "language",
+    "reason": "语言不满足（缺少 韩语）"
+   },
+   {
+    "employee_id": "E025",
+    "name": "林敏哲",
+    "kind": "language",
+    "reason": "语言不满足（缺少 韩语）"
+   },
+   {
+    "employee_id": "E027",
+    "name": "张志远",
+    "kind": "language",
+    "reason": "语言不满足（缺少 韩语）"
+   },
+   {
+    "employee_id": "E028",
+    "name": "张承浩",
+    "kind": "language",
+    "reason": "语言不满足（缺少 韩语、中文）"
+   },
+   {
+    "employee_id": "E029",
+    "name": "韩世振",
+    "kind": "language",
+    "reason": "语言不满足（缺少 韩语）"
+   },
+   {
+    "employee_id": "E030",
+    "name": "陈安然",
+    "kind": "language",
+    "reason": "语言不满足（缺少 韩语）"
+   }
+  ],
+  "recalled": [
+   {
+    "record_id": "LIB-004",
+    "kind": "case",
+    "similarity": 0.756,
+    "snippet": "跨境并购尽调｜化工｜韩国｜2025｜维度：财务、运营、合规｜某亚洲投资机构拟收购区域内某化工企业，开展跨境并购尽调。重点工作：财务尽调与收入真实性核查、重大合同与控制权变更条款审阅、行政处罚与许可合规核查。发现存在较高比例的关联交易，按核验"
+   },
+   {
+    "record_id": "LIB-013",
+    "kind": "case",
+    "similarity": 0.749,
+    "snippet": "跨境并购尽调｜化工｜中国｜2024｜维度：财务、运营、诉讼、合规｜某韩国投资机构拟收购中国某化工企业，开展跨境并购尽调。重点工作：财务尽调与收入真实性核查、重大合同与控制权变更条款审阅、诉讼与仲裁风险评估。发现股权已质押给银行，按核验清单跟"
+   },
+   {
+    "record_id": "LIB-005",
+    "kind": "case",
+    "similarity": 0.734,
+    "snippet": "跨境并购尽调｜物流｜中国｜2021｜维度：股权、运营、合规｜某韩国投资机构拟收购中国某物流企业，开展跨境并购尽调。重点工作：股权结构与股权质押核查、重大合同与控制权变更条款审阅、行政处罚与许可合规核查。发现股权已质押给银行，按核验清单跟进后"
+   },
+   {
+    "record_id": "LIB-001",
+    "kind": "case",
+    "similarity": 0.732,
+    "snippet": "跨境并购尽调｜金融科技｜中国｜2024｜维度：财务、诉讼｜某韩国投资机构拟收购中国某金融科技企业，开展跨境并购尽调。重点工作：财务尽调与收入真实性核查、诉讼与仲裁风险评估。发现存在较高比例的关联交易，按核验清单跟进后形成了尽调摘要。（已脱敏"
+   },
+   {
+    "record_id": "LIB-006",
+    "kind": "case",
+    "similarity": 0.731,
+    "snippet": "跨境并购尽调｜智能制造｜中国｜2021｜维度：股权、诉讼、合规｜某韩国投资机构拟收购中国某智能制造企业，开展跨境并购尽调。重点工作：股权结构与股权质押核查、诉讼与仲裁风险评估、行政处罚与许可合规核查。发现股权已质押给银行，按核验清单跟进后形"
+   },
+   {
+    "record_id": "LIB-003",
+    "kind": "case",
+    "similarity": 0.73,
+    "snippet": "跨境并购尽调｜化工｜中国｜2019｜维度：股权、运营、合规｜某韩国投资机构拟收购中国某化工企业，开展跨境并购尽调。重点工作：股权结构与股权质押核查、重大合同与控制权变更条款审阅、行政处罚与许可合规核查。发现合同含控制权变更条款，按核验清单跟"
+   },
+   {
+    "record_id": "LIB-002",
+    "kind": "case",
+    "similarity": 0.729,
+    "snippet": "跨境并购尽调｜金融科技｜中国｜2025｜维度：股权、运营、诉讼、合规｜某韩国投资机构拟收购中国某金融科技企业，开展跨境并购尽调。重点工作：股权结构与股权质押核查、重大合同与控制权变更条款审阅、诉讼与仲裁风险评估。发现合同含控制权变更条款，按"
+   },
+   {
+    "record_id": "LIB-007",
+    "kind": "case",
+    "similarity": 0.726,
+    "snippet": "跨境并购尽调｜生物医药｜中国｜2019｜维度：股权、财务、运营、合规｜某韩国投资机构拟收购中国某生物医药企业，开展跨境并购尽调。重点工作：股权结构与股权质押核查、财务尽调与收入真实性核查、重大合同与控制权变更条款审阅。发现关键证照已过期，按"
+   }
+  ],
+  "case_parties": [
+   "上海恒远智能科技有限公司（Shanghai Hengyuan Intelligent Technology Co., Ltd.）",
+   "Nordic Automation AB",
+   "杭州远桥投资合伙企业（有限合伙）（Hangzhou Yuanqiao Investment Partnership (Limited Partnership)）",
+   "宁波恒信企业管理有限公司（Ningbo Hengxin Enterprise Management Co., Ltd.）",
+   "上海恒远同心企业管理合伙企业（有限合伙）（Shanghai Hengyuan Tongxin Management Partnership (Limited Partnership)）",
+   "외부 실사 자문팀",
+   "目标公司"
+  ],
+  "notes": [
+   "利益冲突只比对演示库中的记录（经术语表别名统一中英文名称）；“无记录”不等于已通过利益冲突审查"
+  ],
+  "fingerprint": "c312e0711f04",
+  "review": {
+   "status": "pending",
+   "reviewer": "",
+   "at": "",
+   "note": "E004,E023,E012",
+   "reviewed_fingerprint": ""
+  }
+ },
+ "approvals": {
+  "lead": {
+   "role": "lead",
+   "decision": "可行",
+   "checks": {
+    "需求范围清楚": true,
+    "方法可行": true,
+    "人员可配置": true,
+    "工期可行": true
+   },
+   "note": "演示预填：请现场复核",
+   "value_note": "",
+   "by": "项目负责人（演示预填）",
+   "at": "2026-12-02T17:42:22",
+   "fingerprint": "43992989228b96c7"
+  },
+  "partner": {
+   "role": "partner",
+   "decision": "接案",
+   "checks": {
+    "客户风险可接受": true,
+    "无未解决的利益冲突": true,
+    "预算合理": true,
+    "商业价值充分": true
+   },
+   "note": "演示预填：请现场复核",
+   "value_note": "虚构演示项目",
+   "by": "合伙人（演示预填）",
+   "at": "2026-12-02T17:42:22",
+   "fingerprint": "5fa20e32de5d99b0"
+  }
+ },
+ "project": {
+  "project_code": "DD-2026-MO01",
+  "team_ids": [
+   "E004",
+   "E023",
+   "E012"
+  ],
+  "team": [
+   {
+    "employee_id": "E004",
+    "name": "金子墨",
+    "title": "Manager"
+   },
+   {
+    "employee_id": "E023",
+    "name": "赵海林",
+    "title": "Manager"
+   },
+   {
+    "employee_id": "E012",
+    "name": "尹美琳",
+    "title": "Analyst"
+   }
+  ],
+  "quote_lines": [
+   {
+    "role": "Manager",
+    "people": 2,
+    "hours_each": 80,
+    "hours": 160,
+    "rate": 450000.0,
+    "amount": 72000000.0,
+    "note": ""
+   },
+   {
+    "role": "Analyst",
+    "people": 1,
+    "hours_each": 120,
+    "hours": 120,
+    "rate": 250000.0,
+    "amount": 30000000.0,
+    "note": ""
+   }
+  ],
+  "quote_total": 102000000.0,
+  "currency": "KRW",
+  "note": "仅为示意的虚构费率",
+  "created_by": "项目负责人（演示预填）",
+  "created_at": "2026-12-02T17:42:22",
+  "archived_as": "",
+  "archived_by": "",
+  "archived_at": ""
+ },
+ "checklist_overrides": {},
+ "category_overrides": {},
+ "fact_overrides": {},
+ "dismissed_facts": [],
+ "version": 133
+}

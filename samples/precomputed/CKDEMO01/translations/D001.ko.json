@@ -1,0 +1,78 @@
+{
+ "glossary_version": "ff4e1be1",
+ "target_lang": "ko",
+ "blocks": {
+  "b0001": {
+   "src_hash": "0c61c46213",
+   "status": "done",
+   "text": "공급 계약서",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0002": {
+   "src_hash": "97580f2269",
+   "status": "done",
+   "text": "계약 번호 HY-NA-2024-005",
+   "flags": [
+    "否定表达可能丢失"
+   ],
+   "provider": "ollama"
+  },
+  "b0003": {
+   "src_hash": "414d0b9933",
+   "status": "done",
+   "text": "본 공급 계약은 2024년 3월 12일에 상하이항위안스마트테크 유한회사(“공급자”)와 노르딕 오토메이션 AB(“구매자”) 간에 체결되었습니다.",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0004": {
+   "src_hash": "eaf7fdf633",
+   "status": "done",
+   "text": "1. 기간. 본 계약은 2024년 4월 1일에 효력이 발생하며 3년간 유효합니다.",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0005": {
+   "src_hash": "88065df2bd",
+   "status": "done",
+   "text": "2. 계약 금액. 본 계약의 총 계약 금액은 USD 18,500,000입니다.",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0006": {
+   "src_hash": "9dd18b02f9",
+   "status": "done",
+   "text": "본 계약의 기간 동안.",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0007": {
+   "src_hash": "7e4685ca49",
+   "status": "done",
+   "text": "3. 결제. 구매자는 물품 수령 후 60일 이내에 각 청구서를 지급해야 합니다.",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0008": {
+   "src_hash": "e456d8bef8",
+   "status": "done",
+   "text": "4. 경영권 변경. 공급자가 경영권 변경을 경험하는 경우, 구매자는 공급자에게 30일간의 서면 통지 후 본 계약을 해지할 수 있습니다. \"경영권 변경\"이란 공급자의 의결권의 50% 이상을 획득하는 모든 거래를 의미합니다.",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0009": {
+   "src_hash": "0e6c4efed5",
+   "status": "done",
+   "text": "5. 적용 법. 본 계약은 스웨덴법에 의해 규율됩니다.",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0010": {
+   "src_hash": "c56fe77990",
+   "status": "done",
+   "text": "[수업용 시연을 위한 가상 샘플 문서입니다]",
+   "flags": [],
+   "provider": "ollama"
+  }
+ }
+}

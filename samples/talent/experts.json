@@ -1,0 +1,892 @@
+[
+ {
+  "employee_id": "E001",
+  "name": "陈语彤",
+  "title": "Partner",
+  "office": "首尔",
+  "languages": [
+   "ko",
+   "zh",
+   "en"
+  ],
+  "industries": [
+   "智能制造",
+   "半导体"
+  ],
+  "jurisdictions": [
+   "中国",
+   "新加坡"
+  ],
+  "certifications": [
+   "注册舞弊审查师（CFE）",
+   "注册会计师（CPA）"
+  ],
+  "load": 72,
+  "profile": "Partner，常驻首尔，工作语言：韩语、中文、英语。16年跨境交易与尽职调查经验，多次主导韩国投资机构收购中国企业的中国并购尽调，擅长股权结构与股权质押核查、重大合同与控制权变更条款审阅；行业经验：智能制造、半导体。",
+  "project_ids": [
+   "LIB-003"
+  ],
+  "conflicts": []
+ },
+ {
+  "employee_id": "E002",
+  "name": "王多贤",
+  "title": "Director",
+  "office": "上海",
+  "languages": [
+   "ko",
+   "zh",
+   "en"
+  ],
+  "industries": [
+   "智能制造",
+   "汽车零部件"
+  ],
+  "jurisdictions": [
+   "中国",
+   "美国"
+  ],
+  "certifications": [
+   "注册会计师（CPA）",
+   "注册舞弊审查师（CFE）"
+  ],
+  "load": 55,
+  "profile": "Director，常驻上海，工作语言：韩语、中文、英语。12年跨境交易与尽职调查经验，多次主导韩国投资机构收购中国企业的中国并购尽调，擅长诉讼与仲裁风险评估、行政处罚与许可合规核查；行业经验：智能制造、汽车零部件。",
+  "project_ids": [
+   "LIB-001",
+   "LIB-007",
+   "LIB-010",
+   "LIB-011",
+   "LIB-020"
+  ],
+  "conflicts": []
+ },
+ {
+  "employee_id": "E003",
+  "name": "赵嘉怡",
+  "title": "Director",
+  "office": "香港",
+  "languages": [
+   "ko",
+   "zh"
+  ],
+  "industries": [
+   "智能制造",
+   "新能源"
+  ],
+  "jurisdictions": [
+   "中国",
+   "美国"
+  ],
+  "certifications": [
+   "国际注册内部审计师（CIA）",
+   "CIPP 隐私专业认证"
+  ],
+  "load": 18,
+  "profile": "Director，常驻香港，工作语言：韩语、中文。11年跨境交易与尽职调查经验，多次主导韩国投资机构收购中国企业的中国并购尽调，擅长财务尽调与收入真实性核查；行业经验：智能制造、新能源。",
+  "project_ids": [
+   "LIB-005",
+   "LIB-009",
+   "LIB-013",
+   "LIB-015",
+   "LIB-017"
+  ],
+  "conflicts": []
+ },
+ {
+  "employee_id": "E004",
+  "name": "金子墨",
+  "title": "Manager",
+  "office": "首尔",
+  "languages": [
+   "ko",
+   "zh"
+  ],
+  "industries": [
+   "智能制造",
+   "汽车零部件"
+  ],
+  "jurisdictions": [
+   "中国",
+   "欧盟"
+  ],
+  "certifications": [
+   "韩国公认会计士"
+  ],
+  "load": 41,
+  "profile": "Manager，常驻首尔，工作语言：韩语、中文。8年跨境交易与尽职调查经验，多次主导韩国投资机构收购中国企业的中国并购尽调，擅长股权结构与股权质押核查、诉讼与仲裁风险评估；行业经验：智能制造、汽车零部件。",
+  "project_ids": [
+   "LIB-001",
+   "LIB-005",
+   "LIB-013",
+   "LIB-015",
+   "LIB-019"
+  ],
+  "conflicts": []
+ },
+ {
+  "employee_id": "E005",
+  "name": "崔雅琳",
+  "title": "Partner",
+  "office": "首尔",
+  "languages": [
+   "ko",
+   "zh",
+   "en"
+  ],
+  "industries": [
+   "智能制造",
+   "新能源"
+  ],
+  "jurisdictions": [
+   "中国",
+   "中国香港"
+  ],
+  "certifications": [
+   "CIPP 隐私专业认证",
+   "特许金融分析师（CFA）"
+  ],
+  "load": 96,
+  "profile": "Partner，常驻首尔，工作语言：韩语、中文、英语。20年跨境交易与尽职调查经验，多次主导韩国投资机构收购中国企业的中国并购尽调，擅长股权结构与股权质押核查、财务尽调与收入真实性核查、重大合同与控制权变更条款审阅；行业经验：智能制造、新能源。",
+  "project_ids": [],
+  "conflicts": []
+ },
+ {
+  "employee_id": "E006",
+  "name": "王在勋",
+  "title": "Director",
+  "office": "上海",
+  "languages": [
+   "ko",
+   "zh"
+  ],
+  "industries": [
+   "智能制造",
+   "汽车零部件"
+  ],
+  "jurisdictions": [
+   "中国",
+   "美国"
+  ],
+  "certifications": [
+   "韩国公认会计士",
+   "中国律师资格"
+  ],
+  "load": 97,
+  "profile": "Director，常驻上海，工作语言：韩语、中文。13年跨境交易与尽职调查经验，多次主导韩国投资机构收购中国企业的中国并购尽调，擅长财务尽调与收入真实性核查、行政处罚与许可合规核查；行业经验：智能制造、汽车零部件。",
+  "project_ids": [
+   "LIB-014",
+   "LIB-018"
+  ],
+  "conflicts": []
+ },
+ {
+  "employee_id": "E007",
+  "name": "朴宝拉",
+  "title": "Director",
+  "office": "北京",
+  "languages": [
+   "zh",
+   "en"
+  ],
+  "industries": [
+   "智能制造",
+   "新能源"
+  ],
+  "jurisdictions": [
+   "中国",
+   "美国"
+  ],
+  "certifications": [
+   "注册会计师（CPA）",
+   "国际注册内部审计师（CIA）"
+  ],
+  "load": 48,
+  "profile": "Director，常驻北京，工作语言：中文、英语。14年跨境交易与尽职调查经验，参与过中国并购尽调项目，擅长股权结构与股权质押核查、财务尽调与收入真实性核查、诉讼与仲裁风险评估；行业经验：智能制造、新能源。",
+  "project_ids": [
+   "LIB-004",
+   "LIB-006"
+  ],
+  "conflicts": []
+ },
+ {
+  "employee_id": "E008",
+  "name": "郑启明",
+  "title": "Manager",
+  "office": "香港",
+  "languages": [
+   "ko",
+   "zh",
+   "en"
+  ],
+  "industries": [
+   "智能制造",
+   "半导体"
+  ],
+  "jurisdictions": [
+   "中国",
+   "中国香港"
+  ],
+  "certifications": [
+   "注册舞弊审查师（CFE）"
+  ],
+  "load": 60,
+  "profile": "Manager，常驻香港，工作语言：韩语、中文、英语。9年跨境交易与尽职调查经验，多次主导韩国投资机构收购中国企业的中国并购尽调，擅长股权结构与股权质押核查、财务尽调与收入真实性核查；行业经验：智能制造、半导体。",
+  "project_ids": [],
+  "conflicts": [
+   {
+    "entity": "Hangzhou Yuanqiao Investment Partnership (Limited Partnership)",
+    "role": "曾代理（委托人）",
+    "year": 2023
+   }
+  ]
+ },
+ {
+  "employee_id": "E009",
+  "name": "李东旭",
+  "title": "Manager",
+  "office": "上海",
+  "languages": [
+   "ko",
+   "zh"
+  ],
+  "industries": [
+   "智能制造",
+   "新能源"
+  ],
+  "jurisdictions": [
+   "中国",
+   "美国"
+  ],
+  "certifications": [
+   "国际注册内部审计师（CIA）"
+  ],
+  "load": 50,
+  "profile": "Manager，常驻上海，工作语言：韩语、中文。7年跨境交易与尽职调查经验，多次主导韩国投资机构收购中国企业的中国并购尽调，擅长诉讼与仲裁风险评估、重大合同与控制权变更条款审阅；行业经验：智能制造、新能源。",
+  "project_ids": [
+   "LIB-004",
+   "LIB-008",
+   "LIB-011"
+  ],
+  "conflicts": [
+   {
+    "entity": "苏州立达精密机械有限公司",
+    "role": "曾代理（诉讼，委托人）",
+    "year": 2024
+   }
+  ]
+ },
+ {
+  "employee_id": "E010",
+  "name": "郑浩然",
+  "title": "Analyst",
+  "office": "首尔",
+  "languages": [
+   "ko",
+   "zh",
+   "en"
+  ],
+  "industries": [
+   "物流",
+   "新能源"
+  ],
+  "jurisdictions": [
+   "中国",
+   "韩国"
+  ],
+  "certifications": [
+   "注册舞弊审查师（CFE）"
+  ],
+  "load": 51,
+  "profile": "Analyst，常驻首尔，工作语言：韩语、中文、英语。4年跨境交易与尽职调查经验，参与过中国并购尽调项目，擅长财务尽调与收入真实性核查；行业经验：物流、新能源。",
+  "project_ids": [
+   "LIB-003",
+   "LIB-006",
+   "LIB-009"
+  ],
+  "conflicts": [
+   {
+    "entity": "Blue Harbor Capital Ltd.",
+    "role": "曾代理（委托人）",
+    "year": 2022
+   }
+  ]
+ },
+ {
+  "employee_id": "E011",
+  "name": "徐泰宇",
+  "title": "Analyst",
+  "office": "香港",
+  "languages": [
+   "ko",
+   "zh",
+   "en"
+  ],
+  "industries": [
+   "消费零售",
+   "智能制造"
+  ],
+  "jurisdictions": [
+   "中国",
+   "新加坡"
+  ],
+  "certifications": [
+   "CIPP 隐私专业认证"
+  ],
+  "load": 67,
+  "profile": "Analyst，常驻香港，工作语言：韩语、中文、英语。1年跨境交易与尽职调查经验，参与过中国并购尽调项目，擅长股权结构与股权质押核查；行业经验：消费零售、智能制造。",
+  "project_ids": [
+   "LIB-014"
+  ],
+  "conflicts": []
+ },
+ {
+  "employee_id": "E012",
+  "name": "尹美琳",
+  "title": "Analyst",
+  "office": "新加坡",
+  "languages": [
+   "ko",
+   "zh",
+   "en"
+  ],
+  "industries": [
+   "智能制造",
+   "半导体"
+  ],
+  "jurisdictions": [
+   "中国",
+   "中国香港"
+  ],
+  "certifications": [
+   "CIPP 隐私专业认证"
+  ],
+  "load": 39,
+  "profile": "Analyst，常驻新加坡，工作语言：韩语、中文、英语。4年跨境交易与尽职调查经验，参与过中国并购尽调项目，擅长诉讼与仲裁风险评估、重大合同与控制权变更条款审阅、行政处罚与许可合规核查；行业经验：智能制造、半导体。",
+  "project_ids": [
+   "LIB-002",
+   "LIB-006",
+   "LIB-013",
+   "LIB-016",
+   "LIB-017"
+  ],
+  "conflicts": []
+ },
+ {
+  "employee_id": "E013",
+  "name": "金明哲",
+  "title": "Analyst",
+  "office": "首尔",
+  "languages": [
+   "ko",
+   "zh"
+  ],
+  "industries": [
+   "软件",
+   "汽车零部件"
+  ],
+  "jurisdictions": [
+   "中国",
+   "新加坡"
+  ],
+  "certifications": [
+   "注册舞弊审查师（CFE）"
+  ],
+  "load": 46,
+  "profile": "Analyst，常驻首尔，工作语言：韩语、中文。2年跨境交易与尽职调查经验，参与过中国并购尽调项目，擅长诉讼与仲裁风险评估、股权结构与股权质押核查、行政处罚与许可合规核查；行业经验：软件、汽车零部件。",
+  "project_ids": [
+   "LIB-019"
+  ],
+  "conflicts": [
+   {
+    "entity": "Orion Logistics Co., Ltd.",
+    "role": "曾代理（委托人）",
+    "year": 2020
+   }
+  ]
+ },
+ {
+  "employee_id": "E014",
+  "name": "朴诗涵",
+  "title": "Analyst",
+  "office": "北京",
+  "languages": [
+   "ko",
+   "zh"
+  ],
+  "industries": [
+   "新能源",
+   "消费零售"
+  ],
+  "jurisdictions": [
+   "中国",
+   "新加坡"
+  ],
+  "certifications": [
+   "国际注册内部审计师（CIA）"
+  ],
+  "load": 57,
+  "profile": "Analyst，常驻北京，工作语言：韩语、中文。1年跨境交易与尽职调查经验，参与过中国并购尽调项目，擅长行政处罚与许可合规核查；行业经验：新能源、消费零售。",
+  "project_ids": [
+   "LIB-002",
+   "LIB-020"
+  ],
+  "conflicts": []
+ },
+ {
+  "employee_id": "E015",
+  "name": "吴晓薇",
+  "title": "Analyst",
+  "office": "香港",
+  "languages": [
+   "ko",
+   "zh",
+   "en"
+  ],
+  "industries": [
+   "生物医药",
+   "物流"
+  ],
+  "jurisdictions": [
+   "新加坡",
+   "美国"
+  ],
+  "certifications": [
+   "中国律师资格"
+  ],
+  "load": 50,
+  "profile": "Analyst，常驻香港，工作语言：韩语、中文、英语。2年跨境交易与尽职调查经验，主要处理中国以外辖区的项目，擅长行政处罚与许可合规核查；行业经验：生物医药、物流。",
+  "project_ids": [
+   "LIB-012"
+  ],
+  "conflicts": []
+ },
+ {
+  "employee_id": "E016",
+  "name": "林建熙",
+  "title": "Director",
+  "office": "上海",
+  "languages": [
+   "ko",
+   "zh",
+   "en"
+  ],
+  "industries": [
+   "汽车零部件",
+   "物流"
+  ],
+  "jurisdictions": [
+   "中国",
+   "欧盟"
+  ],
+  "certifications": [
+   "注册舞弊审查师（CFE）",
+   "注册会计师（CPA）"
+  ],
+  "load": 52,
+  "profile": "Director，常驻上海，工作语言：韩语、中文、英语。15年跨境交易与尽职调查经验，参与过中国并购尽调项目，擅长股权结构与股权质押核查、重大合同与控制权变更条款审阅；行业经验：汽车零部件、物流。",
+  "project_ids": [
+   "LIB-002",
+   "LIB-011",
+   "LIB-017"
+  ],
+  "conflicts": []
+ },
+ {
+  "employee_id": "E017",
+  "name": "李诗雅",
+  "title": "Manager",
+  "office": "新加坡",
+  "languages": [
+   "en"
+  ],
+  "industries": [
+   "生物医药",
+   "软件"
+  ],
+  "jurisdictions": [
+   "欧盟",
+   "新加坡"
+  ],
+  "certifications": [
+   "注册舞弊审查师（CFE）"
+  ],
+  "load": 55,
+  "profile": "Manager，常驻新加坡，工作语言：英语。6年跨境交易与尽职调查经验，主要处理中国以外辖区的项目，擅长诉讼与仲裁风险评估、股权结构与股权质押核查、重大合同与控制权变更条款审阅；行业经验：生物医药、软件。",
+  "project_ids": [],
+  "conflicts": []
+ },
+ {
+  "employee_id": "E018",
+  "name": "韩知恩",
+  "title": "Manager",
+  "office": "香港",
+  "languages": [
+   "ko",
+   "zh",
+   "en"
+  ],
+  "industries": [
+   "消费零售",
+   "汽车零部件"
+  ],
+  "jurisdictions": [
+   "中国",
+   "中国香港"
+  ],
+  "certifications": [
+   "注册舞弊审查师（CFE）"
+  ],
+  "load": 83,
+  "profile": "Manager，常驻香港，工作语言：韩语、中文、英语。5年跨境交易与尽职调查经验，参与过中国并购尽调项目，擅长财务尽调与收入真实性核查、股权结构与股权质押核查、重大合同与控制权变更条款审阅；行业经验：消费零售、汽车零部件。",
+  "project_ids": [
+   "LIB-008",
+   "LIB-014",
+   "LIB-016",
+   "LIB-018"
+  ],
+  "conflicts": [
+   {
+    "entity": "Blue Harbor Capital Ltd.",
+    "role": "曾代理（委托人）",
+    "year": 2020
+   }
+  ]
+ },
+ {
+  "employee_id": "E019",
+  "name": "吴思彤",
+  "title": "Analyst",
+  "office": "首尔",
+  "languages": [
+   "ko",
+   "zh"
+  ],
+  "industries": [
+   "金融科技",
+   "汽车零部件"
+  ],
+  "jurisdictions": [
+   "欧盟",
+   "中国香港"
+  ],
+  "certifications": [
+   "CIPP 隐私专业认证"
+  ],
+  "load": 37,
+  "profile": "Analyst，常驻首尔，工作语言：韩语、中文。4年跨境交易与尽职调查经验，主要处理中国以外辖区的项目，擅长诉讼与仲裁风险评估、股权结构与股权质押核查、行政处罚与许可合规核查；行业经验：金融科技、汽车零部件。",
+  "project_ids": [],
+  "conflicts": [
+   {
+    "entity": "Blue Harbor Capital Ltd.",
+    "role": "曾代理（委托人）",
+    "year": 2022
+   }
+  ]
+ },
+ {
+  "employee_id": "E020",
+  "name": "崔宇轩",
+  "title": "Analyst",
+  "office": "北京",
+  "languages": [
+   "ko",
+   "zh"
+  ],
+  "industries": [
+   "汽车零部件",
+   "生物医药"
+  ],
+  "jurisdictions": [
+   "中国",
+   "欧盟"
+  ],
+  "certifications": [
+   "国际注册内部审计师（CIA）"
+  ],
+  "load": 75,
+  "profile": "Analyst，常驻北京，工作语言：韩语、中文。4年跨境交易与尽职调查经验，参与过中国并购尽调项目，擅长股权结构与股权质押核查、财务尽调与收入真实性核查；行业经验：汽车零部件、生物医药。",
+  "project_ids": [
+   "LIB-012"
+  ],
+  "conflicts": []
+ },
+ {
+  "employee_id": "E021",
+  "name": "徐宥真",
+  "title": "Analyst",
+  "office": "北京",
+  "languages": [
+   "ko",
+   "zh"
+  ],
+  "industries": [
+   "智能制造",
+   "新能源"
+  ],
+  "jurisdictions": [
+   "中国",
+   "新加坡"
+  ],
+  "certifications": [
+   "韩国公认会计士"
+  ],
+  "load": 65,
+  "profile": "Analyst，常驻北京，工作语言：韩语、中文。1年跨境交易与尽职调查经验，参与过中国并购尽调项目，擅长重大合同与控制权变更条款审阅、财务尽调与收入真实性核查；行业经验：智能制造、新能源。",
+  "project_ids": [],
+  "conflicts": []
+ },
+ {
+  "employee_id": "E022",
+  "name": "沈俊赫",
+  "title": "Analyst",
+  "office": "深圳",
+  "languages": [
+   "zh"
+  ],
+  "industries": [
+   "新能源",
+   "化工"
+  ],
+  "jurisdictions": [
+   "欧盟",
+   "中国香港"
+  ],
+  "certifications": [
+   "注册舞弊审查师（CFE）"
+  ],
+  "load": 74,
+  "profile": "Analyst，常驻深圳，工作语言：中文。3年跨境交易与尽职调查经验，主要处理中国以外辖区的项目，擅长股权结构与股权质押核查；行业经验：新能源、化工。",
+  "project_ids": [],
+  "conflicts": []
+ },
+ {
+  "employee_id": "E023",
+  "name": "赵海林",
+  "title": "Manager",
+  "office": "北京",
+  "languages": [
+   "ko",
+   "zh",
+   "en"
+  ],
+  "industries": [
+   "新能源",
+   "生物医药"
+  ],
+  "jurisdictions": [
+   "中国",
+   "中国香港"
+  ],
+  "certifications": [
+   "CIPP 隐私专业认证"
+  ],
+  "load": 53,
+  "profile": "Manager，常驻北京，工作语言：韩语、中文、英语。9年跨境交易与尽职调查经验，参与过中国并购尽调项目，擅长财务尽调与收入真实性核查、股权结构与股权质押核查、重大合同与控制权变更条款审阅；行业经验：新能源、生物医药。",
+  "project_ids": [
+   "LIB-009",
+   "LIB-010",
+   "LIB-018"
+  ],
+  "conflicts": [
+   {
+    "entity": "北辰精工股份有限公司",
+    "role": "曾代理（委托人）",
+    "year": 2021
+   }
+  ]
+ },
+ {
+  "employee_id": "E024",
+  "name": "沈秀妍",
+  "title": "Analyst",
+  "office": "北京",
+  "languages": [
+   "zh"
+  ],
+  "industries": [
+   "智能制造",
+   "金融科技"
+  ],
+  "jurisdictions": [
+   "中国",
+   "欧盟"
+  ],
+  "certifications": [
+   "CIPP 隐私专业认证"
+  ],
+  "load": 85,
+  "profile": "Analyst，常驻北京，工作语言：中文。4年跨境交易与尽职调查经验，参与过中国并购尽调项目，擅长股权结构与股权质押核查；行业经验：智能制造、金融科技。",
+  "project_ids": [
+   "LIB-005",
+   "LIB-010",
+   "LIB-016"
+  ],
+  "conflicts": []
+ },
+ {
+  "employee_id": "E025",
+  "name": "林敏哲",
+  "title": "Analyst",
+  "office": "深圳",
+  "languages": [
+   "zh"
+  ],
+  "industries": [
+   "生物医药",
+   "智能制造"
+  ],
+  "jurisdictions": [
+   "中国",
+   "新加坡"
+  ],
+  "certifications": [
+   "注册会计师（CPA）"
+  ],
+  "load": 72,
+  "profile": "Analyst，常驻深圳，工作语言：中文。1年跨境交易与尽职调查经验，参与过中国并购尽调项目，擅长股权结构与股权质押核查、诉讼与仲裁风险评估、行政处罚与许可合规核查；行业经验：生物医药、智能制造。",
+  "project_ids": [
+   "LIB-001",
+   "LIB-007",
+   "LIB-008"
+  ],
+  "conflicts": []
+ },
+ {
+  "employee_id": "E026",
+  "name": "尹炫宇",
+  "title": "Manager",
+  "office": "北京",
+  "languages": [
+   "ko",
+   "zh",
+   "en"
+  ],
+  "industries": [
+   "生物医药",
+   "软件"
+  ],
+  "jurisdictions": [
+   "中国",
+   "韩国"
+  ],
+  "certifications": [
+   "国际注册内部审计师（CIA）"
+  ],
+  "load": 75,
+  "profile": "Manager，常驻北京，工作语言：韩语、中文、英语。9年跨境交易与尽职调查经验，参与过中国并购尽调项目，擅长诉讼与仲裁风险评估；行业经验：生物医药、软件。",
+  "project_ids": [
+   "LIB-003",
+   "LIB-004",
+   "LIB-015",
+   "LIB-019",
+   "LIB-020"
+  ],
+  "conflicts": []
+ },
+ {
+  "employee_id": "E027",
+  "name": "张志远",
+  "title": "Analyst",
+  "office": "香港",
+  "languages": [
+   "zh",
+   "en"
+  ],
+  "industries": [
+   "汽车零部件",
+   "金融科技"
+  ],
+  "jurisdictions": [
+   "美国",
+   "新加坡"
+  ],
+  "certifications": [
+   "国际注册内部审计师（CIA）"
+  ],
+  "load": 78,
+  "profile": "Analyst，常驻香港，工作语言：中文、英语。2年跨境交易与尽职调查经验，主要处理中国以外辖区的项目，擅长行政处罚与许可合规核查、股权结构与股权质押核查；行业经验：汽车零部件、金融科技。",
+  "project_ids": [],
+  "conflicts": []
+ },
+ {
+  "employee_id": "E028",
+  "name": "张承浩",
+  "title": "Analyst",
+  "office": "首尔",
+  "languages": [
+   "en"
+  ],
+  "industries": [
+   "金融科技",
+   "软件"
+  ],
+  "jurisdictions": [
+   "中国香港",
+   "美国"
+  ],
+  "certifications": [
+   "韩国公认会计士"
+  ],
+  "load": 83,
+  "profile": "Analyst，常驻首尔，工作语言：英语。2年跨境交易与尽职调查经验，主要处理中国以外辖区的项目，擅长重大合同与控制权变更条款审阅、诉讼与仲裁风险评估、财务尽调与收入真实性核查；行业经验：金融科技、软件。",
+  "project_ids": [
+   "LIB-012"
+  ],
+  "conflicts": []
+ },
+ {
+  "employee_id": "E029",
+  "name": "韩世振",
+  "title": "Analyst",
+  "office": "上海",
+  "languages": [
+   "zh"
+  ],
+  "industries": [
+   "智能制造",
+   "物流"
+  ],
+  "jurisdictions": [
+   "新加坡",
+   "韩国"
+  ],
+  "certifications": [
+   "注册会计师（CPA）"
+  ],
+  "load": 51,
+  "profile": "Analyst，常驻上海，工作语言：中文。2年跨境交易与尽职调查经验，主要处理中国以外辖区的项目，擅长重大合同与控制权变更条款审阅、行政处罚与许可合规核查、财务尽调与收入真实性核查；行业经验：智能制造、物流。",
+  "project_ids": [],
+  "conflicts": []
+ },
+ {
+  "employee_id": "E030",
+  "name": "陈安然",
+  "title": "Analyst",
+  "office": "上海",
+  "languages": [
+   "zh"
+  ],
+  "industries": [
+   "新能源",
+   "金融科技"
+  ],
+  "jurisdictions": [
+   "中国香港",
+   "韩国"
+  ],
+  "certifications": [
+   "特许金融分析师（CFA）"
+  ],
+  "load": 85,
+  "profile": "Analyst，常驻上海，工作语言：中文。2年跨境交易与尽职调查经验，主要处理中国以外辖区的项目，擅长股权结构与股权质押核查、财务尽调与收入真实性核查；行业经验：新能源、金融科技。",
+  "project_ids": [],
+  "conflicts": [
+   {
+    "entity": "北辰精工股份有限公司",
+    "role": "曾代理（委托人）",
+    "year": 2024
+   }
+  ]
+ }
+]

@@ -1,0 +1,62 @@
+{
+ "glossary_version": "ff4e1be1",
+ "target_lang": "ko",
+ "blocks": {
+  "b0001": {
+   "src_hash": "c90ec67004",
+   "status": "done",
+   "text": "하이테크기업 인증서",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0002": {
+   "src_hash": "c711bb8428",
+   "status": "done",
+   "text": "인증번호: GR202331000123(가상)",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0003": {
+   "src_hash": "a13dcba113",
+   "status": "done",
+   "text": "기업명: 상하이항위안스마트테크 유한회사",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0004": {
+   "src_hash": "a07a0c3fd2",
+   "status": "done",
+   "text": "발급일: 2023년 11월 1일",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0005": {
+   "src_hash": "05af2c1c64",
+   "status": "done",
+   "text": "유효기간: 3년",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0006": {
+   "src_hash": "ca42c674eb",
+   "status": "done",
+   "text": "유효기간 종료일: 2026년 10월 31일",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0007": {
+   "src_hash": "15bba056cc",
+   "status": "done",
+   "text": "발급기관: 가상성별 하이테크기업 인증관리기관(가상)",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0008": {
+   "src_hash": "42c072ea6f",
+   "status": "done",
+   "text": "【가상 교육용 자료, 과제용에만 사용됩니다】",
+   "flags": [],
+   "provider": "ollama"
+  }
+ }
+}

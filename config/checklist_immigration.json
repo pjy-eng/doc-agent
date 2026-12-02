@@ -1,0 +1,84 @@
+{
+  "name": "演示清单 · 移民/签证申请（扩展模板，未经样例验证）",
+  "disclaimer": "扩展模板，仅示意如何配置其他业务场景；未经本项目样例验证，不是权威申请要求。",
+  "version": "template-0.1",
+  "items": [
+    {
+      "item_id": "I01",
+      "name": "护照/身份证明",
+      "required": true,
+      "applicability": "applicable",
+      "accepted_categories": [
+        "entity_cert"
+      ],
+      "keywords": [
+        "护照",
+        "Passport"
+      ]
+    },
+    {
+      "item_id": "I02",
+      "name": "资金来源证明",
+      "required": true,
+      "applicability": "applicable",
+      "accepted_categories": [
+        "financial"
+      ],
+      "keywords": []
+    },
+    {
+      "item_id": "I03",
+      "name": "履历/工作证明",
+      "required": true,
+      "applicability": "applicable",
+      "accepted_categories": [
+        "correspondence",
+        "other"
+      ],
+      "keywords": [
+        "在职证明",
+        "Employment"
+      ]
+    },
+    {
+      "item_id": "I04",
+      "name": "无犯罪记录证明",
+      "required": true,
+      "applicability": "manual",
+      "accepted_categories": [
+        "entity_cert",
+        "other"
+      ],
+      "keywords": [
+        "无犯罪",
+        "Police Clearance"
+      ]
+    }
+  ],
+  "expiry_rule": {
+    "applies_to_categories": [
+      "entity_cert"
+    ],
+    "severity": "high"
+  },
+  "discrepancy_amount_types": [],
+  "discrepancy_date_types": [],
+  "knowledge_basis": {
+    "owner": "知识管理员（课程演示）",
+    "source": "对应项目/客户类型的资料要求模板；实际部署需接入本机构的尽调手册、客户委托范围、保险承保规则或律所业务指引。",
+    "version": "template-0.1",
+    "updated_at": "2026-12-02",
+    "scope": "演示清单 · 移民/签证申请（扩展模板，未经样例验证）",
+    "method": "按资料类别、文件名/标题关键词和会计年度匹配；条件适用项需人工确认；证照有效期结合已核实日期判断；人工确认优先显示。",
+    "caveat": "演示规则只用于说明如何按客户背景选择核对项，不代表任何机构的正式标准；条件适用项需人工确认，且清单命中不证明客户资料已全部齐备。",
+    "selection_key": "engagement_scope + client_type + target_industry + target_jurisdiction",
+    "required_context": [
+      "客户/委托方类型",
+      "目标公司行业与注册地",
+      "交易/服务范围",
+      "财务期间",
+      "客户或机构规则库编号"
+    ],
+    "context_source": "案件立项字段（委托方类型、行业、法域和范围）+ 当前内置演示规则；正式使用前需由知识管理员接入并校验本机构/客户的手册和规则库。"
+  }
+}

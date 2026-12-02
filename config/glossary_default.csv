@@ -1,0 +1,37 @@
+zh,en,ko,type,note
+上海恒远智能科技有限公司,"Shanghai Hengyuan Intelligent Technology Co., Ltd.",상하이항위안스마트테크 유한회사,company,虚构目标公司
+杭州远桥投资合伙企业（有限合伙）,Hangzhou Yuanqiao Investment Partnership (Limited Partnership),항저우위안차오투자조합,company,虚构转让方/大股东
+宁波恒信企业管理有限公司,"Ningbo Hengxin Enterprise Management Co., Ltd.",닝보헝신기업관리 유한회사,company,虚构股东
+上海恒远同心企业管理合伙企业（有限合伙）,Shanghai Hengyuan Tongxin Management Partnership (Limited Partnership),상하이항위안퉁신경영관리조합,company,虚构员工持股平台
+韩光投资株式会社,"Hanbit Investment Co., Ltd.",한빛인베스트먼트,company,虚构客户（韩国投资机构）
+苏州立达精密机械有限公司,"Suzhou Lida Precision Machinery Co., Ltd.",쑤저우리다정밀기계 유한회사,company,虚构诉讼原告
+上海浦江商业银行,Shanghai Pujiang Commercial Bank,상하이푸장상업은행,company,虚构质权人
+Nordic Automation AB,Nordic Automation AB,Nordic Automation AB,company,虚构海外客户，名称不翻译
+甲方,Party A,갑,legal,
+乙方,Party B,을,legal,
+人民币,RMB,위안(CNY),finance,金额单位“元”对应 위안
+股权转让协议,Share Purchase Agreement,주식양수도계약,legal,
+先决条件,conditions precedent,선행조건,legal,
+交割,Completion,거래종결,legal,
+注册资本,registered capital,등록자본,legal,
+法定代表人,legal representative,법정대표자,legal,
+统一社会信用代码,Unified Social Credit Code,통일사회신용코드,legal,
+营业执照,Business License,영업집조(사업자등록증),legal,
+公司章程,Articles of Association,정관,legal,
+股东名册,Register of Shareholders,주주명부,legal,
+股权质押,equity pledge,지분 질권,legal,
+对外担保,external guarantee,대외보증,legal,
+关联交易,related-party transaction,특수관계자 거래,finance,
+民事判决书,Civil Judgment,민사판결문,legal,
+行政处罚决定书,Administrative Penalty Decision,행정처분결정서,legal,
+罚款,fine,과태료(벌금),legal,
+审计报告,Audit Report,감사보고서,finance,
+保留意见,qualified opinion,한정의견,finance,
+营业收入,Revenue,매출액,finance,
+净利润,Net profit,순이익,finance,
+总资产,Total assets,총자산,finance,
+总负债,Total liabilities,총부채,finance,
+高新技术企业证书,High-tech Enterprise Certificate,하이테크기업 인증서,legal,
+控制权变更,change of control,경영권 변경,legal,
+尽职调查,due diligence,실사,legal,
+违约金,liquidated damages,위약금,legal,

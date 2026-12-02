@@ -1,0 +1,92 @@
+{
+ "glossary_version": "ff4e1be1",
+ "target_lang": "ko",
+ "blocks": {
+  "b0001": {
+   "src_hash": "24f8b0135e",
+   "status": "done",
+   "text": "영업집조",
+   "flags": [
+    "术语未按术语表翻译：营业执照 → 应为「영업집조(사업자등록증)」"
+   ],
+   "provider": "ollama"
+  },
+  "b0002": {
+   "src_hash": "953df56f26",
+   "status": "done",
+   "text": "통일사회신용코드: 91310115MA1H8K2XoP",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0003": {
+   "src_hash": "11f59c277e",
+   "status": "done",
+   "text": "이름: 상하이항위안스마트테크 유한회사",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0004": {
+   "src_hash": "f5cdfa5f5a",
+   "status": "done",
+   "text": "유형: 한정책임회사",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0005": {
+   "src_hash": "4605a2a59d",
+   "status": "done",
+   "text": "법정대표자: 장웨이명",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0006": {
+   "src_hash": "e7721840c2",
+   "status": "done",
+   "text": "등록자본: 위안(CNY) 5,000만 원 정",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0007": {
+   "src_hash": "0b9528100b",
+   "status": "done",
+   "text": "설립일자: 2019년 05월 20일",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0008": {
+   "src_hash": "77aa80d67b",
+   "status": "done",
+   "text": "영업기간: 2019년 05월 20일부터 2049년 05월 19일까지",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0009": {
+   "src_hash": "e7059f2b0c",
+   "status": "done",
+   "text": "주소: 상하이시 푸동신구 시범로 88번지",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0010": {
+   "src_hash": "1304ee90ce",
+   "status": "done",
+   "text": "등록기관: 시범시장감독국 (가상)",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0011": {
+   "src_hash": "2afc372075",
+   "status": "done",
+   "text": "발급일자: 2026년 01월 10일",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0012": {
+   "src_hash": "59ced85fc5",
+   "status": "done",
+   "text": "가상 연습 자료는 과제용으로만 사용됩니다",
+   "flags": [],
+   "provider": "ollama"
+  }
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "currency": "KRW",
+ "note": "仅为示意的虚构费率",
+ "hours_per_week": 40,
+ "rates": {
+  "Partner": 900000,
+  "Director": 650000,
+  "Manager": 450000,
+  "Analyst": 250000
+ },
+ "hours": {
+  "Partner": 12,
+  "Director": 40,
+  "Manager": 80,
+  "Analyst": 120
+ }
+}

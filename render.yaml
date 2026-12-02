@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: doc-agent-demo
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: AGENT_MODE
+        value: demo
+      - key: PUBLIC_DEMO
+        value: "1"

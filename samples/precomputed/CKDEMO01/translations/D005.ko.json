@@ -1,0 +1,134 @@
+{
+ "glossary_version": "ff4e1be1",
+ "target_lang": "ko",
+ "blocks": {
+  "b0001": {
+   "src_hash": "e07cf77a7a",
+   "status": "done",
+   "text": "상하이시 항천구 인민법원 (가상)",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0002": {
+   "src_hash": "76a4e417b9",
+   "status": "done",
+   "text": "민사판결문",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0003": {
+   "src_hash": "d0d6116869",
+   "status": "done",
+   "text": "(2025)沪0199민초12345호",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0004": {
+   "src_hash": "9aa222f731",
+   "status": "done",
+   "text": "원고: 쑤저우리다정밀기계 유한회사, 주소: 쑤저우시 예시구 산업로 18번지.",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0005": {
+   "src_hash": "27e4051121",
+   "status": "done",
+   "text": "피고: 상하이항위안스마트테크 유한회사, 주소: 상하이시 푸동신구 예시로 88번지.",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0006": {
+   "src_hash": "d0744a08e4",
+   "status": "done",
+   "text": "사건의 성격: 매매계약 분쟁.",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0007": {
+   "src_hash": "efef3357c5",
+   "status": "done",
+   "text": "원고인 쑤저우리다정밀기계 유한회사가 피고인 상하이항위안스마트테크 유한회사를 상대로 매매계약 분쟁 소송을 제기한 사건에 대해, 본원은 2025년 3월 12일 사건을 접수한 후, 법적 절차에 따라 일반 절차를 적용하여 공개 재판을 진행하였다.",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0008": {
+   "src_hash": "3b40287591",
+   "status": "done",
+   "text": "원고는 주장하며, 2024년 양 당사자 간에 정밀 부품 매매 계약을 체결하였으며, 원고는 계약에 따라 물품을 전부 납품하였으나, 피고는 계약에 따라 납품금을 지급하지 않았다고 주장하며, 피고에게 납품금 및 지연금 이자를 지급하도록 판결을 요청한다.",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0009": {
+   "src_hash": "522252a916",
+   "status": "done",
+   "text": "피고는 변론하며, 일부 물품에 품질 문제가 존재하며, 전체 납품금을 지급하지 않겠다고 반박한다.",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0010": {
+   "src_hash": "bae527b068",
+   "status": "done",
+   "text": "본원은 판단하며, 원고가 제출한 물품 수령 증빙, 검수 기록 등 증거는 물품이 전부 납품되었음을 입증하며, 피고는 품질 이의가 성립된다는 증거를 충분히 제출하지 못하였다.",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0011": {
+   "src_hash": "2853f231a4",
+   "status": "done",
+   "text": "판결은 다음과 같다:",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0012": {
+   "src_hash": "a4466110ac",
+   "status": "done",
+   "text": "1. 피고인 상하이항위안스마트테크 유한회사는 본 판결이 효력 발생한 날로부터 10일 이내에 원고인 쑤저우리다정밀기계 유한회사에게 위안(CNY) 1,280만 원을 지급한다.",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0013": {
+   "src_hash": "1ae9747fe6",
+   "status": "done",
+   "text": "2. 피고인 상하이항위안스마트테크 유한회사는 본 판결이 효력 발생한 날로부터 10일 이내에 원고인 쑤저우리다정밀기계 유한회사에게 지연금 이자를 지급하며, 이자는 위안(CNY) 1,280만 원을 기준으로 산정한다.",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0014": {
+   "src_hash": "61c18f309b",
+   "status": "done",
+   "text": "3. 원고인 쑤저우리다정밀기계 유한회사의 기타 소송요구는 기각한다.",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0015": {
+   "src_hash": "b1bfa6eff0",
+   "status": "done",
+   "text": "사건受理비 위안(CNY) 98,000원은 피고인 상하이항위안스마트테크 유한회사가 부담한다.",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0016": {
+   "src_hash": "9b637d600b",
+   "status": "done",
+   "text": "본 판결에 불복하는 경우, 판결서가 송달된 날로부터 15일 이내에 본원에 항소장을 제출할 수 있다.",
+   "flags": [
+    "否定表达可能丢失"
+   ],
+   "provider": "ollama"
+  },
+  "b0017": {
+   "src_hash": "7b65d84fc2",
+   "status": "done",
+   "text": "2025년 9월 18일",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0018": {
+   "src_hash": "42c072ea6f",
+   "status": "done",
+   "text": "【가상 교육용 자료, 과제용에만 사용】",
+   "flags": [],
+   "provider": "ollama"
+  }
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "glossary_version": "ff4e1be1",
+ "target_lang": "ko",
+ "blocks": {
+  "b0001": {
+   "src_hash": "7cad37334e",
+   "status": "done",
+   "text": "상하이항위안스마트테크 유한회사 정관",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0002": {
+   "src_hash": "9ac0f677e2",
+   "status": "done",
+   "text": "第一条 회사명: 상하이항위안스마트테크 유한회사.",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0003": {
+   "src_hash": "e68a68a2d0",
+   "status": "done",
+   "text": "第二条 회사의 등록자본은 위안(CNY) 6,000만 원이다.",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0004": {
+   "src_hash": "737638c03a",
+   "status": "done",
+   "text": "第三条 주주 및 출자: 항저우위안차오투자조합은 위안(CNY) 3,600만 원을 출자하며 60%의 지분을 보유하고 있으며, 닝보헝신기업관리 유한회사는 위안(CNY) 1,500만 원을 출자하며 25%의 지분을 보유하고 있고, 상하이항위안퉁신경영관리조합은 위안(CNY) 900만 원을 출자하며 15%의 지분을 보유한다.",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0005": {
+   "src_hash": "6e1f2828ba",
+   "status": "done",
+   "text": "第四条 법정대표자: 장위명.",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0006": {
+   "src_hash": "a10f9d67f1",
+   "status": "done",
+   "text": "第五条 주주가 주주 외의 사람에게 주식을 양도하려는 경우, 다른 주주는 과반수의 동의를 받아야 하며, 다른 주주는 동일한 조건에서 우선 구매권을 갖는다.",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0007": {
+   "src_hash": "09fb13cddd",
+   "status": "done",
+   "text": "第六条 본 정관은 2019년 5월 10일부터 효력이 발생한다.",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0008": {
+   "src_hash": "42c072ea6f",
+   "status": "done",
+   "text": "【수업 과제를 위한 가상 시연 자료입니다.】",
+   "flags": [],
+   "provider": "ollama"
+  }
+ }
+}

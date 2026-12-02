@@ -1,0 +1,101 @@
+{
+ "glossary_version": "ff4e1be1",
+ "target_lang": "ko",
+ "blocks": {
+  "b0001": {
+   "src_hash": "07cb2bd950",
+   "status": "done",
+   "text": "감사보고서",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0002": {
+   "src_hash": "adbc8a6ab4",
+   "status": "done",
+   "text": "항천회계법인(특수일반합자회사)(가상) 보고번호: 항감字第〔2025〕제018호",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0003": {
+   "src_hash": "d5a84e2493",
+   "status": "done",
+   "text": "상하이항위안스마트테크 유한회사 전체 주주에게:",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0004": {
+   "src_hash": "5b81e50462",
+   "status": "done",
+   "text": "일, 한정의견",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0005": {
+   "src_hash": "4217eb67a1",
+   "status": "done",
+   "text": "우리는 상하이항위안스마트테크 유한회사(이하 '회사')의 재무제표를 감사하였으며, 이는 2024년 12월 31일의 자산부채표, 2024년도의 손익계산서, 현금흐름표 및 재무제표부속비고를 포함합니다.",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0006": {
+   "src_hash": "517458e872",
+   "status": "done",
+   "text": "우리는 '한정의견의 근거' 부분에서 언급된 사항이 발생할 수 있는 영향을 제외하고, 첨부된 재무제표는 기업회계기준에 따라 모든 중요 측면에서 적절하게 작성된다고 판단합니다.",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0007": {
+   "src_hash": "040122abfc",
+   "status": "done",
+   "text": "이, 한정의견의 근거",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0008": {
+   "src_hash": "c043134864",
+   "status": "done",
+   "text": "2024년 12월 31일 기준, 회사의 매출채권 잔액은 위안 8,600만 원이며, 그 중 3년 이상의 기간을 초과하는 금액은 위안 1,900만 원이고, 회사는 이에 대해 부채상각비를计提하지 않았습니다. 우리는 해당 매출채권의 회수 가능성을 판단할 수 있는 충분하고 적절한 감사 증거를 확보하지 못했습니다.",
+   "flags": [
+    "术语未按术语表翻译：人民币 → 应为「위안(CNY)」"
+   ],
+   "provider": "ollama"
+  },
+  "b0009": {
+   "src_hash": "94194411d7",
+   "status": "done",
+   "text": "삼, 핵심 재무 데이터",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0010": {
+   "src_hash": "9bb079b4f0",
+   "status": "done",
+   "text": "2024년도 매출액은 위안 3.2억 원, 순이익은 위안 2,850만 원이며, 2024년 12월 31일 총자산은 위안 4.1억 원, 총부채는 위안 2.36억 원입니다.",
+   "flags": [
+    "术语未按术语表翻译：人民币 → 应为「위안(CNY)」"
+   ],
+   "provider": "ollama"
+  },
+  "b0011": {
+   "src_hash": "1a29c76f5a",
+   "status": "done",
+   "text": "이 보고서는 회사 주주 및 인수 의향자들이 실사 수행할 때만 사용할 수 있습니다.",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0012": {
+   "src_hash": "d3b765e8b1",
+   "status": "done",
+   "text": "2025년 4월 20일",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0013": {
+   "src_hash": "42c072ea6f",
+   "status": "done",
+   "text": "【가상 교육용 자료, 과제용에만 사용됩니다】",
+   "flags": [],
+   "provider": "ollama"
+  }
+ }
+}

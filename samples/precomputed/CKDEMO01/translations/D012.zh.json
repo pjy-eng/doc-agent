@@ -1,0 +1,104 @@
+{
+ "glossary_version": "ff4e1be1",
+ "target_lang": "zh",
+ "blocks": {
+  "b0001": {
+   "src_hash": "f89f1c3f76",
+   "status": "done",
+   "text": "尽职调查请求书",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0002": {
+   "src_hash": "93695138ee",
+   "status": "done",
+   "text": "委托方：韩光投资株式会社（韩国私募投资管理公司，虚构公司）",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0003": {
+   "src_hash": "11aa7f4ff5",
+   "status": "done",
+   "text": "收件方：外部尽职调查顾问团队",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0004": {
+   "src_hash": "3866074148",
+   "status": "done",
+   "text": "请求日期：2026年11月18日",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0005": {
+   "src_hash": "d7fbba8acd",
+   "status": "done",
+   "text": "目标公司：上海恒远智能科技有限公司",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0006": {
+   "src_hash": "ed87525259",
+   "status": "done",
+   "text": "交易概要：委托方正在评估收购目标公司60%股权的方案，并在收购前请求进行尽职调查。",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0007": {
+   "src_hash": "70b4006bfa",
+   "status": "done",
+   "text": "调查范围如下：",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0008": {
+   "src_hash": "d36295c751",
+   "status": "done",
+   "text": "(1) 股权：请确认股东构成、持股比例及股权质押情况。",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0009": {
+   "src_hash": "9bc1661ca8",
+   "status": "done",
+   "text": "(2) 财务：请确认最近两个财年审计报告与管理层说明文件中的营业收入是否一致。",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0010": {
+   "src_hash": "2d09aac0ae",
+   "status": "done",
+   "text": "(3) 运营：请确认主要供应合同及与控制权变更相关的条款。",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0011": {
+   "src_hash": "8338106101",
+   "status": "done",
+   "text": "(4) 诉讼：请确认正在进行或已判决的民事诉讼及其判决金额。",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0012": {
+   "src_hash": "2b4cfdd812",
+   "status": "done",
+   "text": "(5) 合规：请确认行政处罚记录及许可与证书的有效期。",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0013": {
+   "src_hash": "97cc30a828",
+   "status": "done",
+   "text": "回复期限：请于2026年12月15日前提交首次尽职调查摘要。",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0014": {
+   "src_hash": "7e544f48ab",
+   "status": "done",
+   "text": "※ 本文件为过程演示用虚拟资料。",
+   "flags": [],
+   "provider": "ollama"
+  }
+ }
+}

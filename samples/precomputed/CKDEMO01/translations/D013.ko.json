@@ -1,0 +1,48 @@
+{
+ "glossary_version": "ff4e1be1",
+ "target_lang": "ko",
+ "blocks": {
+  "b0001": {
+   "src_hash": "27897bef44",
+   "status": "done",
+   "text": "특수관계자 거래 설명",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0002": {
+   "src_hash": "39cfb7ac33",
+   "status": "done",
+   "text": "외부 인수 조사 컨설턴트 팀에게",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0003": {
+   "src_hash": "4cf76e2844",
+   "status": "done",
+   "text": "일자: 2026년 11월 26일",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0004": {
+   "src_hash": "da9e5fc833",
+   "status": "done",
+   "text": "2025년도에, 목표 기업은 특수관계자인 닝보헝신기업관리 유한회사 및 그가 통제하는 기업으로부터 원자재 및 외주 가공 서비스를 구매하였으며, 관련 구매 금액은 위안(CNY) 5,600만 원으로, 해당 연도 총 구매 금액의 35%를 차지합니다.",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0005": {
+   "src_hash": "cc78b733e8",
+   "status": "done",
+   "text": "특수관계자 거래의 가격은 동일한 비특수관계자 공급업체의 견적을 참조하여 결정되었으며, 독립 제3자 평가를 받지 않았습니다.",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0006": {
+   "src_hash": "42c072ea6f",
+   "status": "done",
+   "text": "【수업 과제용 가상 시연 자료입니다】",
+   "flags": [],
+   "provider": "ollama"
+  }
+ }
+}

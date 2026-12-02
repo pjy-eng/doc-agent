@@ -1,0 +1,98 @@
+[
+{
+"block_id": "b0001",
+"order": 1,
+"text": "上海恒远智能科技有限公司股东名册",
+"kind": "ocr_block",
+"page": 1,
+"paragraph_index": null,
+"table_pos": null,
+"source": "ocr",
+"ocr_confidence": 0.9140335953846155,
+"lang": "zh"
+},
+{
+"block_id": "b0002",
+"order": 2,
+"text": "截至2026年10月31日",
+"kind": "ocr_block",
+"page": 1,
+"paragraph_index": null,
+"table_pos": null,
+"source": "ocr",
+"ocr_confidence": 0.9136973871428572,
+"lang": "zh"
+},
+{
+"block_id": "b0003",
+"order": 3,
+"text": "序号股东名称认缴出资额 (万元) 持股比例",
+"kind": "ocr_block",
+"page": 1,
+"paragraph_index": null,
+"table_pos": null,
+"source": "ocr",
+"ocr_confidence": 0.848901544,
+"lang": "zh"
+},
+{
+"block_id": "b0004",
+"order": 4,
+"text": "1杭州远桥投资合伙企业 (有限合伙) 3,600 60%",
+"kind": "ocr_block",
+"page": 1,
+"paragraph_index": null,
+"table_pos": null,
+"source": "ocr",
+"ocr_confidence": 0.90262881,
+"lang": "zh"
+},
+{
+"block_id": "b0005",
+"order": 5,
+"text": "2宁波恒信企业管理有限公司1,500 25%",
+"kind": "ocr_block",
+"page": 1,
+"paragraph_index": null,
+"table_pos": null,
+"source": "ocr",
+"ocr_confidence": 0.927612786,
+"lang": "zh"
+},
+{
+"block_id": "b0006",
+"order": 6,
+"text": "3上海恒远同心企业管理合伙企业 (有限合伙) 900 15%",
+"kind": "ocr_block",
+"page": 1,
+"paragraph_index": null,
+"table_pos": null,
+"source": "ocr",
+"ocr_confidence": 0.8633311181250001,
+"lang": "zh"
+},
+{
+"block_id": "b0007",
+"order": 7,
+"text": "合计6,000 100%",
+"kind": "ocr_block",
+"page": 1,
+"paragraph_index": null,
+"table_pos": null,
+"source": "ocr",
+"ocr_confidence": 0.9340887199999999,
+"lang": "zh"
+},
+{
+"block_id": "b0008",
+"order": 8,
+"text": "虚构演示资料仅用于课程作业",
+"kind": "ocr_block",
+"page": 1,
+"paragraph_index": null,
+"table_pos": null,
+"source": "ocr",
+"ocr_confidence": 0.9457887549999999,
+"lang": "zh"
+}
+]

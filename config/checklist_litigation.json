@@ -1,0 +1,77 @@
+{
+  "name": "演示清单 · 诉讼/仲裁准备（扩展模板，未经样例验证）",
+  "disclaimer": "扩展模板，仅示意如何配置其他业务场景；未经本项目样例验证，不是权威诉讼要求。",
+  "version": "template-0.1",
+  "items": [
+    {
+      "item_id": "L01",
+      "name": "争议合同",
+      "required": true,
+      "applicability": "applicable",
+      "accepted_categories": [
+        "contract"
+      ],
+      "keywords": []
+    },
+    {
+      "item_id": "L02",
+      "name": "往来函件/催告函",
+      "required": true,
+      "applicability": "applicable",
+      "accepted_categories": [
+        "correspondence"
+      ],
+      "keywords": []
+    },
+    {
+      "item_id": "L03",
+      "name": "当事方主体证明",
+      "required": true,
+      "applicability": "applicable",
+      "accepted_categories": [
+        "entity_cert"
+      ],
+      "keywords": []
+    },
+    {
+      "item_id": "L04",
+      "name": "损失/付款凭证",
+      "required": true,
+      "applicability": "applicable",
+      "accepted_categories": [
+        "financial"
+      ],
+      "keywords": []
+    }
+  ],
+  "expiry_rule": {
+    "applies_to_categories": [
+      "entity_cert"
+    ],
+    "severity": "medium"
+  },
+  "discrepancy_amount_types": [
+    "transaction_price"
+  ],
+  "discrepancy_date_types": [
+    "signing"
+  ],
+  "knowledge_basis": {
+    "owner": "知识管理员（课程演示）",
+    "source": "对应项目/客户类型的资料要求模板；实际部署需接入本机构的尽调手册、客户委托范围、保险承保规则或律所业务指引。",
+    "version": "template-0.1",
+    "updated_at": "2026-12-02",
+    "scope": "演示清单 · 诉讼/仲裁准备（扩展模板，未经样例验证）",
+    "method": "按资料类别、文件名/标题关键词和会计年度匹配；条件适用项需人工确认；证照有效期结合已核实日期判断；人工确认优先显示。",
+    "caveat": "演示规则只用于说明如何按客户背景选择核对项，不代表任何机构的正式标准；条件适用项需人工确认，且清单命中不证明客户资料已全部齐备。",
+    "selection_key": "engagement_scope + client_type + target_industry + target_jurisdiction",
+    "required_context": [
+      "客户/委托方类型",
+      "目标公司行业与注册地",
+      "交易/服务范围",
+      "财务期间",
+      "客户或机构规则库编号"
+    ],
+    "context_source": "案件立项字段（委托方类型、行业、法域和范围）+ 当前内置演示规则；正式使用前需由知识管理员接入并校验本机构/客户的手册和规则库。"
+  }
+}

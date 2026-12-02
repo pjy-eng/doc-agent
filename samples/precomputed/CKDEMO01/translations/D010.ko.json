@@ -1,0 +1,95 @@
+{
+ "glossary_version": "ff4e1be1",
+ "target_lang": "ko",
+ "blocks": {
+  "b0001": {
+   "src_hash": "2ac8fd8a4e",
+   "status": "done",
+   "text": "상하이항위안스마트테크 유한회사",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0002": {
+   "src_hash": "39e82247b4",
+   "status": "done",
+   "text": "행정처분결정서",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0003": {
+   "src_hash": "62a140b460",
+   "status": "done",
+   "text": "항위안벌〔2025〕88호",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0004": {
+   "src_hash": "6e0476aed5",
+   "status": "done",
+   "text": "당사자: 상하이항위안스마트테크 유한회사",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0005": {
+   "src_hash": "e7059f2b0c",
+   "status": "done",
+   "text": "주소: 상하이시 푸동신구 예시로 88번지",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0006": {
+   "src_hash": "2ea93e7d26",
+   "status": "done",
+   "text": "사실: 조사 결과, 당사자가 상하이시 푸동신구 예시로 88번지에 위치한 생산공장의 폐기물 처리 장치는 2025년 8월 점검 기간 동안 정상적으로 작동하지 않았으며, 폐기물 배출 모니터링 데이터가 허용 한도를 초과하였다.",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0007": {
+   "src_hash": "c9c0186ac4",
+   "status": "done",
+   "text": "처벌 근거: 관련 환경보호 관리 규정(본 가상 문서는 구체적인 조항을 인용하지 않음).",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0008": {
+   "src_hash": "92306a8c30",
+   "status": "done",
+   "text": "처벌 결정: 당사자에게 위와 같은 행위를 즉시 수정하도록 명령하며, 위안(CNY) 45만 원의 과태료(벌금)를 부과한다.",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0009": {
+   "src_hash": "eccb69143d",
+   "status": "done",
+   "text": "이행 방식: 당사자는 본 결정서를 받은 날로부터 15일 이내에 과태료를 납부하여야 한다. 지체된 경우, 법적으로 추가 과태료가 부과된다.",
+   "flags": [
+    "否定表达可能丢失",
+    "术语未按术语表翻译：罚款 → 应为「과태료(벌금)」"
+   ],
+   "provider": "ollama"
+  },
+  "b0010": {
+   "src_hash": "931290b324",
+   "status": "done",
+   "text": "본 처벌 결정에 불복하는 경우, 본 결정서를 받은 날로부터 60일 이내에 행정심판을 신청할 수 있다.",
+   "flags": [
+    "否定表达可能丢失"
+   ],
+   "provider": "ollama"
+  },
+  "b0011": {
+   "src_hash": "1cd11e5112",
+   "status": "done",
+   "text": "2025년 11월 6일",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0012": {
+   "src_hash": "42c072ea6f",
+   "status": "done",
+   "text": "【가상 교육 자료로, 과제용에만 사용】",
+   "flags": [],
+   "provider": "ollama"
+  }
+ }
+}

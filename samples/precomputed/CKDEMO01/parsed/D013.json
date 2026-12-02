@@ -1,0 +1,74 @@
+[
+{
+"block_id": "b0001",
+"order": 1,
+"text": "关联交易说明",
+"kind": "paragraph",
+"page": null,
+"paragraph_index": 1,
+"table_pos": null,
+"source": "docx",
+"ocr_confidence": null,
+"lang": "zh"
+},
+{
+"block_id": "b0002",
+"order": 2,
+"text": "致：外部尽调顾问团队",
+"kind": "paragraph",
+"page": null,
+"paragraph_index": 2,
+"table_pos": null,
+"source": "docx",
+"ocr_confidence": null,
+"lang": "zh"
+},
+{
+"block_id": "b0003",
+"order": 3,
+"text": "日期：2026年11月26日",
+"kind": "paragraph",
+"page": null,
+"paragraph_index": 3,
+"table_pos": null,
+"source": "docx",
+"ocr_confidence": null,
+"lang": "zh"
+},
+{
+"block_id": "b0004",
+"order": 4,
+"text": "2025年度，目标公司向关联方宁波恒信企业管理有限公司及其控制的企业采购原材料和外协加工服务，关联采购金额为人民币5,600万元，占当年采购总额的35%。",
+"kind": "paragraph",
+"page": null,
+"paragraph_index": 4,
+"table_pos": null,
+"source": "docx",
+"ocr_confidence": null,
+"lang": "zh"
+},
+{
+"block_id": "b0005",
+"order": 5,
+"text": "关联交易定价参照同类非关联供应商报价确定，未经独立第三方评估。",
+"kind": "paragraph",
+"page": null,
+"paragraph_index": 5,
+"table_pos": null,
+"source": "docx",
+"ocr_confidence": null,
+"lang": "zh"
+},
+{
+"block_id": "b0006",
+"order": 6,
+"text": "【虚构演示资料，仅用于课程作业】",
+"kind": "paragraph",
+"page": null,
+"paragraph_index": 6,
+"table_pos": null,
+"source": "docx",
+"ocr_confidence": null,
+"lang": "zh"
+}
+]

@@ -1,0 +1,173 @@
+{
+  "name": "演示尽调清单 · 跨境股权投资",
+  "disclaimer": "本清单为课程演示用的可配置示例，不是权威法律标准，也不构成法律意见；实际案件的材料要求由专业人员确定。",
+  "version": "demo-1.0",
+  "items": [
+    {
+      "item_id": "C01",
+      "name": "股权转让/投资协议",
+      "description": "交易主协议（含价款、交割、先决条件）",
+      "required": true,
+      "applicability": "applicable",
+      "accepted_categories": [
+        "contract"
+      ],
+      "keywords": [
+        "股权转让协议",
+        "Share Purchase Agreement",
+        "投资协议",
+        "Equity Transfer Agreement"
+      ]
+    },
+    {
+      "item_id": "C02",
+      "name": "目标公司营业执照",
+      "description": "目标公司主体资格证明",
+      "required": true,
+      "applicability": "applicable",
+      "accepted_categories": [
+        "entity_cert"
+      ],
+      "keywords": [
+        "营业执照",
+        "Business License"
+      ]
+    },
+    {
+      "item_id": "C03",
+      "name": "目标公司章程",
+      "description": "现行有效的公司章程",
+      "required": true,
+      "applicability": "applicable",
+      "accepted_categories": [
+        "entity_cert",
+        "other",
+        "pending_manual"
+      ],
+      "keywords": [
+        "章程",
+        "Articles of Association"
+      ]
+    },
+    {
+      "item_id": "C04",
+      "name": "股东名册/股权结构证明",
+      "description": "用于核对持股比例",
+      "required": true,
+      "applicability": "applicable",
+      "accepted_categories": [
+        "entity_cert",
+        "other",
+        "pending_manual"
+      ],
+      "keywords": [
+        "股东名册",
+        "Register of Members",
+        "股权结构"
+      ]
+    },
+    {
+      "item_id": "C05",
+      "name": "目标公司近一年财务报表",
+      "description": "管理层报表或审计报告",
+      "required": true,
+      "applicability": "applicable",
+      "accepted_categories": [
+        "financial"
+      ],
+      "keywords": []
+    },
+    {
+      "item_id": "C06",
+      "name": "买方主体存续证明",
+      "description": "Certificate of Good Standing / Incumbency",
+      "required": true,
+      "applicability": "applicable",
+      "accepted_categories": [
+        "entity_cert"
+      ],
+      "keywords": [
+        "Good Standing",
+        "存续证明",
+        "Incumbency"
+      ]
+    },
+    {
+      "item_id": "C07",
+      "name": "交易批准文件（股东会/董事会决议）",
+      "description": "同意本次转让的内部决议",
+      "required": true,
+      "applicability": "applicable",
+      "accepted_categories": [
+        "contract",
+        "entity_cert",
+        "other",
+        "pending_manual"
+      ],
+      "keywords": [
+        "决议",
+        "Resolution"
+      ]
+    },
+    {
+      "item_id": "C08",
+      "name": "外商投资信息报告回执",
+      "description": "是否适用取决于交易结构，需专业人员确认",
+      "required": true,
+      "applicability": "manual",
+      "accepted_categories": [
+        "entity_cert",
+        "other",
+        "correspondence",
+        "pending_manual"
+      ],
+      "keywords": [
+        "外商投资信息报告",
+        "FDI report"
+      ]
+    },
+    {
+      "item_id": "C09",
+      "name": "往来函件",
+      "description": "对方律师/客户的函件（可选，不计入完整度分母）",
+      "required": false,
+      "applicability": "applicable",
+      "accepted_categories": [
+        "correspondence"
+      ],
+      "keywords": []
+    }
+  ],
+  "expiry_rule": {
+    "applies_to_categories": [
+      "entity_cert"
+    ],
+    "severity": "high"
+  },
+  "discrepancy_amount_types": [
+    "transaction_price",
+    "registered_capital"
+  ],
+  "discrepancy_date_types": [
+    "signing",
+    "closing"
+  ],
+  "knowledge_basis": {
+    "owner": "知识管理员（课程演示）",
+    "source": "对应项目/客户类型的资料要求模板；实际部署需接入本机构的尽调手册、客户委托范围、保险承保规则或律所业务指引。",
+    "version": "demo-1.0",
+    "updated_at": "2026-12-02",
+    "scope": "演示尽调清单 · 跨境股权投资",
+    "method": "按资料类别、文件名/标题关键词和会计年度匹配；条件适用项需人工确认；证照有效期结合已核实日期判断；人工确认优先显示。",
+    "caveat": "演示规则只用于说明如何按客户背景选择核对项，不代表任何机构的正式标准；条件适用项需人工确认，且清单命中不证明客户资料已全部齐备。",
+    "selection_key": "engagement_scope + client_type + target_industry + target_jurisdiction",
+    "required_context": [
+      "客户/委托方类型",
+      "目标公司行业与注册地",
+      "交易/服务范围",
+      "财务期间",
+      "客户或机构规则库编号"
+    ],
+    "context_source": "案件立项字段（委托方类型、行业、法域和范围）+ 当前内置演示规则；正式使用前需由知识管理员接入并校验本机构/客户的手册和规则库。"
+  }
+}

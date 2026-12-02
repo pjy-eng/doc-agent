@@ -1,0 +1,15 @@
+# 运行时
+plotly>=5.20
+pydantic>=2.5
+pymupdf>=1.24        # PDF 文本层解析 + 页面渲染（OCR 和引用预览）
+pypdf>=4.0           # PDF 备用解析器（主解析器失败时的替代方案）
+python-docx>=1.1     # DOCX 段落/表格解析
+defusedxml>=0.7       # 安全解析 DOCX XML（替代解析器）
+pillow>=10.0
+numpy>=1.26
+scikit-learn>=1.4    # 人才库 TF-IDF 向量检索
+anthropic>=2.0       # 真实模型模式（Claude Messages API）
+python-dotenv>=1.0
+# 样例生成 / 测试
+reportlab>=4.0       # 生成虚构样例 PDF
+pytest>=8.0

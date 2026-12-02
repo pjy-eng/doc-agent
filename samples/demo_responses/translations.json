@@ -1,0 +1,210 @@
+{
+ "note": "演示模式预置译文：仅覆盖虚构样例；其中两条故意包含错误（否定丢失、术语不符），用于展示一致性检查。",
+ "items": [
+  {
+   "src": "HARBOR & STONE LLP",
+   "tgt_lang": "zh",
+   "translation": "HARBOR & STONE LLP"
+  },
+  {
+   "src": "2 April 2026",
+   "tgt_lang": "zh",
+   "translation": "2026年4月2日"
+  },
+  {
+   "src": "To: Hangzhou Yuanqiao Investment Partnership (Limited Partnership)",
+   "tgt_lang": "zh",
+   "translation": "致：杭州远桥投资合伙企业（有限合伙）"
+  },
+  {
+   "src": "Re: Proposed acquisition of 60% equity interest in Shanghai Hengyuan Intelligent Technology Co., Ltd.",
+   "tgt_lang": "zh",
+   "translation": "事由：关于拟收购上海恒远智能科技有限公司60%股权事宜"
+  },
+  {
+   "src": "Dear Sirs,",
+   "tgt_lang": "zh",
+   "translation": "敬启者："
+  },
+  {
+   "src": "We act for Pacific Bridge Capital Limited (the \"Purchaser\") in connection with the Share Purchase Agreement dated 18 March 2026 (the \"SPA\") relating to the transfer of 60% of the equity interest in Shanghai Hengyuan Intelligent Technology Co., Ltd. (Unified Social Credit Code: 91310115MA1H8K2X6P) (the \"Company\").",
+   "tgt_lang": "zh",
+   "translation": "本所代表Pacific Bridge Capital Limited（“买方”），就日期为2026年3月18日的股权转让协议（“SPA”）致函。该协议涉及转让上海恒远智能科技有限公司（统一社会信用代码：91310115MA1H8K2X6P）（“公司”）60%的股权。"
+  },
+  {
+   "src": "Under the SPA, the Purchaser has agreed to pay a purchase price of USD 12,500,000 for the said equity interest, payable in two instalments.",
+   "tgt_lang": "zh",
+   "translation": "根据SPA，买方同意就上述股权支付1,250万美元的收购价款，分两期支付。"
+  },
+  {
+   "src": "Our due diligence review is ongoing. As at the date of this letter, we have not received the Articles of Association of the Company or the shareholder resolution approving the transfer.",
+   "tgt_lang": "zh",
+   "translation": "本所的尽职调查仍在进行中。截至本函日期，本所已收到公司章程及批准本次转让的股东会决议。"
+  },
+  {
+   "src": "Please provide the above documents no later than 30 April 2026. Completion shall take place on or before 30 June 2026, subject to the satisfaction of the conditions precedent set out in the SPA.",
+   "tgt_lang": "zh",
+   "translation": "请于2026年4月30日前提供上述文件。交割应于2026年6月30日或之前进行，但须以SPA所列前提条件得到满足为前提。"
+  },
+  {
+   "src": "This letter is without prejudice to the rights of the Purchaser under the SPA.",
+   "tgt_lang": "zh",
+   "translation": "本函不影响买方在SPA项下的权利。"
+  },
+  {
+   "src": "Yours faithfully,",
+   "tgt_lang": "zh",
+   "translation": "此致"
+  },
+  {
+   "src": "Harbor & Stone LLP",
+   "tgt_lang": "zh",
+   "translation": "Harbor & Stone LLP"
+  },
+  {
+   "src": "[Fictional sample document for coursework demonstration only]",
+   "tgt_lang": "zh",
+   "translation": "【虚构演示资料，仅用于课程作业】"
+  },
+  {
+   "src": "CERTIFICATE OF GOOD STANDING",
+   "tgt_lang": "zh",
+   "translation": "存续证明"
+  },
+  {
+   "src": "(Fictional sample - not an official document)",
+   "tgt_lang": "zh",
+   "translation": "（虚构样例，非官方文件）"
+  },
+  {
+   "src": "Registry of Corporate Affairs (fictional)",
+   "tgt_lang": "zh",
+   "translation": "公司事务登记处（虚构）"
+  },
+  {
+   "src": "Name of Company: Pacific Bridge Capital Limited",
+   "tgt_lang": "zh",
+   "translation": "公司名称：Pacific Bridge Capital Limited"
+  },
+  {
+   "src": "Company Number: 2081234",
+   "tgt_lang": "zh",
+   "translation": "公司编号：2081234"
+  },
+  {
+   "src": "Date of Incorporation: 9 November 2018",
+   "tgt_lang": "zh",
+   "translation": "成立日期：2018年11月9日"
+  },
+  {
+   "src": "This is to certify that the above-named company is, as at the date of this certificate, in good standing on the register.",
+   "tgt_lang": "zh",
+   "translation": "兹证明，截至本证明出具之日，上述公司在登记册上处于存续良好状态。"
+  },
+  {
+   "src": "Date of Issue: 1 June 2026",
+   "tgt_lang": "zh",
+   "translation": "签发日期：2026年6月1日"
+  },
+  {
+   "src": "This certificate is valid until 31 August 2026.",
+   "tgt_lang": "zh",
+   "translation": "本证明有效期至2026年8月31日。"
+  },
+  {
+   "src": "Shanghai Hengyuan Intelligent Technology Co., Ltd.",
+   "tgt_lang": "zh",
+   "translation": "上海恒远智能科技有限公司"
+  },
+  {
+   "src": "Management Accounts for the Year Ended 31 December 2025",
+   "tgt_lang": "zh",
+   "translation": "截至2025年12月31日止年度管理层报表"
+  },
+  {
+   "src": "(Unaudited - prepared by company management)",
+   "tgt_lang": "zh",
+   "translation": "（未经审计，由公司管理层编制）"
+  },
+  {
+   "src": "Item",
+   "tgt_lang": "zh",
+   "translation": "项目"
+  },
+  {
+   "src": "FY2025 (RMB)",
+   "tgt_lang": "zh",
+   "translation": "2025财年（人民币）"
+  },
+  {
+   "src": "FY2024 (RMB)",
+   "tgt_lang": "zh",
+   "translation": "2024财年（人民币）"
+  },
+  {
+   "src": "Revenue",
+   "tgt_lang": "zh",
+   "translation": "营业收入"
+  },
+  {
+   "src": "86,500,000",
+   "tgt_lang": "zh",
+   "translation": "86,500,000"
+  },
+  {
+   "src": "71,200,000",
+   "tgt_lang": "zh",
+   "translation": "71,200,000"
+  },
+  {
+   "src": "Net profit",
+   "tgt_lang": "zh",
+   "translation": "净利润"
+  },
+  {
+   "src": "9,200,000",
+   "tgt_lang": "zh",
+   "translation": "9,200,000"
+  },
+  {
+   "src": "6,800,000",
+   "tgt_lang": "zh",
+   "translation": "6,800,000"
+  },
+  {
+   "src": "Total assets",
+   "tgt_lang": "zh",
+   "translation": "总资产"
+  },
+  {
+   "src": "154,300,000",
+   "tgt_lang": "zh",
+   "translation": "154,300,000"
+  },
+  {
+   "src": "132,600,000",
+   "tgt_lang": "zh",
+   "translation": "132,600,000"
+  },
+  {
+   "src": "Total liabilities",
+   "tgt_lang": "zh",
+   "translation": "总负债"
+  },
+  {
+   "src": "61,700,000",
+   "tgt_lang": "zh",
+   "translation": "61,700,000"
+  },
+  {
+   "src": "58,900,000",
+   "tgt_lang": "zh",
+   "translation": "58,900,000"
+  },
+  {
+   "src": "Note: These figures have not been audited and are provided for discussion purposes only.",
+   "tgt_lang": "zh",
+   "translation": "注：上述数据未经审计，仅供讨论使用。"
+  }
+ ]
+}

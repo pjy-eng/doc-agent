@@ -1,0 +1,98 @@
+[
+{
+"block_id": "b0001",
+"order": 1,
+"text": "高新技术企业证书",
+"kind": "paragraph",
+"page": 1,
+"paragraph_index": null,
+"table_pos": null,
+"source": "text_layer",
+"ocr_confidence": null,
+"lang": "zh"
+},
+{
+"block_id": "b0002",
+"order": 2,
+"text": "证书编号：GR202331000123（虚构）",
+"kind": "paragraph",
+"page": 1,
+"paragraph_index": null,
+"table_pos": null,
+"source": "text_layer",
+"ocr_confidence": null,
+"lang": "zh"
+},
+{
+"block_id": "b0003",
+"order": 3,
+"text": "企业名称：上海恒远智能科技有限公司",
+"kind": "paragraph",
+"page": 1,
+"paragraph_index": null,
+"table_pos": null,
+"source": "text_layer",
+"ocr_confidence": null,
+"lang": "zh"
+},
+{
+"block_id": "b0004",
+"order": 4,
+"text": "发证时间：2023年11月1日",
+"kind": "paragraph",
+"page": 1,
+"paragraph_index": null,
+"table_pos": null,
+"source": "text_layer",
+"ocr_confidence": null,
+"lang": "zh"
+},
+{
+"block_id": "b0005",
+"order": 5,
+"text": "有效期：三年",
+"kind": "paragraph",
+"page": 1,
+"paragraph_index": null,
+"table_pos": null,
+"source": "text_layer",
+"ocr_confidence": null,
+"lang": "zh"
+},
+{
+"block_id": "b0006",
+"order": 6,
+"text": "有效期至：2026年10月31日",
+"kind": "paragraph",
+"page": 1,
+"paragraph_index": null,
+"table_pos": null,
+"source": "text_layer",
+"ocr_confidence": null,
+"lang": "zh"
+},
+{
+"block_id": "b0007",
+"order": 7,
+"text": "发证机关：示例省高新技术企业认定管理机构（虚构）",
+"kind": "paragraph",
+"page": 1,
+"paragraph_index": null,
+"table_pos": null,
+"source": "text_layer",
+"ocr_confidence": null,
+"lang": "zh"
+},
+{
+"block_id": "b0008",
+"order": 8,
+"text": "【虚构演示资料，仅用于课程作业】",
+"kind": "paragraph",
+"page": 1,
+"paragraph_index": null,
+"table_pos": null,
+"source": "text_layer",
+"ocr_confidence": null,
+"lang": "zh"
+}
+]

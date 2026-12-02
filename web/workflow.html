@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6f9">
+  <title>人工流程 vs Agent 流程｜跨境尽调</title>
+  <style>
+    :root{color-scheme:light;--ink:#172a42;--muted:#60718a;--line:#dce3eb;--paper:#fff;--bg:#f4f6f9;--blue:#3468a8;--blue-soft:#eaf1fa;--amber:#a66617;--amber-soft:#fff4df;--green:#28785e;--green-soft:#eaf5ef;--focus:#1c65bd}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+    a{color:inherit}
+    .page{max-width:1440px;margin:0 auto;padding:28px clamp(16px,4vw,56px) 36px}
+    .topline{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:30px;color:var(--muted);font-size:14px}
+    .top-actions{display:flex;align-items:center;gap:12px}
+    .back{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600}
+    .back:hover{text-decoration:underline}
+    .demo-tag{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;white-space:nowrap}
+    .lang-switch{display:flex;gap:3px;padding:3px;border:1px solid var(--line);border-radius:999px;background:#fff}
+    .lang-switch button{padding:5px 10px;border:0;border-radius:999px;background:transparent;color:var(--muted);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+    .lang-switch button[aria-pressed="true"]{background:var(--ink);color:#fff}
+    .eyebrow{margin:0 0 10px;color:var(--blue);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+    h1{max-width:850px;margin:0;font-size:clamp(30px,4.2vw,52px);line-height:1.13;letter-spacing:-.035em}
+    .intro{max-width:820px;margin:16px 0 26px;color:var(--muted);font-size:18px}
+    .takeaway{display:flex;align-items:center;gap:12px;margin:0 0 24px;padding:14px 18px;border-left:4px solid var(--blue);background:var(--blue-soft);border-radius:0 12px 12px 0;font-size:17px;font-weight:650}
+    .takeaway span{color:var(--blue);font-size:13px;letter-spacing:.07em;white-space:nowrap}
+    .legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin:0 0 12px;color:var(--muted);font-size:14px}
+    .key{display:inline-flex;align-items:center;gap:8px}
+    .swatch{width:11px;height:11px;border-radius:3px;background:var(--amber)}
+    .swatch.agent{background:var(--blue)}
+    .swatch.human{background:var(--green)}
+    .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--paper);box-shadow:0 8px 24px #1734540b}
+    .flow{min-width:760px}
+    .head,.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,.72fr) minmax(0,1fr);align-items:stretch;gap:12px;padding:12px 16px}
+    .head{padding-top:18px;padding-bottom:14px;border-bottom:1px solid var(--line);color:var(--muted);font-size:13px;font-weight:750;letter-spacing:.04em}
+    .head div:last-child{color:var(--blue)}
+    .row{position:relative;min-height:94px;border-bottom:1px solid #edf0f4;transition:background .18s ease}
+    .row:last-child{border-bottom:0}
+    .row[aria-pressed="true"]{background:#f6f9fd}
+    .step-button{display:flex;width:100%;height:100%;min-height:68px;align-items:center;gap:13px;padding:11px 13px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);text-align:left;font:inherit;cursor:pointer;transition:border-color .18s,transform .18s,box-shadow .18s}
+    .step-button:hover{transform:translateY(-1px);box-shadow:0 4px 12px #17345410}
+    .step-button:focus-visible,.back:focus-visible{outline:3px solid #78a9e4;outline-offset:2px}
+    .step-button.manual{border-left:4px solid #c58a39}
+    .step-button.agent{border-left:4px solid var(--blue)}
+    .row[aria-pressed="true"] .step-button{border-color:#9db8dc;box-shadow:0 0 0 2px #3468a81a}
+    .num{display:grid;flex:0 0 32px;width:32px;height:32px;place-items:center;border-radius:50%;background:var(--bg);color:var(--muted);font-size:13px;font-weight:750}
+    .step-copy{min-width:0;overflow-wrap:anywhere}
+    .step-copy strong{display:block;font-size:16px;line-height:1.35}
+    .step-copy small{display:block;margin-top:4px;color:var(--muted);font-size:13px;line-height:1.35}
+    .pain{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 12px;border-radius:10px;background:var(--amber-soft);color:#744816;text-align:center;font-size:14px;font-weight:650}
+    .pain b{display:block;color:var(--amber);font-size:11px;letter-spacing:.06em}
+    .detail{display:grid;grid-template-columns:minmax(150px,.34fr) minmax(0,1fr);gap:14px;align-items:start;margin:16px 0 0;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:#fff}
+    .detail-label{color:var(--blue);font-size:13px;font-weight:750;letter-spacing:.06em}
+    .detail p{margin:0;color:var(--muted)}
+    .boundary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+    .boundary-item{padding:0 16px 0 0;border-right:1px solid var(--line)}
+    .boundary-item:last-child{border-right:0}
+    .boundary-item strong{display:block;margin-bottom:5px;font-size:15px}
+    .boundary-item p{margin:0;color:var(--muted);font-size:14px}
+    .human-note{margin-top:26px;padding:15px 18px;border:1px solid #cfe5d9;border-radius:12px;background:var(--green-soft);color:#215d49}
+    .human-note strong{color:#174d3a}
+    .footnote{margin:14px 0 0;color:var(--muted);font-size:13px}
+    .feature-title{margin:30px 0 12px;font-size:22px;letter-spacing:-.02em}
+    .feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .feature-card{padding:17px;border:1px solid var(--line);border-radius:14px;background:#fff}
+    .feature-card h3{margin:0 0 6px;font-size:16px}
+    .feature-card p{margin:0;color:var(--muted);font-size:14px}
+    .feature-visual{margin-top:12px;padding:12px;border-radius:9px;background:#f5f7fa;font-size:13px}
+    .reader-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .reader-pair>div{padding:9px;border-radius:7px;background:#fff}
+    .reader-pair>div:last-child{background:var(--blue-soft)}
+    .source-chip,.tag-chip{display:inline-block;margin-top:8px;padding:3px 7px;border-radius:999px;background:#e8edf3;color:#53647a;font-size:11px}
+    .highlight{background:#ffe7a8;color:#5c4210;font-weight:700}
+    .diff-list{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0}
+    .diff-list span{padding:5px 7px;border:1px solid var(--line);border-radius:7px;background:#fff;font-size:12px}
+    .email-preview{padding:9px;border-left:3px solid var(--blue);background:#fff;font-size:13px}
+    .feature-note{margin-top:8px!important;font-size:12px!important}
+    .network-mini{display:flex;align-items:center;justify-content:space-between;gap:5px;margin:10px 0}
+    .network-mini span{padding:6px;border:1px solid #cfdae6;border-radius:7px;background:#fff;font-size:11px;font-weight:700;text-align:center}
+    .risk-list{display:grid;gap:6px;margin-top:9px}
+    .risk-list span{font-size:12px;color:#745239}
+    .ops-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+    .load-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+    .load-chips span{padding:6px 9px;border-radius:8px;background:#f0f3f7;color:#4d6077;font-size:12px}
+    .knowledge-flow{display:flex;align-items:center;gap:7px;margin-top:12px}
+    .knowledge-flow span{flex:1;padding:8px 5px;border-radius:8px;background:var(--blue-soft);text-align:center;font-size:12px;font-weight:700}
+    .knowledge-flow span:nth-of-type(2){background:var(--green-soft);color:#215d49}
+    .knowledge-flow i{color:var(--blue);font-style:normal;font-weight:800}
+    @media(max-width:900px){.feature-grid{grid-template-columns:1fr 1fr}.feature-card:last-child{grid-column:1/-1}.flow{min-width:0}.head{display:none}.row{grid-template-columns:1fr;gap:7px}.pain{justify-content:flex-start;text-align:left}.pain span{display:flex;align-items:center;gap:8px}.pain b{flex:0 0 auto}}
+    @media(max-width:700px){.page{padding-top:18px}.topline{margin-bottom:22px}.intro{font-size:16px}.takeaway{align-items:flex-start;flex-direction:column;gap:4px;font-size:16px}.table-wrap{border-radius:12px}.head,.row{gap:6px;padding-right:8px;padding-left:8px}.flow{min-width:0}.head,.row{grid-template-columns:minmax(0,1fr) 116px minmax(0,1fr)}.head{font-size:11px}.step-button{gap:6px;padding:7px}.num{flex-basis:26px;width:26px;height:26px;font-size:11px}.step-copy strong{font-size:12px}.step-copy small{font-size:11px}.pain{font-size:11px;padding:6px}.pain b{font-size:10px}.detail{grid-template-columns:1fr;gap:6px}.boundary{grid-template-columns:1fr;gap:12px}.boundary-item{padding:0 0 12px;border-right:0;border-bottom:1px solid var(--line)}.boundary-item:last-child{border-bottom:0;padding-bottom:0}.demo-tag{display:none}.feature-grid,.ops-grid{grid-template-columns:1fr}.feature-card:last-child{grid-column:auto}.knowledge-flow{gap:4px}.knowledge-flow span{font-size:11px;padding:7px 3px}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <main class="page">
+    <nav class="topline" aria-label="页面导航">
+      <a class="back" href="/" data-i18n="back">← 返回尽调原型</a>
+      <div class="top-actions"><span class="demo-tag" data-i18n="demoTag">汇报展示 · 流程原型</span><div class="lang-switch" role="group" aria-label="语言切换"><button type="button" data-lang="zh" aria-pressed="true">中文</button><button type="button" data-lang="ko" aria-pressed="false">한국어</button></div></div>
+    </nav>
+    <header>
+      <p class="eyebrow">CROSS-BORDER DUE DILIGENCE</p>
+      <h1 data-i18n="title">从人工逐份处理<br>到 Agent 辅助尽调</h1>
+      <p class="intro" data-i18n="intro">对照同一个案件的工作方式：Agent 接手重复整理、追踪和检索，让团队把时间放在核实事实与专业判断上。</p>
+      <div class="takeaway"><span data-i18n="coreLabel">核心变化</span><span data-i18n="coreText">系统整理资料与依据；负责人核实、决策并审批。</span></div>
+    </header>
+    <div class="legend" aria-label="流程图图例">
+      <span class="key"><i class="swatch" aria-hidden="true"></i><span data-i18n="legendManual">无 Agent：人工步骤</span></span>
+      <span class="key"><i class="swatch agent" aria-hidden="true"></i><span data-i18n="legendAgent">有 Agent：系统辅助</span></span>
+      <span class="key"><i class="swatch human" aria-hidden="true"></i><span data-i18n="legendHuman">人工确认保留</span></span>
+      <span data-i18n="legendClick">点击任一行，查看该环节的痛点说明</span>
+    </div>
+    <section class="table-wrap" aria-label="人工流程与 Agent 流程逐步对照">
+      <div class="flow">
+        <div class="head"><div data-i18n="colManual">没有 Agent｜人工处理</div><div data-i18n="colPain">对应痛点</div><div data-i18n="colAgent">有 Agent｜系统辅助</div></div>
+        <div class="row" data-step="0" aria-pressed="true">
+          <button class="step-button manual" type="button" aria-label="查看第 1 步：接收资料"><span class="num">01</span><span class="step-copy"><strong>从邮件、文件夹收资料</strong><small>来源分散，重复登记</small></span></button>
+          <div class="pain"><span><b>痛点 01</b>材料分散，找资料耗时</span></div>
+          <button class="step-button agent" type="button" aria-label="查看第 1 步：建立案件并上传"><span class="num">01</span><span class="step-copy"><strong>建立案件并集中上传</strong><small>资料归入同一案件</small></span></button>
+        </div>
+        <div class="row" data-step="1" aria-pressed="false">
+          <button class="step-button manual" type="button" aria-label="查看第 2 步：逐份整理"><span class="num">02</span><span class="step-copy"><strong>逐份打开、分类和翻译</strong><small>手工摘录文件重点</small></span></button>
+          <div class="pain"><span><b>痛点 02</b>重复劳动，长文件难读</span></div>
+          <button class="step-button agent" type="button" aria-label="查看第 2 步：解析资料"><span class="num">02</span><span class="step-copy"><strong>自动标注、翻译并归纳</strong><small>通过阅读器对照原文和译文</small></span></button>
+        </div>
+        <div class="row" data-step="2" aria-pressed="false">
+          <button class="step-button manual" type="button" aria-label="查看第 3 步：核对清单"><span class="num">03</span><span class="step-copy"><strong>人工对清单、找风险</strong><small>依据散落，容易漏看</small></span></button>
+          <div class="pain"><span><b>痛点 03</b>缺件和风险不易追溯</span></div>
+          <button class="step-button agent" type="button" aria-label="查看第 3 步：检查资料"><span class="num">03</span><span class="step-copy"><strong>风险分析、关系图和事件时间线</strong><small>关联主体、风险线索和原文来源</small></span></button>
+        </div>
+        <div class="row" data-step="3" aria-pressed="false">
+          <button class="step-button manual" type="button" aria-label="查看第 4 步：追踪补件"><span class="num">04</span><span class="step-copy"><strong>邮件催件，重新翻旧文件</strong><small>手动比较每轮资料</small></span></button>
+          <div class="pain"><span><b>痛点 04</b>补件变化难比较</span></div>
+          <button class="step-button agent" type="button" aria-label="查看第 4 步：比较补件"><span class="num">04</span><span class="step-copy"><strong>分析补件、比较轮次并发邮件</strong><small>生成补件邮件，核对后可一键发送</small></span></button>
+        </div>
+        <div class="row" data-step="4" aria-pressed="false">
+          <button class="step-button manual" type="button" aria-label="查看第 5 步：寻找专家"><span class="num">05</span><span class="step-copy"><strong>凭经验查团队和专家</strong><small>匹配理由不易留档</small></span></button>
+          <div class="pain"><span><b>痛点 05</b>专家查找依赖个人经验</span></div>
+          <button class="step-button agent" type="button" aria-label="查看第 5 步：匹配专家"><span class="num">05</span><span class="step-copy"><strong>按专长匹配并展示当前负载</strong><small>查看在办项目、预计工时和可用容量</small></span></button>
+        </div>
+        <div class="row" data-step="5" aria-pressed="false">
+          <button class="step-button manual" type="button" aria-label="查看第 6 步：交接审批"><span class="num">06</span><span class="step-copy"><strong>手工汇总后交接审批</strong><small>信息分散，交接靠经验</small></span></button>
+          <div class="pain"><span><b>痛点 06</b>依据和责任交接不清</span></div>
+          <button class="step-button agent" type="button" aria-label="查看第 6 步：人工审批"><span class="num">06</span><span class="step-copy"><strong>审批后自动更新专家经验库</strong><small>授权、脱敏后沉淀案件结果</small></span></button>
+        </div>
+      </div>
+    </section>
+    <section class="detail" aria-live="polite">
+      <div class="detail-label" id="detailTitle">当前环节 · 接收资料</div>
+      <p id="detailText">资料分散会增加查找与重复登记。原型把文件集中到案件中，方便后续解析、查看和追踪。</p>
+    </section>
+    <h2 class="feature-title" data-i18n="featureTitle">关键功能怎么对应到流程</h2>
+    <section class="feature-grid" aria-label="关键功能展示">
+      <article class="feature-card">
+        <h3 data-i18n="readerTitle">阅读器：自动标注 + 翻译 + 归纳</h3>
+        <p data-i18n="readerDesc">原文与译文并排，点击标注可回到原文位置核对字段。</p>
+        <div class="feature-visual reader-pair">
+          <div><b data-i18n="readerOriginal">原文 · 示意</b><br><span data-i18n="readerText">买方应在收货后 <span class="highlight">60 日内</span>支付。</span><div class="source-chip" data-i18n="sourcePage">来源：合同第 1 页</div></div>
+          <div><b data-i18n="readerTranslation">译文与归纳</b><br><span data-i18n="readerSummary">付款期限：收货后 60 日。</span><div><span class="tag-chip" data-i18n="tagAuto">自动翻译 · 摘要</span></div></div>
+        </div>
+      </article>
+      <article class="feature-card">
+        <h3 data-i18n="suppTitle">补件分析：轮次对比 + 自动邮件</h3>
+        <p data-i18n="suppDesc">识别新增资料和仍待补事项，生成对应公司的补件邮件。</p>
+        <div class="feature-visual">
+          <b data-i18n="roundDiff">本轮新增</b>
+          <div class="diff-list"><span data-i18n="addedAudit">＋ 审计报告</span><span data-i18n="addedEquity">＋ 股权说明</span></div>
+          <div class="email-preview" data-i18n="emailSample">邮件草稿：请补充最新审计报告和股权质押说明。</div>
+          <p class="feature-note" data-i18n="emailNote">核对收件人后可一键发送；需要配置邮件服务。</p>
+        </div>
+      </article>
+      <article class="feature-card">
+        <h3 data-i18n="graphTitle">关系图 + 风险分析</h3>
+        <p data-i18n="graphDesc">把公司、股东、关联方和风险线索放在一起查看。</p>
+        <div class="feature-visual">
+          <div class="network-mini" aria-label="目标公司、股东、关联方关系示意"><span data-i18n="entityCompany">目标公司</span><b>—</b><span data-i18n="entityShareholder">股东</span><b>—</b><span data-i18n="entityAffiliate">关联方</span></div>
+          <div class="risk-list"><span data-i18n="riskPledge">风险待核实：股权质押</span><span data-i18n="riskRelated">需复核：关联交易比例</span><span data-i18n="riskControl">需确认：合同控制权条款</span></div>
+        </div>
+      </article>
+    </section>
+    <section class="ops-grid" aria-label="专家负载和经验库">
+      <article class="feature-card">
+        <h3 data-i18n="expertLoadTitle">专家匹配：同时展示当前负载</h3>
+        <p data-i18n="expertLoadDesc">负责人能看到推荐理由，也能判断专家是否有容量承接。</p>
+        <div class="load-chips"><span data-i18n="loadProjects">在办项目</span><span data-i18n="loadHours">预计工时</span><span data-i18n="loadCapacity">可用容量</span></div>
+      </article>
+      <article class="feature-card">
+        <h3 data-i18n="expertDbTitle">结案结果自动沉淀到专家数据库</h3>
+        <p data-i18n="expertDbDesc">经授权和脱敏后，项目经验更新专家档案，供下一次检索匹配。</p>
+        <div class="knowledge-flow"><span data-i18n="closedCase">结案结果</span><i>→</i><span data-i18n="approvedSanitized">授权 · 脱敏</span><i>→</i><span data-i18n="expertDb">专家经验库</span></div>
+      </article>
+    </section>
+    <section class="boundary" aria-label="Agent 的工作边界">
+      <div class="boundary-item"><strong data-i18n="boundaryRules">规则来自机构</strong><p data-i18n="boundaryRulesText">资料是否齐全要按客户类型、行业、司法辖区和委托范围配置规则。</p></div>
+      <div class="boundary-item"><strong data-i18n="boundarySource">结果回到原文</strong><p data-i18n="boundarySourceText">摘要、事实和风险提供原件位置，供团队核对。</p></div>
+      <div class="boundary-item"><strong data-i18n="boundaryHuman">专业决定由人负责</strong><p data-i18n="boundaryHumanText">Agent 提示与推荐，负责人确认事实、风险、专家和审批。</p></div>
+    </section>
+    <div class="human-note"><strong data-i18n="talkLabel">汇报要点：</strong><span data-i18n="talkText">Agent 处理标注翻译、资料补充分析、风险关系图和专家匹配；负责人核实与审批，授权后沉淀专家经验。</span></div>
+    <p class="footnote" data-i18n="prototypeNote">当前为可交互原型；展示数据为演示示例，自动发邮件和专家库更新需在配置及授权后使用。</p>
+  </main>
+  <script>
+    const rows = [...document.querySelectorAll('.row')];
+    const detailText = {
+      zh:[
+        '资料分散会增加查找与重复登记。原型把文件集中到案件中，方便后续解析、查看和追踪。',
+        '阅读器将原文、自动标注、译文和摘要放在一起；点击标注可回到原件位置，核对金额、日期和义务。',
+        '系统按案件规则提示缺件与风险，并用关系图和时间线呈现主体关系和事件；结果仍需回到原文确认。',
+        '系统比较补件轮次、整理待补事项并生成邮件草稿；核对收件人且配置邮件服务后可发送。',
+        '推荐结果同时展示专家专长、在办项目、预计工时和可用容量，帮助负责人判断匹配与承接能力。',
+        '案件结论经负责人授权和脱敏后，可自动计入专家项目经验与领域档案，供后续匹配使用。'
+      ],
+      ko:[
+        '자료가 흩어져 있으면 검색과 중복 등록에 시간이 듭니다. 프로토타입은 파일을 사건별로 모아 후속 분석과 추적을 돕습니다.',
+        '리더에서 원문, 자동 표시, 번역문과 요약을 함께 봅니다. 표시를 선택하면 원본 위치로 이동해 금액·날짜·의무를 확인할 수 있습니다.',
+        '案件 규칙에 따라 누락과 위험을 표시하고 관계도와 타임라인으로 주체 관계와 사건을 보여 줍니다. 결과는 원문에서 확인해야 합니다.',
+        '보완 회차를 비교하고 미비 항목과 이메일 초안을 만듭니다. 메일 서비스 설정 및 수신자 확인 후 발송할 수 있습니다.',
+        '추천 결과에 전문 분야, 진행 중인 프로젝트, 예상 시간과 가용 용량을 표시해 담당자가 적합성과 수임 가능성을 판단하도록 돕습니다.',
+        '案件 결과는 담당자의 승인 및 비식별화 후 전문가 프로젝트 경험과 분야 프로필에 자동 반영되어 다음 매칭에 활용됩니다.'
+      ]
+    };
+    const detailTitles={zh:['接收资料','阅读器：自动标注与翻译归纳','关系图与风险分析','补件分析与邮件发送','专家匹配与当前负载','审批后更新专家数据库'],ko:['자료 접수','리더: 자동 표시·번역·요약','관계도와 위험 분석','보완 분석 및 이메일 발송','전문가 매칭과 현재 업무량','승인 후 전문가 DB 갱신']};
+    const flowCopy={
+      zh:[
+        ['从邮件、文件夹收资料','来源分散，重复登记','材料分散，找资料耗时','建立案件并集中上传','资料归入同一案件'],
+        ['逐份打开、分类和翻译','手工摘录文件重点','重复劳动，长文件难读','自动标注、翻译并归纳','通过阅读器对照原文和译文'],
+        ['人工对清单、找风险','依据散落，容易漏看','缺件、风险和关系难追溯','风险分析、关系图和事件时间线','关联主体、风险线索和原文来源'],
+        ['邮件催件，重新翻旧文件','手动比较每轮资料','补件变化难比较，催件费时','分析补件、比较轮次并发邮件','生成补件邮件，核对后可一键发送'],
+        ['凭经验查团队和专家','不知道谁有空接案','匹配依赖经验，负载不透明','按专长匹配并展示当前负载','查看在办项目、预计工时和可用容量'],
+        ['手工汇总后交接审批','信息分散，经验难复用','交接不清，结案经验流失','审批后自动更新专家经验库','授权、脱敏后沉淀案件结果']
+      ],
+      ko:[
+        ['이메일과 폴더에서 자료 수집','자료가 흩어져 중복 등록','자료가 흩어져 검색에 시간 소요','사건 생성 후 자료를 한곳에 업로드','파일을 한 사건에 모음'],
+        ['파일을 하나씩 열어 분류·번역','핵심 내용을 직접 발췌','반복 작업, 긴 문서 검토 부담','자동 표시·번역·요약 리더','리더에서 원문과 번역문 대조'],
+        ['체크리스트 대조와 위험 검색','근거가 흩어져 누락 가능','누락·위험·관계 추적이 어려움','위험 분석, 관계도와 사건 타임라인','관련 주체·위험 단서·원문 출처'],
+        ['이메일로 보완 요청 후 옛 파일 재검토','회차별 자료를 직접 비교','추가 자료 비교와 요청에 시간 소요','보완 분석·회차 비교·이메일 발송','메일 작성 후 확인하고 한 번에 발송'],
+        ['경험에 의존해 전문가 검색','누가 맡을 수 있는지 파악하기 어려움','추천 근거와 업무량이 불투명','전문 분야 매칭과 현재 업무량 표시','진행 중인 사건·예상 시간·가용 용량'],
+        ['결과를 수작업으로 정리해 인계·승인','정보가 흩어지고 경험 재사용이 어려움','인계 모호, 사건 경험이 사라짐','승인 후 전문가 경험 DB 갱신','동의·비식별화 후 사건 결과 축적']
+      ]
+    };
+    const ui={
+      zh:{back:'← 返回尽调原型',demoTag:'汇报展示 · 流程原型',title:'从人工逐份处理<br>到 Agent 辅助尽调',intro:'对照同一个案件的工作方式：Agent 接手重复整理、追踪和检索，让团队把时间放在核实事实与专业判断上。',coreLabel:'核心变化',coreText:'系统整理资料与依据；负责人核实、决策并审批。',legendManual:'无 Agent：人工步骤',legendAgent:'有 Agent：系统辅助',legendHuman:'人工确认保留',legendClick:'点击任一行，查看该环节的痛点说明',colManual:'没有 Agent｜人工处理',colPain:'对应痛点',colAgent:'有 Agent｜系统辅助',featureTitle:'关键功能怎么对应到流程',readerTitle:'阅读器：自动标注 + 翻译 + 归纳',readerDesc:'原文与译文并排，点击标注可回到原文位置核对字段。',readerOriginal:'原文 · 示意',readerText:'买方应在收货后 60 日内支付。',sourcePage:'来源：合同第 1 页',readerTranslation:'译文与归纳',readerSummary:'付款期限：收货后 60 日。',tagAuto:'自动翻译 · 摘要',suppTitle:'补件分析：轮次对比 + 自动邮件',suppDesc:'识别新增资料和仍待补事项，生成对应公司的补件邮件。',roundDiff:'本轮新增',addedAudit:'＋ 审计报告',addedEquity:'＋ 股权说明',emailSample:'邮件草稿：请补充最新审计报告和股权质押说明。',emailNote:'核对收件人后可一键发送；需要配置邮件服务。',graphTitle:'关系图 + 风险分析',graphDesc:'把公司、股东、关联方和风险线索放在一起查看。',entityCompany:'目标公司',entityShareholder:'股东',entityAffiliate:'关联方',riskPledge:'风险待核实：股权质押',riskRelated:'需复核：关联交易比例',riskControl:'需确认：合同控制权条款',expertLoadTitle:'专家匹配：同时展示当前负载',expertLoadDesc:'负责人能看到推荐理由，也能判断专家是否有容量承接。',loadProjects:'在办项目',loadHours:'预计工时',loadCapacity:'可用容量',expertDbTitle:'结案结果自动沉淀到专家数据库',expertDbDesc:'经授权和脱敏后，项目经验更新专家档案，供下一次检索匹配。',closedCase:'结案结果',approvedSanitized:'授权 · 脱敏',expertDb:'专家经验库',boundaryRules:'规则来自机构',boundaryRulesText:'资料是否齐全要按客户类型、行业、司法辖区和委托范围配置规则。',boundarySource:'结果回到原文',boundarySourceText:'摘要、事实和风险提供原件位置，供团队核对。',boundaryHuman:'专业决定由人负责',boundaryHumanText:'Agent 提示与推荐，负责人确认事实、风险、专家和审批。',talkLabel:'汇报要点：',talkText:'Agent 处理标注翻译、资料补充分析、风险关系图和专家匹配；负责人核实与审批，授权后沉淀专家经验。',prototypeNote:'当前为可交互原型；展示数据为演示示例，自动发邮件和专家库更新需在配置及授权后使用。',detailLabel:'当前环节'},
+      ko:{back:'← 실사 프로토타입으로 돌아가기',demoTag:'발표용 · 업무 흐름 프로토타입',title:'문서를 하나씩 수작업으로 처리하던 방식에서<br>Agent 보조 실사로',intro:'같은 실사 사건의 업무 방식을 비교합니다. Agent가 반복적인 정리·추적·검색을 맡아 팀이 사실 확인과 전문적 판단에 집중하도록 돕습니다.',coreLabel:'핵심 변화',coreText:'시스템이 자료와 근거를 정리하고 담당자가 확인·판단·승인합니다.',legendManual:'Agent 없음: 수작업',legendAgent:'Agent 사용: 시스템 보조',legendHuman:'사람의 확인 유지',legendClick:'행을 선택하면 해당 단계의 문제를 볼 수 있습니다',colManual:'Agent 없음｜수작업',colPain:'해당 단계의 문제',colAgent:'Agent 사용｜시스템 보조',featureTitle:'주요 기능과 업무 흐름의 연결',readerTitle:'리더: 자동 표시 + 번역 + 요약',readerDesc:'원문과 번역문을 나란히 보고 표시를 선택해 근거 위치를 확인합니다.',readerOriginal:'원문 · 예시',readerText:'매수인은 물품 수령 후 60일 이내에 지급해야 합니다.',sourcePage:'출처: 계약서 1페이지',readerTranslation:'번역 및 요약',readerSummary:'지급 기한: 물품 수령 후 60일.',tagAuto:'자동 번역 · 요약',suppTitle:'보완 분석: 회차 비교 + 이메일 자동 작성',suppDesc:'새 자료와 미비 항목을 찾아 해당 회사에 보낼 보완 요청 메일을 작성합니다.',roundDiff:'이번 회차 추가',addedAudit:'＋ 감사보고서',addedEquity:'＋ 지분 설명',emailSample:'메일 초안: 최신 감사보고서와 지분 담보 설명을 보내 주세요.',emailNote:'수신자를 확인한 뒤 한 번에 발송할 수 있습니다. 메일 서비스 설정이 필요합니다.',graphTitle:'관계도 + 위험 분석',graphDesc:'회사·주주·관계사와 위험 단서를 한눈에 확인합니다.',entityCompany:'대상 회사',entityShareholder:'주주',entityAffiliate:'관계사',riskPledge:'확인 필요: 지분 담보',riskRelated:'재검토 필요: 특수관계 거래 비율',riskControl:'확인 필요: 계약 지배권 조항',expertLoadTitle:'전문가 매칭: 현재 업무량도 표시',expertLoadDesc:'추천 근거와 함께 전문가의 수임 여력도 확인할 수 있습니다.',loadProjects:'진행 중인 프로젝트',loadHours:'예상 투입 시간',loadCapacity:'가용 용량',expertDbTitle:'사건 결과를 전문가 DB에 자동 축적',expertDbDesc:'승인 및 비식별화 후 프로젝트 경험을 전문가 프로필에 반영해 후속 매칭에 활용합니다.',closedCase:'사건 종료 결과',approvedSanitized:'승인 · 비식별화',expertDb:'전문가 경험 DB',boundaryRules:'규칙은 기관이 제공',boundaryRulesText:'자료 완비 여부는 고객 유형, 업종, 관할권과 위임 범위별 규칙으로 판단합니다.',boundarySource:'결과는 원문으로 추적',boundarySourceText:'요약·사실·위험 항목에 원본 위치를 제공해 팀이 확인합니다.',boundaryHuman:'전문적 결정은 사람이 담당',boundaryHumanText:'Agent는 단서와 추천을 제공하고 담당자가 사실·위험·전문가·승인을 확인합니다.',talkLabel:'발표 핵심: ',talkText:'Agent가 표시·번역·요약, 보완 분석, 위험 관계도와 전문가 매칭을 돕고 담당자가 확인·승인합니다. 승인 후 경험을 축적합니다.',prototypeNote:'현재는 상호작용형 프로토타입입니다. 표시된 데이터는 데모 예시이며 메일 발송과 전문가 DB 갱신은 설정 및 승인 후 사용합니다.',detailLabel:'현재 단계'}
+    };
+    let language = 'zh';
+    function selectStep(index){
+      rows.forEach((row,i)=>row.setAttribute('aria-pressed',String(i===index)));
+      document.getElementById('detailTitle').textContent=`${ui[language].detailLabel} · ${detailTitles[language][index]}`;
+      document.getElementById('detailText').textContent=detailText[language][index];
+    }
+    rows.forEach((row,index)=>row.querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>selectStep(index))));
+    function setLanguage(next){
+      language=next;
+      document.documentElement.lang=language==='zh'?'zh-CN':'ko';
+      document.title=language==='zh'?'人工流程 vs Agent 流程｜跨境尽调':'수작업 vs Agent 업무 흐름｜크로스보더 실사';
+      document.querySelectorAll('[data-i18n]').forEach(el=>{
+        const value=ui[language][el.dataset.i18n];
+        if(el.dataset.i18n==='title') el.innerHTML=value; else el.textContent=value;
+      });
+      document.querySelectorAll('[data-lang]').forEach(item=>item.setAttribute('aria-pressed',String(item.dataset.lang===language)));
+      rows.forEach((row,index)=>{
+        const values=flowCopy[language][index];
+        const buttons=row.querySelectorAll('.step-button');
+        buttons[0].querySelector('strong').textContent=values[0];
+        buttons[0].querySelector('small').textContent=values[1];
+        row.querySelector('.pain').innerHTML=`<span><b>${language==='zh'?'痛点':'문제'} 0${index+1}</b>${values[2]}</span>`;
+        buttons[1].querySelector('strong').textContent=values[3];
+        buttons[1].querySelector('small').textContent=values[4];
+        buttons[0].setAttribute('aria-label',language==='zh'?`人工流程第 ${index+1} 步：${values[0]}`:`수작업 ${index+1}단계: ${values[0]}`);
+        buttons[1].setAttribute('aria-label',language==='zh'?`Agent 流程第 ${index+1} 步：${values[3]}`:`Agent ${index+1}단계: ${values[3]}`);
+      });
+      selectStep(rows.findIndex(row=>row.getAttribute('aria-pressed')==='true'));
+    }
+    document.querySelectorAll('[data-lang]').forEach(button=>button.addEventListener('click',()=>setLanguage(button.dataset.lang)));
+    setLanguage('zh');
+  </script>
+</body>
+</html>

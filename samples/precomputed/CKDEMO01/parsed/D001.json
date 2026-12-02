@@ -1,0 +1,122 @@
+[
+{
+"block_id": "b0001",
+"order": 1,
+"text": "SUPPLY AGREEMENT",
+"kind": "paragraph",
+"page": 1,
+"paragraph_index": null,
+"table_pos": null,
+"source": "text_layer",
+"ocr_confidence": null,
+"lang": "en"
+},
+{
+"block_id": "b0002",
+"order": 2,
+"text": "Agreement No. HY-NA-2024-005",
+"kind": "paragraph",
+"page": 1,
+"paragraph_index": null,
+"table_pos": null,
+"source": "text_layer",
+"ocr_confidence": null,
+"lang": "en"
+},
+{
+"block_id": "b0003",
+"order": 3,
+"text": "This Supply Agreement is made on 12 March 2024 between Shanghai Hengyuan Intelligent Technology Co., Ltd. (the \"Supplier\") and Nordic Automation AB (the \"Buyer\").",
+"kind": "paragraph",
+"page": 1,
+"paragraph_index": null,
+"table_pos": null,
+"source": "text_layer",
+"ocr_confidence": null,
+"lang": "en"
+},
+{
+"block_id": "b0004",
+"order": 4,
+"text": "1. Term. This Agreement takes effect on 1 April 2024 and continues for three years.",
+"kind": "paragraph",
+"page": 1,
+"paragraph_index": null,
+"table_pos": null,
+"source": "text_layer",
+"ocr_confidence": null,
+"lang": "en"
+},
+{
+"block_id": "b0005",
+"order": 5,
+"text": "2. Contract Value. The total contract value is USD 18,500,000 over the term of this",
+"kind": "paragraph",
+"page": 1,
+"paragraph_index": null,
+"table_pos": null,
+"source": "text_layer",
+"ocr_confidence": null,
+"lang": "en"
+},
+{
+"block_id": "b0006",
+"order": 6,
+"text": "Agreement.",
+"kind": "paragraph",
+"page": 1,
+"paragraph_index": null,
+"table_pos": null,
+"source": "text_layer",
+"ocr_confidence": null,
+"lang": "en"
+},
+{
+"block_id": "b0007",
+"order": 7,
+"text": "3. Payment. The Buyer shall pay each invoice within 60 days after receipt of the goods.",
+"kind": "paragraph",
+"page": 1,
+"paragraph_index": null,
+"table_pos": null,
+"source": "text_layer",
+"ocr_confidence": null,
+"lang": "en"
+},
+{
+"block_id": "b0008",
+"order": 8,
+"text": "4. Change of Control. If the Supplier undergoes a Change of Control, the Buyer may terminate this Agreement by giving 30 days written notice to the Supplier. \"Change of Control\" means any transaction by which a person acquires more than 50% of the voting rights of the Supplier.",
+"kind": "paragraph",
+"page": 1,
+"paragraph_index": null,
+"table_pos": null,
+"source": "text_layer",
+"ocr_confidence": null,
+"lang": "en"
+},
+{
+"block_id": "b0009",
+"order": 9,
+"text": "5. Governing Law. This Agreement is governed by the laws of Sweden.",
+"kind": "paragraph",
+"page": 1,
+"paragraph_index": null,
+"table_pos": null,
+"source": "text_layer",
+"ocr_confidence": null,
+"lang": "en"
+},
+{
+"block_id": "b0010",
+"order": 10,
+"text": "[Fictional sample document for coursework demonstration only]",
+"kind": "paragraph",
+"page": 1,
+"paragraph_index": null,
+"table_pos": null,
+"source": "text_layer",
+"ocr_confidence": null,
+"lang": "en"
+}
+]

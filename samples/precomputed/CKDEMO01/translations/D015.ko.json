@@ -1,0 +1,69 @@
+{
+ "glossary_version": "ff4e1be1",
+ "target_lang": "ko",
+ "blocks": {
+  "b0001": {
+   "src_hash": "1fce237e9d",
+   "status": "done",
+   "text": "대외보증 및 지분 질권 설명",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0002": {
+   "src_hash": "39cfb7ac33",
+   "status": "done",
+   "text": "외부 인수 조사 컨설턴트 팀에게",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0003": {
+   "src_hash": "4cf76e2844",
+   "status": "done",
+   "text": "일자: 2026년 11월 26일",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0004": {
+   "src_hash": "022fc0630b",
+   "status": "done",
+   "text": "목표회사 상하이항위안스마트테크 유한회사의 대외보증 및 지분 질권 상황에 대해 다음과 같이 설명합니다:",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0005": {
+   "src_hash": "e5c5954d7a",
+   "status": "done",
+   "text": "1. 지분 질권: 항저우위안차오투자조합이 보유한 목표회사 60% 지분은 상하이푸장상업은행에 질권을 설정하였으며, 보증의 주채권 원금은 위안(CNY) 9,000만 원입니다.",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0006": {
+   "src_hash": "146c94bfc0",
+   "status": "done",
+   "text": "2. 질권 등록 일자: 2026년 8월 12일. 질권 기간은 2028년 8월 11일까지입니다.",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0007": {
+   "src_hash": "d369c2eb20",
+   "status": "done",
+   "text": "3. 대외보증: 목표회사는 관련 당사자인 닝보헝신기업관리 유한회사의 은행 대출에 대해 보증 책임을 부담하며, 보증 금액은 위안(CNY) 3,000만 원이고, 보증 기간은 2027년 6월 30일까지입니다.",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0008": {
+   "src_hash": "5a3063549d",
+   "status": "done",
+   "text": "이 설명은 회사 경영진이 제공한 것으로, 제3자에 의해 확인되지 않았습니다.",
+   "flags": [],
+   "provider": "ollama"
+  },
+  "b0009": {
+   "src_hash": "42c072ea6f",
+   "status": "done",
+   "text": "【수업 과제용 가상 시연 자료입니다.】",
+   "flags": [],
+   "provider": "ollama"
+  }
+ }
+}
