@@ -49,9 +49,29 @@ def _jsonable(value):
     return json.loads(json.dumps(value, ensure_ascii=False, default=str))
 
 
+DEMO_SEED_LOCK = threading.Lock()
+
+
+def _ensure_public_demo_case(store: CaseStore) -> None:
+    """公开演示没有持久磁盘，实例休眠、重启或重新部署后案件目录会被清空。
+    缺少演示案卷时自动从仓库内的预计算包恢复，避免已打开的页面查看原件全部失败。"""
+    if store.exists("CKDEMO01"):
+        return
+    with DEMO_SEED_LOCK:
+        if store.exists("CKDEMO01"):
+            return
+        try:
+            service.load_precomputed(store, PROJECT_ROOT / "samples" / "precomputed")
+        except FileNotFoundError:
+            traceback.print_exc()
+
+
 def _context(mode: str = "demo"):
     settings = get_settings(mode=mode)
-    return settings, CaseStore(settings)
+    store = CaseStore(settings)
+    if PUBLIC_DEMO:
+        _ensure_public_demo_case(store)
+    return settings, store
 
 
 def _current_case(store: CaseStore, case_id: str):

@@ -18,11 +18,15 @@ const labelMode = {demo:"演示规则（非模型）",ollama:"本机 Qwen（Olla
 const id = () => state.caseId;
 function toast(message){const el=$("#toast");el.textContent=message;el.classList.remove("hidden");clearTimeout(state.toastTimer);state.toastTimer=setTimeout(()=>el.classList.add("hidden"),3200)}
 async function api(path, options={}){const res=await fetch(path,{...options,headers:{...(options.body instanceof FormData?{}:{"Content-Type":"application/json"}),...(options.headers||{})}});let data;const ct=res.headers.get("content-type")||"";data=ct.includes("application/json")?await res.json():await res.text();if(!res.ok)throw new Error(data?.error||`请求失败 (${res.status})`);return data}
+const MISSING_ON_SERVER="服务器上找不到这个案件或文件：公开演示服务休眠或重启后数据会重置。请刷新页面；如仍缺失，请在左侧重新载入演示案卷。";
+async function originalFailureMessage(url){try{const res=await fetch(url);if(res.status===404)return MISSING_ON_SERVER;if(res.status===422)return "该 PDF 原件无法渲染（文件可能损坏或不完整）；可下载原件交由人工检查。";if(!res.ok){const t=await res.text();let m=t;try{m=JSON.parse(t).error||t}catch{}return `原件暂时无法显示：${m}`}return "原件已取到，但浏览器无法显示；可通过下方链接打开或下载原件。"}catch{return "无法连接服务，请稍后刷新页面再试。"}}
+function readerFailureHtml(msg){return `<!doctype html><meta charset="utf-8"><body style="font:14px/1.7 system-ui,sans-serif;color:#5d6b7e;padding:24px">${esc(msg)}</body>`}
 async function refresh(){
   const q=new URLSearchParams({mode:state.mode});if(state.caseId)q.set("case",state.caseId);
   state.data=await api(`/api/state?${q}`);if(!state.caseId&&state.data.case){state.caseId=state.data.case.case_id}
   if(state.caseId&&!state.data.case){state.caseId=state.data.cases[0]?.case_id||"";if(state.caseId)state.data=await api(`/api/state?mode=${state.mode}&case=${encodeURIComponent(state.caseId)}`)}
-  const p=new URLSearchParams(location.search);if(state.caseId)p.set("case",state.caseId);p.set("step",state.step);history.replaceState(null,"",`/?${p}`);
+  if(!state.data.case&&state.step>1)state.step=1;
+  const p=new URLSearchParams(location.search);if(state.caseId)p.set("case",state.caseId);else p.delete("case");p.set("step",state.step);history.replaceState(null,"",`/?${p}`);
   render();
 }
 async function loadClaudeConfig(){const cfg=await api("/api/config/claude"),url=$("#apiBaseUrl"),model=$("#apiModel"),key=$("#apiKey"),note=$("#apiConfigState");if(url)url.value=cfg.base_url||"https://api.anthropic.com";if(model)model.value=cfg.model||"claude-opus-5-5";if(key)key.value="";if(note){note.textContent=cfg.configured?"✓ API 密钥已安全保存；密钥不会回显":"尚未配置 API 密钥";note.classList.toggle("ready",Boolean(cfg.configured))}}
@@ -107,9 +111,9 @@ function render(){const d=state.data;if(!d)return;const c=d.case;$("#modeSelect"
   $("#stepProgress").innerHTML=TITLES.map((t,i)=>{const x=ss[i]||{status:"not_started",label:"未开始",reason:""};return `<div class="progress-item st-${esc(x.status)} ${i+1===state.step?"active":""}" data-step="${i+1}" title="${esc(x.reason)}"><span class="progress-icon">${ST_ICON[x.status]||i+1}</span><span class="progress-text">${t[0]}<small>${esc(x.label)}</small></span></div>`}).join("");
   $("#stepNav").innerHTML=TITLES.map((t,i)=>{const x=ss[i]||{status:"not_started",label:""};return `<button class="step-tab ${i+1===state.step?"active":""}" data-step="${i+1}" ${i+1===state.step?'aria-current="step"':""}><span class="num">STEP 0${i+1} <i class="tab-status st-${esc(x.status)}">${esc(x.label)}</i></span><span class="tab-cn">${t[0]}</span><span class="tab-ko">${t[1]}</span></button>`}).join("");
   const renderers=[step1,step2,step3,step4,step5,step6];$("#content").innerHTML=renderers[state.step-1]();$("#footerStep").textContent=`STEP 0${state.step} / 06`;
-  const originalImage=$("#original-preview-image");if(originalImage)originalImage.addEventListener("error",()=>{$("#original-preview-status").textContent="该 PDF 原件无法渲染（文件可能损坏或不完整）；可下载原件交由人工检查。";originalImage.alt="PDF 原件无法预览"});
+  const originalImage=$("#original-preview-image");if(originalImage)originalImage.addEventListener("error",async()=>{const msg=await originalFailureMessage(originalImage.src);const st=$("#original-preview-status");if(st)st.textContent=msg;originalImage.alt="原件无法预览"});
   $("#prevBtn").disabled=state.step===1;$("#nextBtn").disabled=state.step===6;$("#nextBtn").textContent=state.step===6?"完成":"下一步 →";
-  if(state.step===2&&state.readerDoc){const frame=$("#readerFrame");if(frame){fetch(`/api/reader?case=${encodeURIComponent(id())}&doc=${encodeURIComponent(state.readerDoc)}&mode=${state.mode}`).then(r=>r.text()).then(html=>{if($("#readerFrame"))$("#readerFrame").srcdoc=html}).catch(()=>{})}}
+  if(state.step===2&&state.readerDoc){const frame=$("#readerFrame");if(frame){fetch(`/api/reader?case=${encodeURIComponent(id())}&doc=${encodeURIComponent(state.readerDoc)}&mode=${state.mode}`).then(async r=>{if(r.ok)return r.text();let m="";try{m=(await r.json()).error||""}catch{}return readerFailureHtml(r.status===404?MISSING_ON_SERVER:`阅读器暂时无法打开：${m||r.status}`)}).then(html=>{if($("#readerFrame"))$("#readerFrame").srcdoc=html}).catch(()=>{if($("#readerFrame"))$("#readerFrame").srcdoc=readerFailureHtml("无法连接服务，请稍后刷新页面再试。")})}}
   bindRangeLabels();
 }
 function bindRangeLabels(){[["wSim","simOut"],["wExp","expOut"],["wLang","langOut"]].forEach(([a,b])=>{const x=$("#"+a),o=$("#"+b);if(x&&o)x.oninput=()=>o.value=x.value+"%"})}
@@ -163,5 +167,5 @@ $("#newCaseBtn").addEventListener("click",()=>openModal(newCaseForm()));
 $("#reportBtn").addEventListener("click",()=>{openModal(`<h2>报告预览与下载</h2><div class="toolbar"><select id="reportKind"><option value="internal">中文内部版</option><option value="client">韩文客户版</option></select><button class="btn btn-outline" data-action="load-report">加载报告</button></div><div id="reportBody" class="empty" style="margin-top:12px">选择版本并加载</div>`)});
 $("#prevBtn").addEventListener("click",()=>{if(state.step>1){state.step--;render()}});$("#nextBtn").addEventListener("click",()=>{if(state.step<6){state.step++;render()}});
 function pollRun(){const timer=setInterval(async()=>{try{await refresh();if(!state.data.active_run?.running){clearInterval(timer);toast(state.data.active_run?.status==="awaiting_review"?"Agent 分析完成":"Agent 运行结束")}}catch(e){clearInterval(timer);toast(e.message)}},1100)}
-async function init(){try{state.data=await api(`/api/state?mode=${state.mode}${state.caseId?`&case=${encodeURIComponent(state.caseId)}`:""}`);if(state.data.case)state.caseId=state.data.case.case_id;render()}catch(e){$("#content").innerHTML=`<div class="empty">本地服务连接失败：${esc(e.message)}<br>请在项目目录运行 <code>.venv/bin/python server.py</code></div>`}}
+async function init(){try{await refresh()}catch(e){$("#content").innerHTML=`<div class="empty">本地服务连接失败：${esc(e.message)}<br>请在项目目录运行 <code>.venv/bin/python server.py</code></div>`}}
 init();
