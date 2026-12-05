@@ -64,6 +64,9 @@ def _is_case_file(p: Path, folder: Path) -> bool:
     rel = p.relative_to(folder).parts
     if any(part.startswith((".", "_")) for part in rel):
         return False
+    # 不跟随符号链接：链接可能指向资料库以外的任意文件
+    if p.is_symlink() or not p.resolve().is_relative_to(folder.resolve()):
+        return False
     return p.is_file() and p.suffix.lower() in SUPPORTED and p.name not in CONTACT_FILES
 
 

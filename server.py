@@ -529,6 +529,9 @@ class Handler(BaseHTTPRequestHandler):
                 target.mkdir(parents=True, exist_ok=True)
                 _reveal(target)
                 return self._json(200, {"path": str(target)})
+            if path in ("/api/cases/update", "/api/cases/delete", "/api/cases/restore", "/api/cases/purge") and PUBLIC_DEMO:
+                # 公开演示站所有访客共用同一批案例：不允许改动或删除，避免一个访客删掉别人正在看的案例
+                raise ValueError("公开演示环境不能编辑、删除或恢复案例")
             if path == "/api/cases/update":
                 body = self._body()
                 _, store = _context(body.get("mode", "demo"))
