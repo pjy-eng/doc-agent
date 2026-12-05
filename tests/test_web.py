@@ -9,13 +9,14 @@ from scripts.precompute_demo import generate
 from server import WEB, _precomputed_manifest
 
 
-def test_standalone_frontend_has_all_six_steps():
+def test_standalone_frontend_has_all_five_steps():
     html = (WEB / "index.html").read_text("utf-8")
     js = (WEB / "app.js").read_text("utf-8")
     assert 'id="content"' in html
     assert 'src="/assets/app.js"' in html
-    for title in ("客户上传资料", "Agent 自动处理", "补件与分析", "RAG 专家匹配", "人工审批", "执行与沉淀"):
+    for title in ("新建案例", "Agent 自动处理", "补件与分析", "专家匹配", "立项与沉淀"):
         assert title in js
+    assert "人工审批" not in js and "/api/approval" not in js
 
 
 def test_precompute_demo_mode_and_load(tmp_path, monkeypatch):
@@ -29,8 +30,8 @@ def test_precompute_demo_mode_and_load(tmp_path, monkeypatch):
     assert service.load_precomputed(target, out) == "CKDEMO01"
     case = target.load_case("CKDEMO01")
     assert len(case.rounds) == 2
-    assert {"lead", "partner"} <= set(case.approvals)
-    assert case.project is not None
+    assert not case.approvals and case.target_company and case.source_folder
+    assert case.project is not None and case.project.team_ids == case.talent_match.selected_team_ids
     assert case.talent_match is not None
     assert (target.root / "talent" / "experts.json").is_file()
 

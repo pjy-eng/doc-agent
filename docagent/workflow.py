@@ -1,10 +1,9 @@
-"""第 ⑤ 步两级人工审批、第 ⑥ 步立项 / 组队 / 报价 / 脱敏沉淀。
+"""第 ③ 步资料待办核实、第 ⑤ 步立项 / 组队 / 报价 / 脱敏沉淀。
 
-- 审批：项目负责人回答“能不能做”，合伙人（或授权负责人）回答“要不要做”。负责人没有有效结论之前合伙人不能提交；
-  审批绑定做出结论时的数据指纹（案件视图指纹 + 专家匹配指纹），之后资料、风险或推荐人员变化，审批自动失效，需要重新审批。
-  报告的“已审核”状态只由这里的审批结果决定（见 reports.report_status）。
+- 流程里不再有两级审批：拟组队保存后由操作人一键确认立项；立项快照绑定团队，之后换人需要重新确认立项。
+  报告的“已确认”状态只看立项是否有效（见 reports.report_status）。
 - 报价：按职级 × 预设工时 × 费率估算。费率来自 config/rates_demo.json，是虚构的示意数字，不是真实报价。
-- 沉淀：生成脱敏案例卡（去掉主体名称、人名、注册编号、案号），经人工授权后写入共享案例库。
+- 沉淀：Agent 生成脱敏案例卡（去掉主体名称、人名、注册编号、案号），再自动清除残留检查命中的内容；人不复核文本，只授权写入共享案例库。
   案例库变大只是让下次检索能召回更多记录，不是模型训练。脱敏只覆盖案件里已识别出的名称与编号，归档前仍需要人工复核。
 - 以上操作都写入案件的审计记录（case.reviews），不调用任何模型，不向外部服务发送数据。
 """
@@ -16,18 +15,11 @@ import re
 
 from .caseview import build_case_view, entity_aliases
 from .llm.demo import CASE_REF_RE
-from .models import CATEGORY_LABELS, ApprovalDecision, Case, ProjectRecord, QuoteLine, ReviewRecord, now_iso
-from .rag import CONFLICT_NOTE, DIM_ORDER, TalentStore
+from .models import CATEGORY_LABELS, Case, ProjectRecord, QuoteLine, ReviewRecord, now_iso
+from .rag import DIM_ORDER, TalentStore
 from .storage import CaseStore
 from .templates import CONFIG_DIR, DIMENSION_LABELS, load_glossary
-from .textutil import locate_quote, norm_for_match, normalize_entity_name, short_hash
-
-LEAD_CHECKS = ["需求范围清楚", "方法可行", "人员可配置", "工期可行"]
-PARTNER_CHECKS = ["客户风险可接受", "无未解决的利益冲突", "预算合理", "商业价值充分"]
-LEAD_DECISIONS = ["可行", "有条件可行", "不可行"]
-PARTNER_DECISIONS = ["接案", "不接", "补充信息后再议"]
-ROLES = {"lead": (LEAD_CHECKS, LEAD_DECISIONS, "可行"), "partner": (PARTNER_CHECKS, PARTNER_DECISIONS, "接案")}  # 角色 → (核对项, 结论, 需要全部勾选的结论)
-ROLE_LABELS = {"lead": "项目负责人", "partner": "合伙人"}
+from .textutil import locate_quote, norm_for_match, normalize_entity_name
 
 SEVERITY_ORDER = {"high": 0, "medium": 1, "low": 2, "info": 3}
 INDUSTRY_HINTS = [("智能", "智能制造"), ("自动化", "智能制造"), ("机器人", "智能制造"), ("半导体", "半导体"), ("医药", "生物医药"), ("生物", "生物医药"),
@@ -64,73 +56,8 @@ def selected_team(case: Case) -> list[dict]:
     return out
 
 
-def _rules_version(case: Case) -> dict:
-    from .templates import load_checklist
-    kb = (load_checklist(case.scenario, case.model_dump(mode="json")) or {}).get("knowledge_basis", {})
-    return {"checklist": kb.get("version", ""), "rates": short_hash(json.dumps(load_rates(), sort_keys=True), 8)}
-
-
-def basis_detail(case: Case, view: dict) -> dict:
-    """审批绑定的业务依据：资料与分析结果（视图指纹）、拟选团队及其冲突/负载、该团队的报价、规则版本。
-    纯展示设置（界面语言、推荐排序方式）不在其中，变化不会使审批失效。"""
-    team = selected_team(case)
-    _, total = estimate_quote(team, load_rates())
-    return {"view_fingerprint": view["fingerprint"],
-            "team": [{k: m[k] for k in ("employee_id", "conflict_status", "load", "languages")} for m in team],
-            "team_names": [f"{m['name']}·{m['title']}" for m in team],
-            "quote_total": total, "rules": _rules_version(case)}
-
-
-def _basis(case: Case, view: dict) -> str:
-    d = basis_detail(case, view)
-    return short_hash(json.dumps({k: v for k, v in d.items() if k != "team_names"}, ensure_ascii=False, sort_keys=True), 16)
-
-
-def _what_changed(old: dict, new: dict) -> list[str]:
-    if not old:
-        return ["审批依据格式已升级或审批后数据已变化"]
-    out = []
-    if [m["employee_id"] for m in old.get("team", [])] != [m["employee_id"] for m in new["team"]]:
-        out.append("拟选团队成员变化")
-    elif old.get("team") != new["team"]:
-        out.append("拟选成员的利益冲突 / 负载 / 语言结果变化")
-    if old.get("view_fingerprint") != new["view_fingerprint"]:
-        out.append("案件资料、待办或风险分析结果变化")
-    if old.get("quote_total") != new["quote_total"]:
-        out.append("报价估算变化")
-    if old.get("rules") != new["rules"]:
-        out.append("规则或费率版本变化")
-    return out or ["审批依据已变化"]
-
-
-def _partner_basis(basis: str, lead: ApprovalDecision) -> str:
-    """合伙人审批还绑定负责人的结论：负责人改了结论或意见，合伙人要重新确认。"""
-    return short_hash(f"{basis}|{lead.decision}|{lead.note}|{lead.at}|{json.dumps(lead.checks, sort_keys=True)}", 16)
-
-
-def approval_state(case: Case, view: dict) -> dict:
-    """每一级审批当前是否有效：none（未审批）/ valid / invalidated（审批后数据或上一级结论变了）。invalidated 时附 reasons。"""
-    basis = _basis(case, view)
-    current = basis_detail(case, view)
-    lead, partner = case.approvals.get("lead"), case.approvals.get("partner")
-    out = {"lead": {"status": "none", "decision": ""}, "partner": {"status": "none", "decision": ""}}
-    lead_ok = False
-    if lead:
-        lead_ok = lead.fingerprint == basis
-        out["lead"] = {"status": "valid" if lead_ok else "invalidated", "decision": lead.decision}
-        if not lead_ok:
-            out["lead"]["reasons"] = _what_changed(lead.basis_detail, current)
-    if partner:
-        ok = lead_ok and lead is not None and partner.fingerprint == _partner_basis(basis, lead)
-        out["partner"] = {"status": "valid" if ok else "invalidated", "decision": partner.decision}
-        if not ok:
-            out["partner"]["reasons"] = (out["lead"].get("reasons") if lead and not lead_ok
-                                         else ["项目负责人的结论在合伙人审批后有变化"] if lead else ["项目负责人审批不存在"])
-    return out
-
-
 def select_team(store: CaseStore, case_id: str, ids: list[str], by: str = "", note: str = "") -> Case:
-    """保存拟组队成员。审批依据包含拟选团队：审批后换人 → 审批失效；已立项后换人 → 立项快照失效，需重新审批并重新确认立项。"""
+    """保存拟组队成员。已立项后换人 → 立项快照失效，需要按新团队重新确认立项。"""
     with store.lock(case_id):
         case = store.load_case(case_id)
         if not case.talent_match:
@@ -181,46 +108,6 @@ def resolve_material(store: CaseStore, case_id: str, key: str, status: str, note
         return case
 
 
-def record_approval(store: CaseStore, case_id: str, role: str, decision: str, checks: dict[str, bool], note: str, by: str,
-                    value_note: str = "") -> Case:
-    if role not in ROLES:
-        raise WorkflowError(f"未知的审批角色：{role}")
-    check_names, decisions, positive = ROLES[role]
-    label = ROLE_LABELS[role]
-    if not by.strip():
-        raise WorkflowError("请填写审批人姓名")
-    if decision not in decisions:
-        raise WorkflowError(f"结论只能是：{' / '.join(decisions)}")
-    unknown = [k for k in checks if k not in check_names]
-    if unknown:
-        raise WorkflowError(f"未知的核对项：{'、'.join(unknown)}")
-    ticked = {k: bool(checks.get(k, False)) for k in check_names}
-    if decision == positive and not all(ticked.values()):
-        raise WorkflowError(f"给出“{positive}”需要勾选全部核对项（未勾选：{'、'.join(k for k, v in ticked.items() if not v)}）")
-    if decision != positive and not note.strip():
-        raise WorkflowError(f"结论为“{decision}”时请填写意见")
-    with store.lock(case_id):
-        case = store.load_case(case_id)
-        view = build_case_view(case, store)
-        if decision in ("可行", "有条件可行", "接案") and not (case.talent_match and case.talent_match.selected_team_ids):
-            raise WorkflowError("请先在第 ④ 步保存拟组队成员；审批绑定的是具体团队")
-        basis = _basis(case, view)
-        if role == "partner":
-            lead = case.approvals.get("lead")
-            if lead is None or lead.fingerprint != basis:
-                raise WorkflowError("项目负责人还没有给出有效结论（或审批后数据已变化），合伙人面板不可操作，请先由项目负责人审批")
-            if decision == "接案" and lead.decision == "不可行":
-                raise WorkflowError("项目负责人的结论是“不可行”，不能接案；请负责人改判，或选择“不接 / 补充信息后再议”")
-            fp = _partner_basis(basis, lead)
-        else:
-            fp = basis
-        case.approvals[role] = ApprovalDecision(role=role, decision=decision, checks=ticked, note=note.strip(), value_note=value_note.strip(),
-                                                by=by.strip(), fingerprint=fp, basis_detail=basis_detail(case, view))
-        _audit(case, by.strip(), "approval", role, f"{label}审批", decision, note.strip())
-        store.save_case(case)
-        return case
-
-
 # ================================================================ 报价
 def estimate_quote(team: list[dict], rates_cfg: dict) -> tuple[list[QuoteLine], float]:
     """团队里每个职级：人数 × 该职级预设工时 × 费率。费率表里没有的职级不计价，并在行上说明。"""
@@ -249,109 +136,55 @@ def _duration(team: list[dict], rates_cfg: dict) -> dict:
             "note": f"按单人最大工时 {longest} 小时 ÷ 每周 {per_week} 小时估算，仅为示意；未计入客户补件和审批的等待时间"}
 
 
-# ================================================================ 审批面板的自动汇总
-def _team_of(case: Case) -> list[dict]:
-    tm = case.talent_match
-    return [{"employee_id": r.employee_id, "name": r.name, "title": r.title, "load": r.load, "languages": r.languages, "score": r.score,
-             "conflict_status": r.conflict_status} for r in (tm.recommendations if tm else [])]
-
-
-def approval_inputs(case: Case, view: dict) -> dict:
-    """两个审批面板上“系统自动汇总”的内容；全部来自已有结果，不调用模型。"""
-    rates = load_rates()
-    team = selected_team(case)
-    lines, total = estimate_quote(team, rates)
-    state = approval_state(case, view)
-    scope = [it["value"] for d in view.get("doc_summaries", []) for sec in d.get("sections", []) if sec["field"] == "scope" for it in sec["items"]][:6]
-    counts = view.get("risk_counts", {})
-    dims = [DIMENSION_LABELS[d] for d in DIM_ORDER if sum((counts.get(d) or {}).values())]
-    mat = view.get("materials") or {"open": [], "counts": {}, "summary": ""}
-    missing = [f"{r['name']}（{r['kind_label']}）" for r in mat["open"]]
-    live_risks = sorted((r for r in view.get("risks", []) if (r.get("review") or {}).get("status") != "dismissed"),
-                        key=lambda r: SEVERITY_ORDER.get(r["severity"], 9))
-    sev: dict[str, int] = {}
-    for r in live_risks:
-        sev[r["severity"]] = sev.get(r["severity"], 0) + 1
-    tm = case.talent_match
-    client = next((p["name"] for p in view.get("parties", []) if any("委托" in x or "客户" in x for x in p.get("roles", []))), case.client_alias or "未识别委托人")
-    partner = case.approvals.get("partner")
-    return {
-        "lead": {
-            "scope": scope, "scope_note": "" if scope else "客户材料里没有提取到明确的调查范围，请负责人与客户确认",
-            "method": (f"按 {'、'.join(dims) or '股权、财务、运营、诉讼、合规'} 维度核查：Agent 自动解析与翻译资料 → 核验清单 → 规则预警与引用核对 → 人工复核；"
-                       "结论只写“需核验”，不直接认定违法。"),
-            "team": team, "team_note": "" if team else ("尚未运行第 ④ 步专家匹配，没有推荐人员" if not case.talent_match else "尚未保存拟组队成员"),
-            "duration": _duration(team, rates),
-            "missing": {"count": len(missing), "items": missing, "counts": mat["counts"], "summary": mat["summary"]},
-            "risks": {"by_severity": sev, "by_dimension": counts, "top": [{"title": r["title"], "severity": r["severity"]} for r in live_risks[:5]]},
-        },
-        "partner": {
-            "client": client,
-            "client_risk": (f"本系统未做客户背景核查（客户身份、资金来源、制裁与反洗钱名单等），请合伙人按公司流程确认。"
-                            f"本案资料层面：高风险 {sev.get('high', 0)} 条，中风险 {sev.get('medium', 0)} 条，资料待办 {len(missing)} 项。"),
-            "conflicts": {
-                "checked": tm is not None,
-                "excluded": [{"employee_id": e["employee_id"], "name": e["name"], "reason": e["reason"]} for e in (tm.excluded if tm else []) if e["kind"] == "conflict"],
-                "pending": [m["name"] for m in team if m["conflict_status"] == "pending_confirmation"],
-                "note": CONFLICT_NOTE,
-            },
-            "budget": {"lines": [x.model_dump() for x in lines], "total": total, "currency": rates["currency"], "note": rates["note"],
-                       "basis": "按第 ④ 步保存的拟组队成员估算；立项必须使用审批时的同一团队"},
-            "value_note": partner.value_note if partner else "",
-            "lead_decision": state["lead"],
-        },
-    }
-
-
 # ================================================================ 立项
-def project_state(case: Case, view: dict) -> dict:
-    """立项快照是否仍对应当前有效审批：none / valid / stale（审批失效或与立项时不一致）/ archived。"""
+def project_state(case: Case, view: dict | None = None) -> dict:
+    """立项快照是否仍对应当前拟组队：none / valid / stale（立项后换了人）/ archived。"""
     p = case.project
     if not p:
         return {"status": "none", "reasons": []}
     if p.archived_as:
         return {"status": "archived", "reasons": [], "library_id": p.archived_as}
-    st = approval_state(case, view)
-    reasons = []
-    if st["partner"]["status"] != "valid" or st["partner"]["decision"] != "接案":
-        reasons.append("当前没有有效的“接案”审批：" + "；".join(st["partner"].get("reasons") or st["lead"].get("reasons") or ["审批未完成"]))
-    elif p.approval_fingerprint != case.approvals["partner"].fingerprint:
-        reasons.append("立项记录对应的是旧的审批，需要按当前审批重新确认立项")
     sel = case.talent_match.selected_team_ids if case.talent_match else []
     if list(p.team_ids) != list(sel):
-        reasons.append("立项团队与当前拟组队成员不一致")
-    return {"status": "stale" if reasons else "valid", "reasons": reasons}
+        return {"status": "stale", "reasons": ["立项团队与当前拟组队成员不一致，需要按新团队重新确认立项"]}
+    return {"status": "valid", "reasons": []}
 
 
-def register_project(store: CaseStore, case_id: str, team_ids: list[str], by: str) -> ProjectRecord:
-    if not by.strip():
-        raise WorkflowError("请填写立项人姓名")
+def project_preview(case: Case) -> dict:
+    """立项前的预估：按当前拟组队估算报价与工期，供第 ⑤ 步展示。"""
+    rates = load_rates()
+    team = selected_team(case)
+    lines, total = estimate_quote(team, rates)
+    return {"team": team, "lines": [x.model_dump() for x in lines], "total": total, "currency": rates["currency"],
+            "note": rates["note"], "duration": _duration(team, rates)}
+
+
+def register_project(store: CaseStore, case_id: str, team_ids: list[str] | None, by: str) -> ProjectRecord:
+    """按已保存的拟组队立项并估算报价。team_ids 为空时使用当前拟组队。"""
+    by = by.strip() or "未署名"
     with store.lock(case_id):
         case = store.load_case(case_id)
-        view = build_case_view(case, store)
-        st = approval_state(case, view)
-        if not (st["partner"]["status"] == "valid" and st["partner"]["decision"] == "接案" and st["lead"]["status"] == "valid"):
-            raise WorkflowError("立项需要合伙人在当前数据上给出有效的“接案”结论（审批未做、已失效或结论不是接案）")
         if case.project and case.project.archived_as:
             raise WorkflowError(f"项目已沉淀入库（{case.project.archived_as}），不能再修改组队")
-        ids = list(dict.fromkeys(team_ids))
+        if not case.talent_match:
+            raise WorkflowError("请先在第 ④ 步完成专家匹配")
+        selected = list(case.talent_match.selected_team_ids)
+        ids = list(dict.fromkeys(team_ids or selected))
         if not ids:
-            raise WorkflowError("至少选择 1 名团队成员")
-        recs = {r.employee_id: r for r in (case.talent_match.recommendations if case.talent_match else [])}
+            raise WorkflowError("请先在第 ④ 步确认至少 1 名团队成员")
+        recs = {r.employee_id: r for r in case.talent_match.recommendations}
         bad = [i for i in ids if i not in recs]
         if bad:
             raise WorkflowError(f"团队成员只能从第 ④ 步的推荐中选择（不在推荐里：{'、'.join(bad)}）")
-        approved = case.approvals["partner"].basis_detail.get("team", [])
-        if ids != [m["employee_id"] for m in approved]:
-            raise WorkflowError("立项团队必须与审批时的拟组队成员一致；如需换人，请回第 ④ 步保存后重新审批")
+        if ids != selected:
+            raise WorkflowError("立项团队必须与第 ④ 步确认的团队一致；如需换人，请先回第 ④ 步保存")
         team = [{"employee_id": i, "name": recs[i].name, "title": recs[i].title} for i in ids]
         rates = load_rates()
         lines, total = estimate_quote(team, rates)
         project = ProjectRecord(project_code=f"DD-{case.check_date.year}-{case.case_id[-4:]}", team_ids=ids, team=team, quote_lines=lines,
-                                quote_total=total, currency=rates["currency"], note=rates["note"], created_by=by.strip(),
-                                approval_fingerprint=case.approvals["partner"].fingerprint)
+                                quote_total=total, currency=rates["currency"], note=rates["note"], created_by=by)
         case.project = project
-        _audit(case, by.strip(), "project", project.project_code, "立项", f"团队 {len(ids)} 人，报价合计 {total:,.0f} {rates['currency']}（{rates['note']}）")
+        _audit(case, by, "project", project.project_code, "立项", f"团队 {len(ids)} 人，报价合计 {total:,.0f} {rates['currency']}（{rates['note']}）")
         store.save_case(case)
         return project
 
@@ -617,13 +450,48 @@ def deidentify(case: Case, view: dict, glossary: list[dict]) -> dict:
             "residuals": check, "status": "draft_needs_review"}
 
 
+def auto_scrub(text: str, case: Case, view: dict, glossary: list[dict], max_passes: int = 5) -> tuple[str, list[dict]]:
+    """不经人工复核时由 Agent 自动清除残留：确定残留与疑似名称都替换为“××”，直到残留检查不再命中（最多 max_passes 轮）。"""
+    removed: list[dict] = []
+    for _ in range(max_passes):
+        check = scan_residuals(text, case, view, glossary)
+        hits = check["leaks"] + check["suspected"]
+        if not hits:
+            break
+        for h in sorted(hits, key=lambda x: -x["start"]):
+            text = text[:h["start"]] + "××" + text[h["end"]:]
+            removed.append({"term": h["term"], "kind": h["kind"]})
+    return text, removed
+
+
+def archive_preview(case: Case, view: dict, glossary: list[dict]) -> dict:
+    """第 ⑤ 步展示用：Agent 自动脱敏后将要写入案例库的内容与检查结果（人不需要复核文本）。"""
+    d = deidentify(case, view, glossary)
+    final, removed = auto_scrub(d["card"]["summary"], case, view, glossary)
+    check = scan_residuals(final, case, view, glossary)
+    return {"card": {**d["card"], "summary": final}, "replacements": len(d["replacements"]) + len(removed),
+            "auto_removed": removed, "clean": not (check["leaks"] or check["suspected"]), "checked_terms": check["checked_terms"],
+            "note": check["note"]}
+
+
+def authorize_archive(store: CaseStore, talent_store: TalentStore, case_id: str, by: str) -> str:
+    """人工只做授权：Agent 生成并自动清理脱敏文本，残留检查全部通过后写入案例库。"""
+    case = store.load_case(case_id)
+    view = build_case_view(case, store)
+    glossary = load_glossary(store.case_dir(case_id))
+    prev = archive_preview(case, view, glossary)
+    if not prev["clean"]:
+        raise WorkflowError("自动脱敏后残留检查仍有命中，未写入案例库；请联系知识管理员处理")
+    return archive_case(store, talent_store, case_id, True, by.strip() or "未署名", prev["card"]["summary"], [], auto=True)
+
+
 def archive_case(store: CaseStore, talent_store: TalentStore, case_id: str, authorized: bool, by: str,
-                 summary: str | None = None, confirmed_suspected: list[str] | None = None) -> str:
-    """把人工复核后的脱敏案例卡写入共享案例库，返回 LIB 编号。
-    前置条件：已立项、两级审批在当前数据上有效且为“接案”、立项快照与当前审批和团队一致、人工授权、
-    复核后的文本没有确定残留，疑似名称已逐条确认。任何一步不满足都不写入；写入后保存失败会回滚案例库。"""
+                 summary: str | None = None, confirmed_suspected: list[str] | None = None, auto: bool = False) -> str:
+    """把脱敏案例卡写入共享案例库，返回 LIB 编号。
+    前置条件：已立项、立项快照与当前团队一致、人工授权、文本没有确定残留，疑似名称已确认或已被自动清除。
+    任何一步不满足都不写入；写入后保存失败会回滚案例库。"""
     if not authorized:
-        raise WorkflowError("写入案例库需要先勾选授权（确认已核对脱敏结果）")
+        raise WorkflowError("写入案例库需要先授权")
     if not by.strip():
         raise WorkflowError("请填写操作人姓名")
     with store.lock(case_id):
@@ -648,13 +516,17 @@ def archive_case(store: CaseStore, talent_store: TalentStore, case_id: str, auth
         pending = [x["term"] for x in check["suspected"] if x["term"] not in (confirmed_suspected or [])]
         if pending:
             raise WorkflowError(f"有 {len(pending)} 处疑似名称需逐条确认不可识别（{'、'.join(pending[:5])}），或修改文本后再试")
-        card = {**d["card"], "summary": final, "deid_status": f"人工复核通过（{by.strip()}）；自动残留检查未发现已知名称/编号，不保证绝对匿名"}
+        how = (f"Agent 自动脱敏并通过残留检查；{by.strip()} 授权写入（未逐句人工复核）" if auto
+               else f"人工复核通过（{by.strip()}）")
+        card = {**d["card"], "summary": final, "deid_status": f"{how}；自动残留检查未发现已知名称/编号，不保证绝对匿名"}
         lib_id = talent_store.add_case(card)
         try:
             case.project.archived_as, case.project.archived_by, case.project.archived_at = lib_id, by.strip(), now_iso()
             case.project.deid_review = {"draft": d["card"]["summary"], "final": final, "edited": final != d["card"]["summary"], "by": by.strip(),
-                                        "at": now_iso(), "confirmed_suspected": list(confirmed_suspected or []), "checked_terms": check["checked_terms"]}
-            _audit(case, by.strip(), "library", lib_id, "沉淀案例", f"脱敏替换 {len(d['replacements'])} 处；人工{'修改' if final != d['card']['summary'] else '未修改'}草稿")
+                                        "at": now_iso(), "confirmed_suspected": list(confirmed_suspected or []), "checked_terms": check["checked_terms"],
+                                        "mode": "auto" if auto else "manual"}
+            _audit(case, by.strip(), "library", lib_id, "沉淀案例",
+                   f"脱敏替换 {len(d['replacements'])} 处；" + ("Agent 自动清理残留，人工授权写入" if auto else f"人工{'修改' if final != d['card']['summary'] else '未修改'}草稿"))
             store.save_case(case)
         except Exception:
             talent_store.remove_case(lib_id)
@@ -662,65 +534,62 @@ def archive_case(store: CaseStore, talent_store: TalentStore, case_id: str, auth
         return lib_id
 
 
-# ================================================================ 六步的真实状态（侧栏、页首与按钮共用）
-STEP_STATUS_LABELS = {"not_started": "未开始", "in_progress": "处理中", "attention": "待处理", "reapprove": "需重新审批", "blocked": "受阻",
+# ================================================================ 五步的真实状态（流程栏、页首与按钮共用）
+STEP_STATUS_LABELS = {"not_started": "未开始", "in_progress": "进行中", "attention": "需要你", "waiting": "等待客户", "blocked": "受阻",
                       "done": "已完成"}
 
 
 def step_status(case: Case | None, view: dict | None, active_run: dict | None = None) -> list[dict]:
-    """每一步：status / label / reason / action。规则与后端校验一致：审批失效不会显示已完成，立项快照过期不会显示已完成。"""
+    """每一步：status / label / reason / action。status 为 attention 表示需要人来操作。"""
+    from .outreach import outreach_state
+
     def s(status, reason="", action=""):
         return {"status": status, "label": STEP_STATUS_LABELS[status], "reason": reason, "action": action}
     if not case or view is None:
-        return [s("not_started", "请先新建或选择案件", "新建案件")] + [s("not_started")] * 5
+        return [s("attention", "输入目标公司名称，Agent 去资料库找文件夹", "新建案例")] + [s("not_started")] * 4
     out = []
     docs = case.documents
-    out.append(s("done", f"已上传 {len(docs)} 份文件") if docs else s("not_started", "尚未上传客户资料", "上传文件"))
+    if docs:
+        out.append(s("done", f"已从{'文件夹' if case.source_folder else '案件'}读取 {len(docs)} 份文件"))
+    else:
+        out.append(s("attention", "没有找到可读取的文件：请把资料放进公司文件夹后重新扫描", "重新扫描文件夹"))
     pending_docs = [d for d in docs if d.parse_status in ("pending", "ocr_pending") and not d.duplicate_of]
     if active_run and active_run.get("running"):
-        out.append(s("in_progress", "Agent 正在处理"))
+        out.append(s("in_progress", "Agent 正在解析、翻译和核对来源"))
     elif not case.run_ids:
-        out.append(s("not_started", "尚未运行 Agent", "运行 Agent") if docs else s("not_started", "先上传文件"))
+        out.append(s("not_started", "读取文件后自动运行") if docs else s("not_started", "等待文件"))
     elif active_run and active_run.get("status") == "failed":
-        out.append(s("blocked", f"上次运行失败：{active_run.get('error', '')}", "查看错误后重新运行"))
+        out.append(s("blocked", f"上次运行失败：{active_run.get('error', '')}", "重新运行"))
     elif pending_docs:
-        out.append(s("attention", f"{len(pending_docs)} 份新文件尚未分析，现有结果待更新", "运行 Agent"))
+        out.append(s("in_progress", f"{len(pending_docs)} 份新文件等待分析"))
     else:
-        out.append(s("done", "已完成解析与分析"))
-    mat = view.get("materials", {}).get("counts", {})
+        out.append(s("done", "解析、翻译与来源核对已完成"))
     if not case.run_ids:
-        out.append(s("not_started", "分析后生成资料待办"))
-    elif mat.get("open"):
-        out.append(s("attention", view["materials"]["summary"], "处理资料待办"))
+        out.append(s("not_started", "分析后生成缺件清单"))
     else:
-        out.append(s("done", "资料待办已清空"))
+        o = outreach_state(case, view)
+        if o["pending"]:
+            out.append(s("attention", f"有 {o['pending']} 项缺件待你核实", "核实缺件"))
+        elif o["request_items"] and not o["sent_current"]:
+            out.append(s("attention", f"补件邮件已写好（{len(o['request_items'])} 项），待你发送", "发送邮件"))
+        elif o["request_items"]:
+            out.append(s("waiting", "补件邮件已发送，客户回传后放进文件夹并重新扫描"))
+        else:
+            out.append(s("done", "资料齐备，无需补件"))
     tm = case.talent_match
     if not tm:
-        out.append(s("not_started", "尚未进行专家匹配", "运行专家匹配"))
+        out.append(s("not_started", "进入此步时 Agent 自动匹配"))
     elif not tm.selected_team_ids:
-        out.append(s("attention", "尚未保存拟组队成员", "勾选并保存团队"))
+        out.append(s("attention", "Agent 已推荐人选，待你确认团队", "确认团队"))
     else:
-        out.append(s("done", f"拟组队 {len(tm.selected_team_ids)} 人"))
-    st = approval_state(case, view)
-    lead, partner = st["lead"], st["partner"]
-    if "invalidated" in (lead["status"], partner["status"]):
-        why = (lead.get("reasons") or partner.get("reasons") or [""])[0]
-        out.append(s("reapprove", f"审批已失效：{why}", "重新审批"))
-    elif lead["status"] == "none":
-        out.append(s("not_started", "等待项目负责人审批", "负责人审批"))
-    elif partner["status"] == "none":
-        out.append(s("in_progress", f"负责人：{lead['decision']}；等待合伙人审批", "合伙人审批"))
-    elif partner["decision"] != "接案":
-        out.append(s("blocked", f"合伙人结论：{partner['decision']}"))
-    else:
-        out.append(s("done", "两级审批有效：接案"))
+        out.append(s("done", f"团队 {len(tm.selected_team_ids)} 人"))
     ps = project_state(case, view)
     if ps["status"] == "none":
-        out.append(s("not_started", "审批通过后立项", "创建项目"))
+        out.append(s("attention", "确认立项", "确认立项") if tm and tm.selected_team_ids else s("not_started", "确认团队后立项"))
     elif ps["status"] == "stale":
-        out.append(s("reapprove", ps["reasons"][0], "重新确认立项"))
+        out.append(s("attention", ps["reasons"][0], "重新确认立项"))
     elif ps["status"] == "archived":
-        out.append(s("done", f"已归档 {ps['library_id']}"))
+        out.append(s("done", f"已写入案例库 {ps['library_id']}"))
     else:
-        out.append(s("in_progress", "已立项，待脱敏复核后归档", "脱敏复核"))
+        out.append(s("attention", "已立项，待你授权写入案例库", "授权写入"))
     return out

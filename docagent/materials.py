@@ -37,7 +37,7 @@ def _expiry_dates(case: Case, doc_id: str) -> list[str]:
             and f.normalized.get("date") and f.evidence_status != "insufficient"]
 
 
-def _valid_successor(case: Case, doc_id: str) -> dict | None:
+def valid_successor(case: Case, doc_id: str) -> dict | None:
     """同类文件里有一份载明有效期未届满、名称相近的新文件 → 视为已提供有效新版本。"""
     old = case.doc(doc_id)
     if not old:
@@ -107,7 +107,7 @@ def build_material_ledger(case: Case, checklist: list[dict], events: list[dict])
     for r in raw:
         ov = overrides.get(r["key"])
         if r["kind"] == "expired" and not ov:
-            succ = next((s for s in (_valid_successor(case, x) for x in r["doc_ids"]) if s), None)
+            succ = next((s for s in (valid_successor(case, x) for x in r["doc_ids"]) if s), None)
             if succ:
                 resolved.append({**r, "kind": "resolved", "from_kind": "expired", "resolution": "发现有效新版本",
                                  "resolution_note": f"{succ['doc_name']}（有效期至 {succ['expiry']}）", "by": "系统比对", "at": ""})

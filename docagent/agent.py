@@ -701,7 +701,7 @@ class Agent:
         dismissed = set(self.case.dismissed_facts)
         valid = [f for f in self.case.facts if f.evidence_status != "insufficient" and f.fact_id not in dismissed]
         strings: dict[str, str] = {}
-        for text in [f.value for f in valid] + [x for r in self.case.risks for x in (r.title, r.description)]:
+        for text in [f.value for f in valid] + [x for r in self.case.risks for x in (r.title, r.description, r.recommended_action)]:
             if text and text.strip():
                 strings[short_hash(text, 12)] = text
         glossary = load_glossary(self.store.case_dir(self.case_id))
@@ -747,7 +747,7 @@ class Agent:
             tr = done.get(short_hash(f.value, 12))
             f.translations = {**{k: v for k, v in f.translations.items() if k != tgt}, **({tgt: tr} if tr else {})}
         for r in self.case.risks:
-            parts = {k: done[h] for k, text in (("title", r.title), ("description", r.description)) if (h := short_hash(text, 12)) in done}
+            parts = {k: done[h] for k, text in (("title", r.title), ("description", r.description), ("action", r.recommended_action)) if (h := short_hash(text, 12)) in done}
             r.translations = {**{k: v for k, v in r.translations.items() if k != tgt}, **({tgt: parts} if parts else {})}
         self.store.write_json(self.case_id, cache_name, {"glossary_version": gv, "target_lang": tgt, "items": done})
         total, missing = len(strings), len(strings) - len(done)

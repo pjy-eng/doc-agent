@@ -35,7 +35,7 @@ class LLMResult:
 
 
 def provider_label_for(mode: str, model: str = "") -> str:
-    return {"demo": "演示规则（非模型）", "ollama": f"本机 Qwen（{model}）", "claude": f"Claude API（{model}）"}.get(mode, mode)
+    return {"demo": "演示规则（非模型）", "ollama": f"本机 Qwen（{model}）", "claude": f"API（{model}）"}.get(mode, mode)
 
 
 class BaseLLM:
@@ -74,8 +74,11 @@ def get_llm(settings: Settings, mode: str | None = None) -> BaseLLM:
     if mode == "real":  # 旧名称，等同 claude
         mode = "claude"
     if mode == "claude":
+        from .openai_compat import OpenAICompatLLM, api_format
         from .real import AnthropicLLM
 
+        if api_format() == "openai":  # 地址是 OpenAI 兼容的 chat/completions（多数中转站、DeepSeek 官方）
+            return OpenAICompatLLM(settings)
         return AnthropicLLM(settings)  # 缺少密钥时抛出 LLMError("no_api_key")
     if mode == "ollama":
         from .ollama import OllamaLLM

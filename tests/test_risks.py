@@ -75,6 +75,21 @@ def test_expired_certificate_vs_valid_one():
     assert not _by(_risks([make_fact("D002", "date", "x", date="2026-01-01", date_type="expiry")], [contract]), "R-EXP")  # 只检查证照类
 
 
+def test_expired_certificate_downgraded_when_renewed_version_provided():
+    old = make_doc("D001", "质量管理体系认证证书_ISO9001.pdf", "entity_cert")
+    new = make_doc("D002", "质量管理体系认证证书_ISO9001_2026换证.pdf", "entity_cert")
+    other = make_doc("D003", "高新技术企业证书.pdf", "entity_cert")
+    f_old = make_fact("D001", "date", "有效期届满：2026-11-20", date="2026-11-20", date_type="expiry")
+    f_new = make_fact("D002", "date", "有效期届满：2029-11-30", date="2029-11-30", date_type="expiry")
+    f_other = make_fact("D003", "date", "有效期届满：2030-01-01", date="2030-01-01", date_type="expiry")
+    r = _by(_risks([f_old, f_new], [old, new]), "R-EXP")
+    assert len(r) == 1 and r[0].severity == "low" and r[0].title.startswith("已提供新证书，待确认") and "2029-11-30" in r[0].title
+    assert r[0].risk_id == _by(_risks([f_old], [old]), "R-EXP")[0].risk_id  # 同一问题 ID 不变
+    assert _by(_risks([f_old, f_other], [old, other]), "R-EXP")[0].severity == "high"  # 名称不同的其他证书不算续期
+    f_new_expired = make_fact("D002", "date", "有效期届满：2026-11-30", date="2026-11-30", date_type="expiry")
+    assert _by(_risks([f_old, f_new_expired], [old, new]), "R-EXP")[0].severity == "high"  # 新文件也过期了不算
+
+
 def test_pledge_audit_coc_related_party_rules():
     pledge = make_fact("D001", "risk_clue", "股权质押：远桥 持有的 60% 股权已质押给某银行", dimension="equity", percent=60.0)
     aud = make_fact("D002", "audit_status", "审计意见：保留意见", opinion="qualified")

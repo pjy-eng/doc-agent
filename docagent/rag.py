@@ -276,6 +276,23 @@ def _template_reasons(evidence: list[dict]) -> list[dict]:
     return out
 
 
+def _translate_reasons(llm, model_reasons: dict[str, list[dict]], notes: list[str]) -> None:
+    """界面切到韩文时显示的推荐理由译文（text_ko）。翻译失败不影响推荐，只是韩文界面显示原文。"""
+    items = [{"id": f"{eid}#{i}", "text": r["text"]} for eid, rs in model_reasons.items() for i, r in enumerate(rs)]
+    if not items or not hasattr(llm, "translate"):
+        return
+    try:
+        res = llm.translate(items, "zh", "ko", [])
+    except Exception as e:  # 译文只是界面辅助，任何失败都不影响推荐结果
+        notes.append(f"推荐理由的韩文译文生成失败（{e}）：韩文界面显示中文原文")
+        return
+    got = {i["id"]: i["translation"] for i in res.data.get("items", []) if str(i.get("translation", "")).strip()}
+    for eid, rs in model_reasons.items():
+        for i, r in enumerate(rs):
+            if f"{eid}#{i}" in got:
+                r["text_ko"] = got[f"{eid}#{i}"]
+
+
 def match_experts(case: Case, view: dict, store: TalentStore, embedder: Embedder, criteria: MatchCriteria, llm, aliases: dict[str, str]) -> TalentMatchResult:
     notes: list[str] = []
     if embedder.note:
@@ -371,6 +388,7 @@ def match_experts(case: Case, view: dict, store: TalentStore, embedder: Embedder
                         dropped += 1
             if dropped:
                 notes.append(f"模型给出的理由中有 {dropped} 条引用了不存在或未召回的记录，已丢弃")
+            _translate_reasons(llm, model_reasons, notes)
         except LLMError as e:
             notes.append(f"模型生成理由失败（{e}）：改用检索命中记录的模板理由，理由内容不是模型生成")
     else:

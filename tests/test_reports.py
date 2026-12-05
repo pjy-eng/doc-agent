@@ -1,7 +1,7 @@
 """内部版（中文）与客户版（韩文）报告。
 
-客户版：全部韩文标签，事实/风险用韩文译文，没有译文就显示原文并标注“（원문）”，不含证据不足项、内部说明、审批意见和执行日志。
-内部版：中文，含缺件清单、风险及证据、补件前后对比、审批状态和方法说明。
+客户版：全部韩文标签，事实/风险用韩文译文，没有译文就显示原文并标注“（원문）”，不含证据不足项、内部说明、立项人和执行日志。
+内部版：中文，含缺件清单、风险及证据、补件前后对比、立项状态和方法说明。
 """
 import re
 
@@ -11,13 +11,12 @@ from helpers import make_case, make_doc, make_fact
 from docagent.caseview import build_case_view
 from docagent.models import ChecklistItem, RiskFinding, RoundRecord, SourceReference, TalentMatchResult, TalentRecommendation
 from docagent.reports import KO_LABELS, render_html, render_markdown
-from docagent.workflow import LEAD_CHECKS, PARTNER_CHECKS, record_approval
+from docagent.workflow import register_project
 
 LIDA = "苏州立达精密机械有限公司"
 QWEN = "本机 Qwen（qwen3-vl:8b-instruct）"
 RISK_QUOTE = "被告应于判决生效后十日内支付货款"
 INSUFFICIENT = "乙方应在三十日内付款（证据不足的事实）"
-NOTE = "内部意见：报价偏高请再议"
 
 
 @pytest.fixture
@@ -79,10 +78,10 @@ def test_client_report_marks_untranslated(rcase, store, render):
 
 @pytest.mark.parametrize("render", [render_html, render_markdown])
 def test_client_report_excludes_internal_content(rcase, store, render):
-    record_approval(store, "CRP00001", "lead", "有条件可行", {}, NOTE, "王负责人")
+    register_project(store, "CRP00001", None, "王负责人")
     c = store.load_case("CRP00001")
     out = render(c, view_of(store, c), "client", QWEN)
-    for secret in (NOTE, "执行日志", "审批意见", RISK_QUOTE, "规则 R-LIT", "请客户提供履行凭证", "证据不足", "R-LIT"):
+    for secret in ("王负责人", "执行日志", RISK_QUOTE, "规则 R-LIT", "请客户提供履行凭证", "证据不足", "R-LIT"):
         assert secret not in out, secret
     assert "감사보고서" in out and "최근 2개 사업연도 감사보고서" in out  # 补件请求用韩文名称
 
@@ -94,15 +93,14 @@ def test_client_report_headings_are_korean(rcase, store):
     assert KO_LABELS["client_title"] == "고객용 실사 요약" and KO_LABELS["risks"] == "주요 리스크" and KO_LABELS["timeline"] == "타임라인"
 
 
-def test_client_report_status_is_draft_until_both_levels_approve(rcase, store):
+def test_client_report_status_is_draft_until_project_confirmed(rcase, store):
     html = render_html(rcase, view_of(store, rcase), "client", QWEN)
-    assert "초안" in html and "검토 완료" not in html
-    record_approval(store, "CRP00001", "lead", "可行", {k: True for k in LEAD_CHECKS}, "", "王负责人")
-    record_approval(store, "CRP00001", "partner", "接案", {k: True for k in PARTNER_CHECKS}, "", "李合伙人")
+    assert "초안" in html and "확인 완료" not in html
+    register_project(store, "CRP00001", None, "王负责人")
     c = store.load_case("CRP00001")
     ok = render_html(c, view_of(store, c), "client", QWEN)
-    assert "검토 완료" in ok and "초안" not in ok.split("<h2>")[0]
-    assert "王负责人" not in ok and "李合伙人" not in ok  # 审批人姓名是内部信息
+    assert "확인 완료" in ok and "초안" not in ok.split("<h2>")[0]
+    assert "王负责人" not in ok  # 立项人姓名是内部信息
 
 
 # ---------------------------------------------------------------- 内部版
@@ -116,11 +114,11 @@ def test_internal_report_has_checklist_risks_rounds(rcase, store, render):
 
 
 @pytest.mark.parametrize("render", [render_html, render_markdown])
-def test_internal_report_shows_approval_state_and_talent_match(rcase, store, render):
-    record_approval(store, "CRP00001", "lead", "有条件可行", {}, NOTE, "王负责人")
+def test_internal_report_shows_project_and_talent_match(rcase, store, render):
+    register_project(store, "CRP00001", None, "王负责人")
     c = store.load_case("CRP00001")
     out = render(c, view_of(store, c), "internal", QWEN)
-    assert "审批状态" in out and "王负责人" in out and "有条件可行" in out and NOTE in out
+    assert "立项与报价" in out and "已确认" in out and "王负责人" in out
     assert "陈语彤" in out and "向量检索 + 规则重排" in out
 
 

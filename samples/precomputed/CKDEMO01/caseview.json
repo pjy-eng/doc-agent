@@ -749,7 +749,8 @@
      "verify_note": "摘录与原文一致",
      "claimed_location": "块 b0005"
     }
-   ]
+   ],
+   "action_tr": "해당 지분 질권이 이미 공상 변경 등기를 완료했는지, 그리고 다른 우선권이 존재하는지 여부를 확인할 필요가 있습니다."
   },
   {
    "risk_id": "R-MODEL-08509fe4",
@@ -791,7 +792,8 @@
      "verify_note": "摘录与原文一致",
      "claimed_location": "块 b0006"
     }
-   ]
+   ],
+   "action_tr": "해당 조항이 실제 집행 과정에서 준수되었는지, 제한적 양도 장애가 존재하는지 여부를 확인할 필요가 있습니다."
   },
   {
    "risk_id": "R-MODEL-1a649e3d",
@@ -833,7 +835,8 @@
      "verify_note": "摘录与原文一致",
      "claimed_location": "块 b0012"
     }
-   ]
+   ],
+   "action_tr": "행정처분 기록 및 모든 허가증서의 유효기간을 확인할 필요가 있습니다."
   },
   {
    "risk_id": "R-MODEL-23a6db36",
@@ -875,7 +878,8 @@
      "verify_note": "摘录与原文一致",
      "claimed_location": "块 b0006"
     }
-   ]
+   ],
+   "action_tr": "해당 한정의견의 구체적인 내용 및 재무제표에 대한 영향 정도를 확인할 필요가 있습니다."
   },
   {
    "risk_id": "R-MODEL-2669f140",
@@ -917,7 +921,8 @@
      "verify_note": "摘录与原文一致",
      "claimed_location": "块 b0007"
     }
-   ]
+   ],
+   "action_tr": "해당 담보가 내부 의사결정 절차를 이행했는지, 그리고 특수관계자의 채무상환 능력을 확인할 필요가 있습니다."
   },
   {
    "risk_id": "R-MODEL-2b47e52f",
@@ -959,7 +964,8 @@
      "verify_note": "摘录与原文一致",
      "claimed_location": "块 b0010"
     }
-   ]
+   ],
+   "action_tr": "핵심 공급계약 및 경영권 변경 조항의 구체적인 내용을 확인할 필요가 있습니다."
   },
   {
    "risk_id": "R-MODEL-31cc8ba6",
@@ -1001,7 +1007,8 @@
      "verify_note": "摘录与原文一致",
      "claimed_location": "块 b0005"
     }
-   ]
+   ],
+   "action_tr": "동종 비특수관계 공급업체 견적의 취득 방식 및 평가 근거를 확인할 필요가 있습니다."
   },
   {
    "risk_id": "R-MODEL-32b1fd3f",
@@ -1043,7 +1050,8 @@
      "verify_note": "摘录与原文一致",
      "claimed_location": "块 b0004"
     }
-   ]
+   ],
+   "action_tr": "특수관계자가 대상회사의 이사회 또는 핵심 직위에 자리를 차지하고 있는지 여부를 확인할 필요가 있습니다."
   },
   {
    "risk_id": "R-MODEL-3b982300",
@@ -1085,7 +1093,8 @@
      "verify_note": "摘录与原文一致",
      "claimed_location": "块 b0008"
     }
-   ]
+   ],
+   "action_tr": "확인할 필요가 있습니다: 공급업체의 현재 지분 구조 및 잠재적인 경영권 변경 위험이 존재하는지 여부."
   },
   {
    "risk_id": "R-MODEL-9078c0b7",
@@ -1127,7 +1136,8 @@
      "verify_note": "摘录与原文一致",
      "claimed_location": "块 b0008"
     }
-   ]
+   ],
+   "action_tr": "해당 부분 매출채권의 회수 가능성 및 경영진이 대손충당금을 설정하지 않은 것의 합리성을 확인할 필요가 있습니다."
   },
   {
    "risk_id": "R-MODEL-93495efd",
@@ -1169,7 +1179,8 @@
      "verify_note": "摘录与原文一致",
      "claimed_location": "块 b0005"
     }
-   ]
+   ],
+   "action_tr": "2025년도 감사보고서의 작성 진행 상황 및 예상 완료일의 합리성을 확인할 필요가 있습니다."
   },
   {
    "risk_id": "R-MODEL-98aa1438",
@@ -1211,7 +1222,8 @@
      "verify_note": "摘录与原文一致",
      "claimed_location": "块 b0004"
     }
-   ]
+   ],
+   "action_tr": "각 유한파트너 주주의 실제 지배인 및 자금 출처를 확인할 필요가 있습니다."
   },
   {
    "risk_id": "R-MODEL-ba59dd1c",
@@ -1253,7 +1265,8 @@
      "verify_note": "摘录与原文一致",
      "claimed_location": "块 b0008"
     }
-   ]
+   ],
+   "action_tr": "해당 문서가 실제 회사 문서인지, 또는 교육용 사례인지 확인이 필요합니다."
   },
   {
    "risk_id": "R-MODEL-bff2d70a",
@@ -1295,7 +1308,8 @@
      "verify_note": "摘录与原文一致",
      "claimed_location": "块 b0006"
     }
-   ]
+   ],
+   "action_tr": "해당 처벌이 회사의 현재 운영 자격이나 향후 환경 규제 준수 비용에 영향을 미치는지 확인이 필요합니다."
   },
   {
    "risk_id": "R-MODEL-c9fd747f",
@@ -1337,7 +1351,8 @@
      "verify_note": "摘录与原文一致",
      "claimed_location": "块 b0009"
     }
-   ]
+   ],
+   "action_tr": "최근 두 회계연도의 감사보고서와 경영진 설명에 기재된 수익 데이터가 일치하는지 확인이 필요합니다."
   },
   {
    "risk_id": "R-MODEL-e9530397",
@@ -1379,7 +1394,8 @@
      "verify_note": "摘录与原文一致",
      "claimed_location": "块 b0008"
     }
-   ]
+   ],
+   "action_tr": "대상 회사의 주주명부 및 지분 질권 등기 문서를 확인할 필요가 있습니다."
   },
   {
    "risk_id": "R-MODEL-f4c85263",
@@ -1421,7 +1437,8 @@
      "verify_note": "摘录与原文一致",
      "claimed_location": "块 b0011"
     }
-   ]
+   ],
+   "action_tr": "진행 중이거나 이미 확정된 모든 민사소송 및 판결 금액 기록을 확인할 필요가 있습니다."
   }
  ],
  "risk_counts": {

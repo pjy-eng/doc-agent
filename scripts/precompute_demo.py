@@ -20,7 +20,8 @@ from docagent.llm import get_llm  # noqa: E402
 from docagent.llm.ollama import ollama_status  # noqa: E402
 from docagent.rag import MatchCriteria, TalentStore, get_embedder, match_experts  # noqa: E402
 from docagent.templates import load_glossary  # noqa: E402
-from docagent.workflow import LEAD_CHECKS, PARTNER_CHECKS, record_approval, register_project  # noqa: E402
+from docagent.folders import read_contact_file, resolve_folder  # noqa: E402
+from docagent.workflow import register_project, select_team  # noqa: E402
 from docagent.storage import CaseStore  # noqa: E402
 
 SAMPLES = ROOT / "samples" / "case_hengyuan"
@@ -44,6 +45,14 @@ def generate(mode: str, output: Path = DEFAULT_OUT, data_dir: Path | None = None
             raise RuntimeError(f"缺少模型：chat={settings.ollama_model} ({status['chat_model_ok']}), embed={settings.ollama_embed_model} ({status['embed_model_ok']})")
     store = CaseStore(settings)
     case = service.create_case(store, "恒远科技收购尽调 · 预计算演示案卷（虚构）", client_alias="한빛인베스트먼트（虚构）", case_id="CKDEMO01")
+    with store.lock(case.case_id):
+        c = store.load_case(case.case_id)
+        c.target_company = c.source_folder = "上海恒远智能科技有限公司"
+        try:
+            c.contact = read_contact_file(resolve_folder(c.source_folder))
+        except ValueError:
+            pass
+        store.save_case(c)
     expected = __import__("json").loads((SAMPLES / "expected.json").read_text("utf-8"))
     timed("准备第一批资料", lambda: service.add_paths(store, case.case_id, [SAMPLES / "initial" / n for n in expected["initial"]]))
     run1 = timed("第一批 Agent 分析", lambda: service.run_agent(store, case.case_id, settings, trigger="precompute-initial"))
@@ -73,14 +82,9 @@ def generate(mode: str, output: Path = DEFAULT_OUT, data_dir: Path | None = None
         raise RuntimeError(f"补件后 Agent 未完成：{run2.status} · {run2.error}")
     result = timed("补件后专家匹配", do_match)
     selected = [r.employee_id for r in result.recommendations[:3]]
-    with store.lock(case.case_id):
-        current = store.load_case(case.case_id)
-        current.talent_match.review.note = ",".join(selected)
-        store.save_case(current)
-    record_approval(store, case.case_id, "lead", "可行", {x: True for x in LEAD_CHECKS}, "演示预填：请现场复核", "项目负责人（演示预填）")
-    record_approval(store, case.case_id, "partner", "接案", {x: True for x in PARTNER_CHECKS}, "演示预填：请现场复核", "合伙人（演示预填）", "虚构演示项目")
+    select_team(store, case.case_id, selected, "项目负责人（演示预填）")
     register_project(store, case.case_id, selected, "项目负责人（演示预填）")
-    print("审批与立项：已预填（演示用预填，非真实人员决定）")
+    print("组队与立项：已预填（演示用预填，非真实人员决定）")
 
     out = Path(output)
     staging = out.with_name(out.name + ".next")

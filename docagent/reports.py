@@ -1,9 +1,9 @@
 """报告导出：内部版（中文）/ 客户版（韩文），各有 HTML 与 Markdown。
 
 报告只读取案件视图（caseview，与界面图表相同的一份已校验数据）；两种格式由同一份“内容块”渲染，内容不会不一致。
-- 内部版：中文；含缺件清单、各维度风险及证据、关键事件、主体关系、文件摘要、补件前后对比、专家匹配与审批状态、方法与限制。
-- 客户版：韩文；事实和风险用韩文译文，没有译文的显示原文并标注“（원문）”；不含证据不足项、内部说明、规则编号、审批人与意见、执行日志。
-- “已审核”只看第 ⑤ 步两级审批的结果（见 report_status）：数据变化后审批失效，报告回到草稿。
+- 内部版：中文；含缺件清单、各维度风险及证据、关键事件、主体关系、文件摘要、补件前后对比、专家匹配与立项状态、方法与限制。
+- 客户版：韩文；事实和风险用韩文译文，没有译文的显示原文并标注“（원문）”；不含证据不足项、内部说明、规则编号、立项人与意见、执行日志。
+- “已确认”只看第 ⑤ 步立项是否有效（见 report_status）：立项后换人，报告回到草稿。
 - 报告不下“违法”结论，风险条目的口径是“需核验”。
 """
 from __future__ import annotations
@@ -15,7 +15,7 @@ from .llm.base import provider_label_for
 from .materials import client_request_lines
 from .models import CHECKLIST_LABELS, LANG_LABELS, Case
 from .templates import DIMENSION_LABELS_KO
-from .workflow import approval_state
+from .workflow import project_state
 
 CSS = """
 body{font-family:-apple-system,"PingFang SC","Apple SD Gothic Neo","Hiragino Sans GB","Microsoft YaHei",sans-serif;max-width:980px;margin:24px auto;padding:0 20px;color:#1f2933;line-height:1.6}
@@ -51,23 +51,20 @@ CLIENT_HIDDEN_FIELDS = ("obligation", "condition", "request", "risk_clue")  # �
 
 # ================================================================ 状态
 def report_status(case: Case, kind: str, view: dict) -> tuple[str, str]:
-    """报告是否“已审核”只看第 ⑤ 步的两级审批：负责人和合伙人都有效、且合伙人结论为“接案”才算已审核。内部版与客户版相同。"""
-    st = approval_state(case, view)
-    lead, partner = st["lead"], st["partner"]
-    if lead["status"] == "valid" and partner["status"] == "valid" and partner["decision"] == "接案":
-        a, b = case.approvals["lead"], case.approvals["partner"]
-        return "approved", f"已审核（项目负责人 {a.by}：{a.decision}；合伙人 {b.by}：{b.decision}，{b.at}）"
-    if "invalidated" in (lead["status"], partner["status"]):
-        return "invalidated", "审核已失效：审批后数据或推荐人员已变化，需重新审批（当前为草稿）"
-    if partner["status"] == "valid":
-        return "draft", f"草稿：合伙人结论为“{partner['decision']}”，报告不标为已审核"
-    return "draft", "草稿：未经两级人工审批（项目负责人 → 合伙人），不得直接对外使用"
+    """报告是否“已确认”只看第 ⑤ 步立项：按当前团队立项有效（或已归档）才算已确认。内部版与客户版相同。"""
+    ps = project_state(case, view)
+    p = case.project
+    if ps["status"] in ("valid", "archived"):
+        return "approved", f"已确认（{p.created_by} 于 {p.created_at[:16].replace('T', ' ')} 确认立项 {p.project_code}）"
+    if ps["status"] == "stale":
+        return "invalidated", "立项已失效：立项后团队有变化，需重新确认立项（当前为草稿）"
+    return "draft", "草稿：尚未确认立项，不得直接对外使用"
 
 
 def _status_ko(status: str) -> str:
-    return {"approved": "검토 완료 — 내부 2단계 승인(프로젝트 책임자 → 파트너)이 끝난 문서입니다.",
-            "invalidated": "검토 무효 — 승인 이후 자료가 바뀌어 재승인이 필요합니다(현재는 초안).",
-            }.get(status, "초안 — 내부 승인 전 문서이므로 고객에게 전달하기 전에 검토가 필요합니다.")
+    return {"approved": "확인 완료 — 프로젝트 등록이 확인된 문서입니다.",
+            "invalidated": "확인 무효 — 등록 이후 팀이 바뀌어 재확인이 필요합니다(현재는 초안).",
+            }.get(status, "초안 — 프로젝트 등록 전 문서이므로 고객에게 전달하기 전에 검토가 필요합니다.")
 
 
 # ================================================================ 内容块 → HTML / Markdown
@@ -248,7 +245,7 @@ def _internal_blocks(case: Case, view: dict, label: str, status: tuple[str, str]
     else:
         b.append(("muted", "还没有运行记录。"))
 
-    b.append(("h2", "八、专家匹配与审批状态"))
+    b.append(("h2", "八、专家匹配与立项状态"))
     tm = case.talent_match
     if tm:
         b += [("p", f"检索方法：{tm.method}"),
@@ -259,13 +256,6 @@ def _internal_blocks(case: Case, view: dict, label: str, status: tuple[str, str]
         b += [("muted", n) for n in tm.notes]
     else:
         b.append(("muted", "尚未运行专家匹配。"))
-    ast = approval_state(case, view)
-    rows = []
-    for role, label_ in (("lead", "项目负责人（能不能做）"), ("partner", "合伙人（要不要做）")):
-        a = case.approvals.get(role)
-        rows.append([label_, {"none": "未审批", "valid": "有效", "invalidated": "已失效"}[ast[role]["status"]], a.decision if a else "", a.by if a else "", a.at if a else "",
-                     a.note if a else "", "、".join(k for k, v in a.checks.items() if v) if a else ""])
-    b += [("h3", "审批状态"), ("table", ["级别", "状态", "结论", "审批人", "时间", "意见", "已勾选核对项"], rows)]
     if case.project:
         p = case.project
         b += [("h3", "立项与报价"), ("p", f"项目编号 {p.project_code}；团队：{'、'.join(m['name'] for m in p.team)}；报价合计 {p.quote_total:,.0f} {p.currency}（{p.note}）。"

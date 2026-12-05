@@ -4,9 +4,10 @@ from helpers import make_case, make_doc, make_fact
 
 from docagent.caseview import build_case_view
 from docagent.letters import email_body, render_supplement_request
+from docagent.outreach import email_draft, outreach_state, record_email, set_material_check
 from docagent.models import ChecklistItem, RiskFinding, TalentMatchResult, TalentRecommendation
 from docagent.reports import render_markdown
-from docagent.workflow import WorkflowError, approval_inputs, resolve_material
+from docagent.workflow import WorkflowError, resolve_material
 
 CID = "CMAT0001"
 
@@ -44,15 +45,54 @@ def test_pending_confirmation_is_not_treated_as_complete(case, store):
     assert any(r["kind"] == "confirm" for r in v["materials"]["open"]) and "待确认适用性 1" in v["materials"]["summary"]
 
 
-def test_letter_email_approval_and_report_use_the_same_ledger(case, store):
+def test_letter_email_and_report_use_the_same_ledger(case, store):
     c, v = store.load_case(CID), view(store)
     letter, mail = render_supplement_request(c, v, "zh"), email_body(c, v)
     for text in (letter, mail):
         assert "FY2025 审计报告" in text and "高新技术企业证书.pdf（有效期至 2026-10-31）" in text and "董事会决议_扫描.pdf" in text
         assert "行业许可" not in text
-    items = approval_inputs(c, v)["lead"]["missing"]
-    assert items["count"] == 4 and any("高新技术企业证书" in x for x in items["items"])
+    o = outreach_state(c, v)
+    assert len(o["items"]) == 4 and o["pending"] == 4 and not o["request_items"]
     assert "过期需更新 1" in render_markdown(c, v, "internal")
+
+
+CONTACT = {"email": "dd@target.example.com", "name": "林晓", "company": "目标公司", "source": "文件夹说明 _联系人.txt"}
+
+
+def test_auto_email_lists_only_items_a_human_verified_and_waits_until_all_are_checked(case, store):
+    keys = {r["kind"]: r["key"] for r in view(store)["materials"]["open"]}
+    d = email_draft(store.load_case(CID), view(store), CONTACT)
+    assert not d["ready"] and d["to"] == "dd@target.example.com" and any("没有核实" in b for b in d["blockers"])
+    set_material_check(store, CID, keys["missing"], "confirmed", "核实人")
+    set_material_check(store, CID, keys["expired"], "confirmed", "核实人")
+    set_material_check(store, CID, keys["parse_failed"], "not_true", "核实人")  # 不属实 → 转为已处理，不进邮件
+    set_material_check(store, CID, keys["confirm"], "not_true", "核实人")  # 适用性项“不需要” → 不适用
+    c, v = store.load_case(CID), view(store)
+    assert c.material_overrides[keys["parse_failed"]]["status"] == "resolved"
+    assert c.material_overrides[keys["confirm"]]["status"] == "not_applicable"
+    d = email_draft(c, v, CONTACT)
+    assert d["ready"] and d["subject"].startswith("尽职调查资料补充请求") and "林晓您好" in d["body"]
+    assert "FY2025 审计报告" in d["body"] and "高新技术企业证书" in d["body"] and "董事会决议" not in d["body"] and "行业许可" not in d["body"]
+    assert not outreach_state(c, v)["sent_current"]
+    record_email(store, CID, d, "核实人", False, "未配置 SMTP")
+    c = store.load_case(CID)
+    assert outreach_state(c, view(store))["sent_current"] and c.emails[-1]["delivered"] is False
+
+
+def test_email_needs_a_recipient(case, store):
+    for r in view(store)["materials"]["open"]:
+        set_material_check(store, CID, r["key"], "confirmed", "核实人")
+    d = email_draft(store.load_case(CID), view(store), {})
+    assert not d["ready"] and any("收件人" in b for b in d["blockers"])
+    assert "行业许可" in d["body"]  # 适用性项核实为需要时也向客户索取
+
+
+def test_reset_check_reopens_a_not_true_item(case, store):
+    key = next(r["key"] for r in view(store)["materials"]["open"] if r["kind"] == "missing")
+    set_material_check(store, CID, key, "not_true", "核实人")
+    assert key not in {r["key"] for r in view(store)["materials"]["open"]}
+    set_material_check(store, CID, key, "reset", "核实人")
+    assert key in {r["key"] for r in view(store)["materials"]["open"]}
 
 
 def test_valid_new_version_resolves_expired_and_keeps_history(case, store):
@@ -99,4 +139,3 @@ def test_risk_summary_aggregates_all_dimensions_and_dismissal_updates_it(case, s
     v = view(store)
     assert v["risk_summary"]["by_severity"]["high"] == 3 and v["risk_summary"]["open"] == 6 and v["risk_summary"]["dismissed"] == 1
     assert len(v["risks"]) == 7  # 驳回的风险保留在列表里
-    assert approval_inputs(store.load_case(CID), v)["lead"]["risks"]["by_severity"]["high"] == 3

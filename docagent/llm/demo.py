@@ -56,9 +56,9 @@ CLASS_RULES = {
     "correspondence": {"title": [r"^致[：:]", r"^Dear", r"LLP$", r"^关于[：:]", r"^(?!管理层).{0,30}说明$"],
                        "strong": [r"^Dear ", r"Yours faithfully", r"Yours sincerely", r"^Re:", r"^致[：:]", r"^关于[：:]", r"此致", r"随函"],
                        "weak": [r"We act for", r"please", r"请", r"联系人"]},
-    "litigation": {"title": [r"民事判决书", r"民事裁定书", r"判决书", r"裁定书", r"仲裁裁决书", r"起诉状"],
-                   "strong": [r"原告", r"被告", r"判决如下", r"诉讼请求"],
-                   "weak": [r"受理费", r"上诉", r"审理"]},
+    "litigation": {"title": [r"民事判决书", r"民事裁定书", r"判决书", r"裁定书", r"仲裁裁决书", r"^裁决书$", r"起诉状"],
+                   "strong": [r"原告", r"被告", r"判决如下", r"诉讼请求", r"被申请人", r"裁决如下", r"仲裁庭"],
+                   "weak": [r"受理费", r"仲裁费", r"上诉", r"审理"]},
     "compliance": {"title": [r"行政处罚决定书", r"行政处罚", r"责令改正通知书", r"整改通知"],
                    "strong": [r"当事人[：:]", r"并处罚款", r"行政复议", r"处罚决定"],
                    "weak": [r"罚款", r"整改"]},
@@ -389,7 +389,7 @@ class DemoLLM(BaseLLM):
                 sent = row_ctx or _sentence_at(nt, a["start"])
                 atype = _amount_type(window, sent) or "other"
                 if category == "litigation":
-                    if re.search(r"受理费|诉讼费|保全费", window):
+                    if re.search(r"受理费|诉讼费|保全费|仲裁费", window):
                         atype = "other"
                     elif ITEM_RE.match(nt) and re.search(r"支付|给付|偿还|赔偿|返还", nt):
                         atype = "judgment_amount"  # 只把判项里的金额当作判决金额，诉称/理由部分的不算

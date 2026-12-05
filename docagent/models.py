@@ -380,6 +380,10 @@ class Case(BaseModel):
     title: str
     scenario: str = "cn_target_acquisition"
     client_alias: str = ""
+    target_company: str = ""  # 目标公司名称：新建案例时输入，Agent 据此在资料库里找文件夹
+    source_folder: str = ""  # 资料库中匹配到的公司文件夹（相对资料库根目录）
+    analysis_mode: str = ""  # 新建案例时选择的分析模型：ollama（本地模型）/ claude（API）；之后重新扫描、重新分析都沿用
+    contact: dict = Field(default_factory=dict)  # Agent 找到的补件联系人 {name, email, company, source}
     client_type: str = "investment_fund"
     target_industry: str = "general"
     target_jurisdiction: str = "China"
@@ -404,13 +408,15 @@ class Case(BaseModel):
     run_ids: list[str] = Field(default_factory=list)
     rounds: list[RoundRecord] = Field(default_factory=list)
     talent_match: Optional[TalentMatchResult] = None
-    approvals: dict[str, ApprovalDecision] = Field(default_factory=dict)  # lead / partner
     project: Optional[ProjectRecord] = None
     checklist_overrides: dict[str, dict] = Field(default_factory=dict)
     category_overrides: dict[str, str] = Field(default_factory=dict)
     fact_overrides: dict[str, dict] = Field(default_factory=dict)
     dismissed_facts: list[str] = Field(default_factory=list)
     material_overrides: dict[str, dict] = Field(default_factory=dict)  # 资料待办 key -> {status, note, by, at}
+    material_checks: dict[str, dict] = Field(default_factory=dict)  # 资料待办 key -> {verdict: confirmed, by, at}：人工核实“确实缺”
+    emails: list[dict] = Field(default_factory=list)  # 已发送（或已记录）的补件邮件
+    approvals: dict[str, ApprovalDecision] = Field(default_factory=dict)  # 旧版两级审批数据，仅为兼容读取，流程不再使用
     version: int = 0
 
     @model_validator(mode="after")

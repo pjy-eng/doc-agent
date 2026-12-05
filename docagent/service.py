@@ -82,3 +82,83 @@ def load_precomputed(store: CaseStore, src_dir: Path) -> str:
             if p.is_file():
                 shutil.copy2(p, talent_dst / p.name)
     return "CKDEMO01"
+
+
+# ---------------------------------------------------------------- 案例管理：编辑、删除（回收站）、恢复
+EDITABLE_FIELDS = ("title", "target_company", "client_alias", "client_type", "engagement_scope", "target_language", "target_industry",
+                   "target_jurisdiction")
+TRASH_NAME_RE = __import__("re").compile(r"^[A-Za-z0-9_-]+-\d+$")
+
+
+def update_case_info(store: CaseStore, case_id: str, fields: dict, by: str = "") -> Case:
+    """修改案例基本信息。委托范围等变化会在下次运行 Agent 时影响资料清单。"""
+    from .models import ReviewRecord
+    changes = {k: str(v).strip() for k, v in fields.items() if k in EDITABLE_FIELDS and v is not None}
+    if "title" in changes and not changes["title"]:
+        raise ValueError("案例名称不能为空")
+    with store.lock(case_id):
+        case = store.load_case(case_id)
+        before = {k: getattr(case, k) for k in changes}
+        updated = case.model_copy(update=changes)
+        Case.model_validate(updated.model_dump())  # 校验取值（例如译文语言只能是 zh/ko/en）
+        diff = [k for k in changes if before[k] != changes[k]]
+        if diff:
+            updated.reviews.append(ReviewRecord(record_id=f"RV-{len(updated.reviews) + 1:04d}", actor=by.strip() or "未署名", target_type="case",
+                                                target_id=case_id, action="修改案例信息", before=str({k: before[k] for k in diff}),
+                                                after=str({k: changes[k] for k in diff})))
+            store.save_case(updated)
+        return updated
+
+
+def _trash_dir(store: CaseStore) -> Path:
+    return store.root / "trash"
+
+
+def delete_case(store: CaseStore, case_id: str) -> str:
+    """删除案例：整个案例目录移入 data/trash/，可以恢复。返回回收站条目名。"""
+    if not store.exists(case_id):
+        raise ValueError("案例不存在")
+    with store.lock(case_id):
+        src = store.case_dir(case_id)
+        name = f"{case_id}-{int(time.time())}"
+        dst = _trash_dir(store) / name
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.move(str(src), str(dst))
+    return name
+
+
+def _trash_path(store: CaseStore, name: str) -> Path:
+    if not TRASH_NAME_RE.match(name or ""):
+        raise ValueError("回收站条目无效")
+    p = (_trash_dir(store) / name).resolve()
+    if _trash_dir(store).resolve() not in p.parents or not (p / "case.json").is_file():
+        raise ValueError("回收站里没有这个案例")
+    return p
+
+
+def list_trash(store: CaseStore) -> list[dict]:
+    out = []
+    root = _trash_dir(store)
+    for p in sorted(root.glob("*/case.json"), reverse=True) if root.is_dir() else []:
+        try:
+            c = Case.model_validate_json(p.read_text("utf-8"))
+        except Exception:
+            continue
+        deleted_at = int(p.parent.name.rsplit("-", 1)[1])
+        out.append({"name": p.parent.name, "case_id": c.case_id, "title": c.title, "documents": len(c.documents),
+                    "deleted_at": time.strftime("%Y-%m-%d %H:%M", time.localtime(deleted_at))})
+    return out
+
+
+def restore_case(store: CaseStore, name: str) -> str:
+    src = _trash_path(store, name)
+    case_id = name.rsplit("-", 1)[0]
+    if store.exists(case_id):
+        raise ValueError(f"已有同编号案例 {case_id}，无法恢复")
+    shutil.move(str(src), str(store.case_dir(case_id)))
+    return case_id
+
+
+def purge_trash(store: CaseStore, name: str) -> None:
+    """从回收站永久删除，不能恢复。"""
+    shutil.rmtree(_trash_path(store, name))

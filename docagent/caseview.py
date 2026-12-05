@@ -10,7 +10,7 @@ from datetime import date
 
 from .checklist import effective_status
 from .graph import build_graph
-from .materials import build_material_ledger
+from .materials import build_material_ledger, valid_successor
 from .models import CATEGORY_LABELS, FACT_TYPE_LABELS, LANG_LABELS, REVIEW_LABELS, Case
 from .storage import CaseStore
 from .templates import DATE_TYPES, DIMENSION_LABELS, FIELD_LABELS, load_glossary, load_risk_rules
@@ -62,11 +62,13 @@ def build_events(case: Case, valid: list, doc_by_id: dict, expiry_categories: li
             except ValueError:
                 pass
         name = d.original_name if d else f.doc_id
+        renewed = valid_successor(case, f.doc_id) if expired else None  # 已有有效新版本：仍标“已过期”（补件台账依赖），但不再算风险
+        tag = ("（已过期，已提供新版本）" if renewed else "（已过期）") if expired else ""
         events.append({
             "date": n["date"], "kind": kind, "kind_label": label, "icon": icon,
-            "title": f"{label}{'（已过期）' if expired else ''}：{name}", "doc_id": f.doc_id, "doc_name": name,
+            "title": f"{label}{tag}：{name}", "doc_id": f.doc_id, "doc_name": name,
             "fact_id": f.fact_id, "value": f.value, "value_tr": f.translations.get(case.client_language), "detail": next((x.quote for x in f.sources if x.status != "insufficient"), ""),
-            "risk": kind in ALWAYS_RISK_EVENTS or expired, "expired": expired,
+            "risk": kind in ALWAYS_RISK_EVENTS or (expired and not renewed), "expired": expired, "renewed_by": renewed["doc_id"] if renewed else "",
             "sources": _src(f),
         })
     events.sort(key=lambda e: (e["date"], e["doc_id"], e["kind"]))
@@ -160,7 +162,7 @@ def build_case_view(case: Case, store: CaseStore) -> dict:
     risks = [{"risk_id": r.risk_id, "rule_id": r.rule_id, "category": r.category, "dimension": r.dimension,
               "dimension_label": DIMENSION_LABELS.get(r.dimension, r.dimension), "origin": r.origin, "title": r.title,
               "description": r.description, "title_tr": (r.translations.get(lang) or {}).get("title"),
-              "description_tr": (r.translations.get(lang) or {}).get("description"), "basis": r.basis, "basis_type": r.basis_type, "severity": r.severity,
+              "description_tr": (r.translations.get(lang) or {}).get("description"), "action_tr": (r.translations.get(lang) or {}).get("action"), "basis": r.basis, "basis_type": r.basis_type, "severity": r.severity,
               "recommended_action": r.recommended_action, "fingerprint": r.fingerprint,
               "review": {**r.review.model_dump(), "label": REVIEW_LABELS[r.review.status]},
               "sources": [x.model_dump() for x in r.sources if x.status != "insufficient"]} for r in case.risks]

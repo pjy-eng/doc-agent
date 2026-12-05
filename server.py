@@ -1,4 +1,4 @@
-"""Small local HTTP API and static server for the standalone six-step frontend."""
+"""Small local HTTP API and static server for the standalone five-step frontend."""
 from __future__ import annotations
 
 import argparse
@@ -7,6 +7,8 @@ import mimetypes
 import os
 import re
 import stat
+import subprocess
+import sys
 import tempfile
 import smtplib
 import ssl
@@ -26,6 +28,8 @@ from docagent.config import PROJECT_ROOT, get_settings
 from docagent.llm import get_llm
 from docagent.llm.base import LLMError, provider_label_for
 from docagent.llm.ollama import ollama_status
+from docagent.llm.real import use_compat
+from docagent.llm.openai_compat import api_format
 from docagent.rag import MatchCriteria, TalentStore, get_embedder, match_experts
 from docagent.reports import render_html, render_markdown, report_status
 from docagent.letters import render_supplement_request
@@ -33,9 +37,10 @@ from docagent.storage import CaseStore
 from docagent.templates import load_checklist, load_glossary
 from docagent.translation import translation_target
 from docagent.reader import build_reader_html, marks_for_doc
-from docagent.letters import email_body
-from docagent.workflow import (LEAD_CHECKS, PARTNER_CHECKS, approval_inputs, approval_state, archive_case, deidentify, project_state,
-                               record_approval, register_project, resolve_material, scan_residuals, select_team, step_status)
+from docagent.folders import create_company_folder, files_root, find_folders, import_folder, resolve_contact
+from docagent.outreach import email_draft, outreach_state, record_email, set_material_check
+from docagent.workflow import (archive_preview, authorize_archive, project_preview, project_state, register_project, resolve_material,
+                               select_team, step_status)
 
 WEB = PROJECT_ROOT / "web"
 SAMPLE_TALENT = PROJECT_ROOT / "samples" / "talent"
@@ -74,6 +79,81 @@ def _context(mode: str = "demo"):
     return settings, store
 
 
+ENGINE_LABELS = {"ollama": "本地模型", "claude": "API", "demo": "演示规则"}
+
+
+def _engines() -> dict:
+    """新建案例时可选的分析模型及其是否可用。公开演示站没有模型，只保留演示规则。"""
+    s = get_settings(mode="ollama")
+    st = ollama_status(s)
+    cfg = _claude_config()
+    if not st["reachable"]:
+        o_detail = f"Ollama 没有运行（{s.ollama_url}）。请先打开 Ollama 应用或运行 ollama serve"
+    elif not st["chat_model_ok"]:
+        o_detail = f"Ollama 已运行，但缺少模型 {s.ollama_model}。请运行 ollama pull {s.ollama_model}"
+    else:
+        o_detail = "Ollama 在线 · 文件只在这台电脑上处理" + ("" if st["embed_model_ok"] else f"（缺少向量模型 {s.ollama_embed_model}，专家匹配会改用关键词）")
+    out = {
+        "ollama": {"label": "本地模型", "model": s.ollama_model, "available": st["reachable"] and st["chat_model_ok"], "detail": o_detail},
+        "claude": {"label": "API", "model": cfg["model"], "available": cfg["configured"] and not PUBLIC_DEMO,
+                   "detail": (f"已配置 API 密钥 · 解析后的文本会发送到 {urlparse(cfg['base_url']).netloc or cfg['base_url']}"
+                              + ("（OpenAI 兼容格式）" if cfg["detected_format"] == "openai" else "（Anthropic 兼容模式）" if use_compat(get_settings(mode="claude")) else "")
+                              if cfg["configured"]
+                              else "还没有配置 API 密钥。点下方“配置 API”填写地址、模型和密钥")},
+    }
+    if PUBLIC_DEMO:
+        out["demo"] = {"label": "演示规则", "model": "", "available": True, "detail": "公开演示站不能运行模型，只能用规则演示"}
+    return out
+
+
+def _check_engine(mode: str) -> None:
+    engines = _engines()
+    if mode not in engines:
+        raise ValueError("请选择分析模型：本地模型或 API")
+    if not engines[mode]["available"]:
+        raise ValueError(f"{engines[mode]['label']}暂时不可用：{engines[mode]['detail']}")
+
+
+TEST_DOC = "营业执照\n名称：示例连接测试科技有限公司（虚构）\n统一社会信用代码：91310000TEST00000X\n法定代表人：测试\n注册资本：人民币100万元"
+
+
+def _test_engine(mode: str) -> dict:
+    """用一份极短的虚构文本做一次分类调用，确认地址、密钥、模型名和输出格式都能用。"""
+    if mode not in ("ollama", "claude"):
+        raise ValueError("只能测试本地模型或 API")
+    if mode == "claude" and PUBLIC_DEMO:
+        raise ValueError("公开演示环境不能调用 API")
+    settings = get_settings(mode=mode)
+    llm = None
+    try:
+        llm = get_llm(settings)
+        r = llm.classify("连接测试.txt", ".txt", TEST_DOC)
+    except LLMError as e:
+        hint = ""
+        if e.kind == "model_not_found" and hasattr(llm, "list_models"):
+            names = llm.list_models()
+            near = [n for n in names if settings.model.split("-")[0].lower()[:6] in n.lower()] or names
+            hint = f"。这个服务提供的模型有：{'、'.join(near[:20])}" if near else ""
+        raise ValueError(f"测试失败：{e}{hint}") from e
+    return {"ok": True, "model": r.model, "provider": r.provider, "format": "openai" if type(llm).__name__ == "OpenAICompatLLM" else "anthropic", "latency_ms": r.latency_ms, "attempts": r.attempts,
+            "category": r.data.get("category"), "compat": bool(getattr(llm, "compat", False)),
+            "tokens": r.input_tokens + r.output_tokens}
+
+
+def _case_mode(store: CaseStore, case_id: str, fallback: str = "demo") -> str:
+    """案例自己的分析模型：创建时的选择；旧案例没有记录时沿用最近一次运行的方式。"""
+    if not store.exists(case_id):
+        return fallback
+    case = store.load_case(case_id)
+    if case.analysis_mode:
+        return case.analysis_mode
+    for rid in reversed(case.run_ids):
+        run = store.load_run(case_id, rid)
+        if run and run.mode in ("ollama", "claude", "real", "demo"):
+            return "claude" if run.mode == "real" else run.mode
+    return fallback
+
+
 def _current_case(store: CaseStore, case_id: str):
     if not case_id or not store.exists(case_id):
         return None, None
@@ -86,13 +166,14 @@ def _claude_config():
         "base_url": os.getenv("ANTHROPIC_BASE_URL", "https://api.anthropic.com"),
         "model": os.getenv("LLM_MODEL", "claude-opus-5-5"),
         "configured": bool(os.getenv("ANTHROPIC_API_KEY") or os.getenv("ANTHROPIC_AUTH_TOKEN")),
+        "api_format": os.getenv("LLM_API_FORMAT", "auto").strip().lower() or "auto", "detected_format": api_format(),
     }
 
 def _dotenv_value(value: str) -> str:
     escaped = value.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n").replace("\r", "\\r")
     return f'"{escaped}"'
 
-def _save_claude_config(base_url: str, model: str, api_key: str):
+def _save_claude_config(base_url: str, model: str, api_key: str, fmt: str = "auto"):
     base_url, model = base_url.strip().rstrip("/"), model.strip()
     parsed = urlparse(base_url)
     if parsed.scheme not in {"http", "https"} or not parsed.netloc:
@@ -101,7 +182,9 @@ def _save_claude_config(base_url: str, model: str, api_key: str):
         raise ValueError("请填写模型名称")
     if not api_key and not (os.getenv("ANTHROPIC_API_KEY") or os.getenv("ANTHROPIC_AUTH_TOKEN")):
         raise ValueError("请填写 API 密钥")
-    values = {"ANTHROPIC_BASE_URL": base_url, "LLM_MODEL": model}
+    if fmt not in ("auto", "openai", "anthropic"):
+        raise ValueError("接口格式只能是自动判断、OpenAI 兼容或 Anthropic 兼容")
+    values = {"ANTHROPIC_BASE_URL": base_url, "LLM_MODEL": model, "LLM_API_FORMAT": fmt}
     if api_key:
         values["ANTHROPIC_API_KEY"] = api_key
     env_path = PROJECT_ROOT / ".env"
@@ -177,6 +260,7 @@ def _reader(ctx_case, view, store, case_id: str, doc_id: str, mode: str) -> str:
 
 
 def _match(mode: str, case_id: str, body: dict):
+    mode = _case_mode(_context(mode)[1], case_id, mode)
     settings, store = _context(mode)
     case, view = _current_case(store, case_id)
     if not case:
@@ -243,6 +327,14 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json(200, {"ok": True})
             if path == "/api/config/claude":
                 return self._json(200, _claude_config())
+            if path == "/api/engines":
+                return self._json(200, {"engines": _engines(), "public_demo": PUBLIC_DEMO})
+            if path == "/api/trash":
+                _, store = _context(q.get("mode", "demo"))
+                return self._json(200, {"items": service.list_trash(store)})
+            if path == "/api/folders":
+                return self._json(200, {"candidates": find_folders(q.get("q", "")), "root": str(files_root()),
+                                        "can_open": not PUBLIC_DEMO and sys.platform in ("darwin", "linux", "win32")})
             if path == "/api/state":
                 mode = q.get("mode", "demo")
                 settings, store = _context(mode)
@@ -256,7 +348,9 @@ class Handler(BaseHTTPRequestHandler):
                     provider = provider_label_for(last.mode, last.model)
                 except (IndexError, AttributeError):
                     provider = "尚无运行结果"
-                payload = {"mode": mode, "provider": provider, "cases": [{"case_id": c.case_id, "title": c.title} for c in cases],
+                payload = {"mode": mode, "provider": provider, "case_mode": _case_mode(store, cid, "") if case else "", "public_demo": PUBLIC_DEMO,
+                           "cases": [{"case_id": c.case_id, "title": c.title, "target_company": c.target_company, "documents": len(c.documents),
+                                      "created_at": c.created_at, "archived_as": c.project.archived_as if c.project else ""} for c in cases],
                            "case": case.model_dump(mode="json") if case else None, "view": view,
                            "checklist_basis": load_checklist(case.scenario, case.model_dump(mode="json")).get("knowledge_basis", {}) if case else {},
                            "talent_knowledge": [],
@@ -268,12 +362,13 @@ class Handler(BaseHTTPRequestHandler):
                 payload["talent_knowledge"] = [{k: d.get(k, "") for k in ("path", "employee_id", "kind")} for d in talent_store.knowledge_documents()]
                 if case and view:
                     payload["checklist_basis"]["applied_to_current_run"] = any(item.item_id.startswith("CTX-") for item in case.checklist)
-                    payload["approval_state"] = approval_state(case, view)
-                    payload["approval_inputs"] = approval_inputs(case, view)
                     payload["project_state"] = project_state(case, view)
-                    payload["email_draft"] = email_body(case, view)
+                    payload["project_preview"] = project_preview(case)
+                    payload["outreach"] = outreach_state(case, view)
+                    payload["email_draft"] = email_draft(case, view, resolve_contact(case, store))
+                    payload["smtp_ready"] = bool(os.getenv("SMTP_HOST", "").strip()) and not PUBLIC_DEMO
                     if case.project:
-                        payload["deidentification"] = deidentify(case, view, load_glossary(store.case_dir(cid)))
+                        payload["archive_preview"] = archive_preview(case, view, load_glossary(store.case_dir(cid)))
                 with RUN_LOCK:
                     payload["active_run"] = RUNS.get(cid)
                 payload["step_status"] = step_status(case, view, payload["active_run"])
@@ -336,12 +431,6 @@ class Handler(BaseHTTPRequestHandler):
                 if not case:
                     return self._json(404, {"error": "案件不存在"})
                 return self._json(200, {"markdown": render_supplement_request(case, view, q.get("lang", "zh"))})
-            if path == "/api/deidentify":
-                _, store = _context(q.get("mode", "demo"))
-                case, view = _current_case(store, q.get("case", ""))
-                if not case:
-                    return self._json(404, {"error": "案件不存在"})
-                return self._json(200, deidentify(case, view, load_glossary(store.case_dir(case.case_id))))
             if path.startswith("/assets/"):
                 rel = Path(path.removeprefix("/assets/"))
                 fp = (WEB / rel).resolve()
@@ -364,23 +453,56 @@ class Handler(BaseHTTPRequestHandler):
                 if PUBLIC_DEMO:
                     raise ValueError("公开演示环境不允许在网页保存 API 密钥；请在本机运行时配置。")
                 body = self._body()
-                result = _save_claude_config(str(body.get("base_url", "")), str(body.get("model", "")), str(body.get("api_key", "")))
+                result = _save_claude_config(str(body.get("base_url", "")), str(body.get("model", "")), str(body.get("api_key", "")),
+                                             str(body.get("api_format", "auto") or "auto"))
                 return self._json(200, result)
             if path == "/api/email/send":
-                if PUBLIC_DEMO:
-                    raise ValueError("公开演示环境不发送邮件；请复制邮件草稿，或在本机配置 SMTP 后发送。")
                 body = self._body()
-                to = str(body.get("to", "")).strip()
-                subject = str(body.get("subject", "")).strip()
-                content = str(body.get("body", ""))
-                if not subject or not content.strip():
-                    raise ValueError("邮件主题和正文不能为空")
-                _send_email(to, subject, content)
-                return self._json(200, {"sent": True})
+                _, store = _context(body.get("mode", "demo"))
+                case, view = _current_case(store, body.get("case_id", ""))
+                if not case:
+                    raise ValueError("案件不存在")
+                draft = email_draft(case, view, resolve_contact(case, store))
+                if not draft["ready"]:
+                    raise ValueError("；".join(draft["blockers"]))
+                by = str(body.get("by", ""))
+                if PUBLIC_DEMO or not os.getenv("SMTP_HOST", "").strip():
+                    note = "公开演示环境不发送邮件" if PUBLIC_DEMO else "本机未配置邮件服务器（SMTP）"
+                    entry = record_email(store, case.case_id, draft, by, False, f"{note}：已记录，未实际投递")
+                else:
+                    _send_email(draft["to"], draft["subject"], draft["body"])
+                    entry = record_email(store, case.case_id, draft, by, True)
+                return self._json(200, entry)
+            if path == "/api/material-check":
+                body = self._body()
+                _, store = _context(body.get("mode", "demo"))
+                set_material_check(store, body["case_id"], str(body.get("key", "")), str(body.get("verdict", "")), str(body.get("by", "")))
+                return self._json(200, {"saved": True})
+            if path == "/api/rescan":
+                body = self._body()
+                case_id = body["case_id"]
+                _, store = _context()
+                mode = _case_mode(store, case_id, body.get("mode", "demo"))
+                case = store.load_case(case_id)
+                if not case.source_folder:
+                    raise ValueError("这个案例没有关联资料库文件夹")
+                _check_engine(mode)  # 先确认模型可用，再读取新文件，避免读进来了却没人分析
+                result = import_folder(store, case_id, case.source_folder)
+                result["run_started"] = bool(result["added"]) and _start_run(case_id, mode, "rescan")
+                return self._json(200, result)
             if path == "/api/cases":
                 body = self._body()
-                settings, store = _context(body.get("mode", "demo"))
-                case = service.create_case(store, body.get("title") or "新案件", client_language=body.get("client_language", "ko"),
+                mode = str(body.get("engine") or "")
+                settings, store = _context(mode or "demo")
+                company = str(body.get("target_company", "")).strip()
+                if not company:
+                    raise ValueError("请输入目标公司名称")
+                _check_engine(mode)
+                folder = str(body.get("folder", "")).strip()
+                if not folder:
+                    found = find_folders(company, 1)
+                    folder = found[0]["folder"] if found and found[0]["score"] >= 0.5 else ""
+                case = service.create_case(store, body.get("title") or f"{company} 收购尽调", client_language=body.get("client_language", "ko"),
                                            client_alias=body.get("client_alias", ""),
                                            client_type=body.get("client_type", "investment_fund"),
                                            target_industry=body.get("target_industry", "general"),
@@ -388,7 +510,47 @@ class Handler(BaseHTTPRequestHandler):
                                            engagement_scope=body.get("engagement_scope", "acquisition_dd"),
                                            as_is_hours=body.get("as_is_hours"), as_is_notes=body.get("as_is_notes", ""),
                                            target_language=body.get("target_language", "zh"))
-                return self._json(201, {"case_id": case.case_id})
+                with store.lock(case.case_id):
+                    c = store.load_case(case.case_id)
+                    c.target_company = folder or company  # 匹配到文件夹时用文件夹上的公司全称
+                    c.analysis_mode = mode
+                    store.save_case(c)
+                imported = import_folder(store, case.case_id, folder) if folder else {"added": [], "skipped": 0, "rejected": [], "batch": ""}
+                started = bool(imported["added"]) and _start_run(case.case_id, mode, "folder")
+                return self._json(201, {"case_id": case.case_id, "folder": folder, "imported": imported, "run_started": started})
+            if path == "/api/engines/test":
+                return self._json(200, _test_engine(str(self._body().get("engine", ""))))
+            if path in ("/api/folders/open", "/api/folders/create"):
+                if PUBLIC_DEMO:
+                    raise ValueError("公开演示环境不能在服务器上打开或新建文件夹")
+                body = self._body()
+                name = str(body.get("name", "")).strip()
+                target = create_company_folder(name) if path.endswith("create") else files_root()
+                target.mkdir(parents=True, exist_ok=True)
+                _reveal(target)
+                return self._json(200, {"path": str(target)})
+            if path == "/api/cases/update":
+                body = self._body()
+                _, store = _context(body.get("mode", "demo"))
+                case = service.update_case_info(store, body["case_id"], body.get("fields") or {}, str(body.get("by", "")))
+                return self._json(200, {"case_id": case.case_id})
+            if path == "/api/cases/delete":
+                body = self._body()
+                _, store = _context(body.get("mode", "demo"))
+                with RUN_LOCK:
+                    if RUNS.get(body["case_id"], {}).get("running"):
+                        raise ValueError("Agent 正在处理这个案例，请等运行结束后再删除")
+                    RUNS.pop(body["case_id"], None)
+                return self._json(200, {"trash": service.delete_case(store, body["case_id"])})
+            if path == "/api/cases/restore":
+                body = self._body()
+                _, store = _context(body.get("mode", "demo"))
+                return self._json(200, {"case_id": service.restore_case(store, str(body.get("name", "")))})
+            if path == "/api/cases/purge":
+                body = self._body()
+                _, store = _context(body.get("mode", "demo"))
+                service.purge_trash(store, str(body.get("name", "")))
+                return self._json(200, {"purged": True})
             if path == "/api/precomputed":
                 body = self._body()
                 _, store = _context(body.get("mode", "demo"))
@@ -416,22 +578,17 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json(200, {"added": [d.original_name for d in added], "rejected": rejected})
             if path == "/api/run":
                 body = self._body()
-                case_id, mode = body["case_id"], body.get("mode", "demo")
-                with RUN_LOCK:
-                    if RUNS.get(case_id, {}).get("running"):
-                        return self._json(409, {"error": "该案件正在运行 Agent"})
-                    RUNS[case_id] = {"running": True, "steps": [], "status": "running", "error": ""}
-                def work():
-                    try:
-                        settings, store = _context(mode)
-                        run = service.run_agent(store, case_id, settings, trigger="manual",
-                            on_step=lambda s: _append_step(case_id, s.model_dump(mode="json")))
-                        with RUN_LOCK:
-                            RUNS[case_id].update(running=False, status=run.status, error=run.error, run_id=run.run_id)
-                    except Exception as exc:
-                        with RUN_LOCK:
-                            RUNS[case_id].update(running=False, status="failed", error=str(exc))
-                threading.Thread(target=work, daemon=True).start()
+                _, store = _context()
+                engine = str(body.get("engine") or "")
+                mode = engine or _case_mode(store, body["case_id"], body.get("mode", "demo"))
+                _check_engine(mode)  # 本机运行时不再接受“演示规则”，旧案例需要先选本地模型或 API
+                if engine:  # 换一个模型重新分析：记到案例上，之后的补件扫描也用它
+                    with store.lock(body["case_id"]):
+                        c = store.load_case(body["case_id"])
+                        c.analysis_mode = engine
+                        store.save_case(c)
+                if not _start_run(body["case_id"], mode, "manual"):
+                    return self._json(409, {"error": "该案件正在运行 Agent"})
                 return self._json(202, {"started": True})
             if path == "/api/match":
                 body = self._body()
@@ -448,35 +605,48 @@ class Handler(BaseHTTPRequestHandler):
                 resolve_material(store, body["case_id"], str(body.get("key", "")), str(body.get("status", "")),
                                  str(body.get("note", "")), str(body.get("by", "")))
                 return self._json(200, {"saved": True})
-            if path == "/api/deid-check":
-                body = self._body()
-                _, store = _context(body.get("mode", "demo"))
-                case, view = _current_case(store, body.get("case_id", ""))
-                if not case:
-                    raise ValueError("案件不存在")
-                return self._json(200, scan_residuals(str(body.get("text", "")), case, view, load_glossary(store.case_dir(case.case_id))))
-            if path == "/api/approval":
-                body = self._body()
-                _, store = _context(body.get("mode", "demo"))
-                record_approval(store, body["case_id"], body["role"], body["decision"], body.get("checks", {}),
-                                body.get("note", ""), body.get("by", ""), body.get("value_note", ""))
-                return self._json(200, {"saved": True})
             if path == "/api/project":
                 body = self._body()
                 _, store = _context(body.get("mode", "demo"))
-                project = register_project(store, body["case_id"], body.get("team_ids", []), body.get("by", ""))
+                project = register_project(store, body["case_id"], body.get("team_ids") or None, str(body.get("by", "")))
                 return self._json(200, project.model_dump(mode="json"))
             if path == "/api/archive":
                 body = self._body()
                 settings, store = _context(body.get("mode", "demo"))
                 talent = TalentStore.for_settings(settings)
                 talent.ensure_seeded(SAMPLE_TALENT)
-                lib_id = archive_case(store, talent, body["case_id"], body.get("authorized", False), body.get("by", ""),
-                                      body.get("summary"), body.get("confirmed_suspected") or [])
+                lib_id = authorize_archive(store, talent, body["case_id"], str(body.get("by", "")))
                 return self._json(200, {"library_id": lib_id})
             return self._json(404, {"error": "Not found"})
         except Exception as exc:
             return self._json(400, {"error": str(exc)})
+
+
+def _reveal(path: Path) -> None:
+    """在本机文件管理器里打开文件夹（仅本机运行时使用）。"""
+    cmd = {"darwin": ["open"], "win32": ["explorer"]}.get(sys.platform, ["xdg-open"])
+    subprocess.Popen(cmd + [str(path)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
+def _start_run(case_id: str, mode: str, trigger: str) -> bool:
+    """后台运行 Agent；已在运行时返回 False。"""
+    with RUN_LOCK:
+        if RUNS.get(case_id, {}).get("running"):
+            return False
+        RUNS[case_id] = {"running": True, "steps": [], "status": "running", "error": ""}
+
+    def work():
+        try:
+            settings, store = _context(mode)
+            run = service.run_agent(store, case_id, settings, trigger=trigger,
+                                    on_step=lambda s: _append_step(case_id, s.model_dump(mode="json")))
+            with RUN_LOCK:
+                RUNS[case_id].update(running=False, status=run.status, error=run.error, run_id=run.run_id)
+        except Exception as exc:
+            with RUN_LOCK:
+                RUNS[case_id].update(running=False, status="failed", error=str(exc))
+    threading.Thread(target=work, daemon=True).start()
+    return True
 
 
 def _append_step(case_id: str, step: dict):

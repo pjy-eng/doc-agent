@@ -10,6 +10,7 @@ from __future__ import annotations
 from datetime import date
 
 from .checklist import effective_status
+from .materials import valid_successor
 from .models import Case, ChecklistItem, ExtractedFact, ReviewState, RiskFinding, SourceReference
 from .textutil import fmt_amount, normalize_entity_name, short_hash
 
@@ -88,6 +89,15 @@ def detect_risks(case: Case, valid_facts: list[ExtractedFact], checklist: list[C
             except ValueError:
                 continue
             if exp < case.check_date:
+                succ = valid_successor(case, f.doc_id)
+                if succ:  # 已有同类、名称相近且仍在有效期内的新文件：降为低优先级，待人工确认是同一资质的续期版本
+                    out.append(_mk(rules, "R-EXP", f"{f.doc_id}|{n['date']}",
+                                   f"已提供新证书，待确认：{d.original_name} 已过期（{n['date']}），新文件 {succ['doc_name']} 有效期至 {succ['expiry']}",
+                                   f"旧文件载明有效期届满日为 {n['date']}，早于核查日期 {case.check_date.isoformat()}；"
+                                   f"案件里另有 {succ['doc_id']} {succ['doc_name']}，载明有效期至 {succ['expiry']}，按名称和类别判断为续期版本。",
+                                   _sources(f), basis_type="validation_rule", severity="low",
+                                   action="核对新证书与旧证书是否为同一资质（编号、范围、获证主体），确认后关闭此项"))
+                    continue
                 out.append(_mk(rules, "R-EXP", f"{f.doc_id}|{n['date']}", f"需核验：{d.original_name} 有效期已届满（{n['date']}）",
                                f"该文件载明有效期届满日为 {n['date']}，早于核查日期 {case.check_date.isoformat()}。", _sources(f),
                                basis_type="validation_rule"))
